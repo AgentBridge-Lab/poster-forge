@@ -1,0 +1,56 @@
+# 브리프: AI 업무혁신 연구회 오픈세미나 (공개용. 사람 이름·소속·메일은 OO 로 가려 적었다)
+# 포스터에는 아래 on_poster 의 글자만 쓴다. 새 문구·수치·기관명·로고를 지어내지 않는다.
+purpose: event_notice
+hero: [title, key_visual]
+second_hero: [datetime, talks]        # 발표가 2건뿐이라 발표 제목과 연사가 본문의 중심
+
+on_poster:
+  overline: "KIRD · AiFrenz"
+  title: "AI 업무혁신 연구회 오픈세미나"
+  title_split: ["AI 업무혁신 연구회", "오픈세미나"]     # 핵심어는 'AI 업무혁신', '오픈세미나'
+  tagline: null                        # 원문에 없음. 사용자 확인 전까지 넣지 않는다 (후보는 open_questions)
+  datetime: "2026. 7. 23.(목) 18:30–20:30"
+  venue: "대전광역시 유성구 도룡동"     # 행사장 이름은 원문에 없음
+  audience: "대한민국 과학기술인"
+  talks:
+    - label: "제1주제"
+      time: "19:10–19:50"
+      title: "AI 연구자가 바라보는 ‘AI for Science’"
+      subtitle: "AI 연구자의 AI for Science 개발 여정"
+      who: "장OO 선임연구원"
+      org: "한국OOOO연구원"
+      bio: "OO대학교 OO공학 박사(2026) · 한국OOOO연구원 선임연구원(2020~)"
+    - label: "제2주제"
+      time: "19:50–20:30"
+      title: "AI 신뢰성 기술과 정책, 어디까지 왔나?"
+      subtitle: "엔터프라이즈 AI부터 최신 멀티 에이전트까지"
+      who: "박OO 책임연구원"
+      org: "OO보안원"
+      bio: "OO대학교 OO학부 박사(2026) · OO보안원 책임연구원(2021~)"
+  schedule:
+    - {time: "18:30–19:00", label: "저녁식사 및 네트워킹"}
+    - {time: "19:00–19:10", label: "오픈세미나 및 AI 업무혁신 연구회 소개", who: "황OO 선임연구원 (한국OO공사 OO연구원)"}
+    - {time: "19:10–19:50", label: "제1주제", ref: "talks 1"}
+    - {time: "19:50–20:30", label: "제2주제", ref: "talks 2"}
+  contact: "문의  황OO 연구회장  OOOO@OOOO.com"
+  signature: ["KIRD", "AiFrenz"]    # 로고 파일 없음 → 글자 표기
+
+not_on_poster:      # 개요에는 있으나 포스터에 넣지 않는 것과 이유
+  - "참석 규모 '40여 명': 모집 정원인지 예상 인원인지 원문에서 알 수 없음"
+  - "목적 문단, 기대효과 3항목: 보고용 문장. 포스터에서는 발표 제목이 같은 내용을 전달함"
+  - "소요 시간(30분, 10분, 40분): 시간 범위와 중복"
+
+missing_assets: ["logos (개최기관)", speaker_photos, qr_or_registration]
+
+content_analysis:
+  talks: 2
+  schedule_rows: 4
+  text_volume: "적음. 아트와 제목에 면적을 크게 줄 수 있다(정보 블록 캔버스의 25~30%)"
+  structure_hint: "일정표보다 '발표 카드 2개'가 중심. 일정 4줄은 한 줄 띠나 작은 묶음으로"
+  themes: ["연구자의 일에 들어온 AI(업무혁신)", "AI for Science(탐구·발견)", "AI 신뢰성(검증·안전)", "저녁 식사와 네트워킹이 있는 열린 모임"]
+  avoid_motifs: ["회로 머리·로봇·뇌 그림", "악수", "전구"]
+
+open_questions:     # 사용자 확인 대상
+  - "부제(tagline)를 넣을지. 후보(원문 목적 문장에서 줄임): '연구개발 현장의 AI 활용, 어디까지 왔나' / 넣지 않음"
+  - "행사장 이름과 신청 방법(QR·링크)이 있는지"
+  - "개최기관 로고 파일, 연사 사진을 받을 수 있는지"
