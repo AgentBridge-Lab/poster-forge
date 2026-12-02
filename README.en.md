@@ -51,9 +51,9 @@ When the content changes, the concept and the artwork are made again. These six 
 
 ### A third example: a space policy forum
 
-Six drafts for an information-heavy forum with ten speakers and panelists. Names and organizations are written as OO. All six pass the measurement check.
+Six drafts for an information-heavy forum with ten speakers and panelists. Names and organizations are written as OO, and the month and day as 0. All six pass the measurement check.
 
-![Six drafts for a space policy forum](docs/example-3-v2.png)
+![Six drafts for a space policy forum](docs/example-3-v3.png)
 
 ## How it works
 

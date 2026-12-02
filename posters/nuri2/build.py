@@ -39,7 +39,8 @@ def right(c):
 OVER='OO총연합회 – OO센터 공동 우주정책포럼'; TAG='항공우주와 미래사회, 정책적 수월성을 어떻게 확보할 것인가?'
 WHEN='2022 (화) 14:00–16:00'; VENUE='서울 OO컨벤션센터 12층 OO홀'
 SIGN='<span class="sg"><b>OO총연합회</b><b>OO센터</b></span>'
-if REAL: from private_content import A,PANEL,OVER,TAG,WHEN,VENUE,SIGN
+MD='0.0'; YMD='2022. 0. 0.(화)'   # 공개용은 월·일을 0 으로. 실제 날짜는 private_content.py
+if REAL: from private_content import A,PANEL,OVER,TAG,WHEN,VENUE,SIGN,MD,YMD
 def sign(dark):
     """하단 주최 표기. 공개판은 가린 글자, 실제판(--real)은 private_content.real_sign 이 공식 로고를 넣는다."""
     if not REAL: return SIGN
@@ -67,7 +68,7 @@ h1{{left:86px;top:156px;font-family:"D";font-weight:900;font-size:96px;line-heig
 {FOOT}.foot{{color:#0E2A55}}
 """,f"""<img class="ab art" src="assets/art.png" alt="">
 <p class="ab over">{OVER}</p><h1 class="ab">누리호 2차 발사의<br>의의와 미래지향적<br>국가우주개발의 방향</h1><p class="ab tag">{TAG}</p>
-<div class="ab wh"><p class="date num">6.28</p><p class="when num">{WHEN}</p></div><p class="ab vn">{VENUE}</p>
+<div class="ab wh"><p class="date num">{MD}</p><p class="when num">{WHEN}</p></div><p class="ab vn">{VENUE}</p>
 <div class="ab prog"><div class="col">{left(c)}</div><div class="col">{right(c)}</div></div>
 <div class="ab foot">{sign(False)}</div>""")
 
@@ -87,7 +88,7 @@ h1{{left:86px;top:860px;font-family:"D";font-weight:900;font-size:78px;line-heig
 {FOOT}
 """,f"""<p class="ab big" data-art="1">KSLV<span>-Ⅱ</span></p>
 <p class="ab over">{OVER}</p><h1 class="ab">누리호 2차 발사의 의의와<br>미래지향적 국가우주개발의 방향</h1><p class="ab tag">{TAG}</p>
-<p class="ab dt num">6.28</p><p class="ab tm num">{WHEN}</p>
+<p class="ab dt num">{MD}</p><p class="ab tm num">{WHEN}</p>
 <div class="ab prog"><div class="col">{left(c)}</div><div class="col">{right(c)}</div></div>
 <p class="ab vn">{VENUE}</p>
 <div class="ab foot">{sign(True)}</div>""")
@@ -104,7 +105,7 @@ h1{{left:86px;top:890px;font-family:"D";font-weight:700;font-size:98px;line-heig
 .prog{{left:86px;right:86px;top:1350px;border-top:2px solid rgba(242,178,107,.6);padding-top:26px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}.prog .col{{row-gap:14px}}.prog .l{{font-size:29px}}.prog .topic{{font-size:22px}}.prog .w,.prog .pl .k{{font-size:21px}}
 {FOOT}.foot{{color:#C8D0EA}}
 """,f"""<img class="ab art" src="assets/art.png" alt="">
-<p class="ab date num">6.28</p><p class="ab tm num">{WHEN}<span>{VENUE}</span></p>
+<p class="ab date num">{MD}</p><p class="ab tm num">{WHEN}<span>{VENUE}</span></p>
 <p class="ab over">{OVER}</p><h1 class="ab">누리호 2차 발사의<br>의의와 미래지향적<br>국가우주개발의 방향</h1><p class="ab tag">{TAG}</p>
 <div class="ab prog"><div class="col">{left(c)}</div><div class="col">{right(c)}</div></div>
 <div class="ab foot">{sign(True)}</div>""")
@@ -123,7 +124,7 @@ h1{{left:82px;top:138px;font-family:"D";font-weight:800;font-size:116px;line-hei
 """,f"""<img class="ab art" src="assets/art.png" alt="">
 <p class="ab over">{OVER}</p><h1 class="ab">누리호<br>2차 발사의 의의와<br>국가우주개발의 방향</h1>
 <div class="ab bar"></div><p class="ab tag">{TAG}</p>
-<p class="ab dt num">2022. 6. 28.(화)&nbsp;&nbsp;14:00–16:00<span>{VENUE}</span></p>
+<p class="ab dt num">{YMD}&nbsp;&nbsp;14:00–16:00<span>{VENUE}</span></p>
 <div class="ab prog"><div class="col">{left(c)}{right(c)}</div></div>
 <div class="ab foot">{sign(False)}</div>""")
 
@@ -139,7 +140,7 @@ h1{{left:86px;top:1040px;font-family:"D";font-weight:800;font-size:68px;line-hei
 {FOOT}.foot{{color:#C9D6EA}}
 """,f"""<img class="ab art" src="assets/art.png" alt="">
 <p class="ab over">{OVER}</p><h1 class="ab">누리호 2차 발사의 의의와<br>미래지향적 국가우주개발의 방향</h1><p class="ab tag">{TAG}</p>
-<p class="ab dt num">6.28</p><p class="ab tm num">{WHEN}</p>
+<p class="ab dt num">{MD}</p><p class="ab tm num">{WHEN}</p>
 <div class="ab prog"><div class="col">{left(c)}<div class="it"><p class="w" style="color:#C9D6EA">{VENUE}</p></div></div><div class="col">{right(c)}</div></div>
 <div class="ab foot">{sign(True)}</div>""")
 
@@ -156,7 +157,7 @@ h1{{left:86px;top:830px;font-family:"D";font-weight:800;font-size:86px;line-heig
 .prog{{left:86px;right:86px;top:1310px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}.prog .col{{border-top:3px solid #F3B27A;padding-top:24px;row-gap:16px}}.prog .l{{font-size:30px}}.prog .topic{{font-size:23px}}
 {FOOT}.foot{{color:#D9D2CC}}
 """,f"""<img class="ab ph" src="assets/art.png" alt=""><div class="ab tint"></div>
-<p class="ab over">{OVER}</p><p class="ab date num">6.28</p><h1 class="ab">누리호 2차 발사의<br>의의와 미래지향적<br>국가우주개발의 방향</h1>
+<p class="ab over">{OVER}</p><p class="ab date num">{MD}</p><h1 class="ab">누리호 2차 발사의<br>의의와 미래지향적<br>국가우주개발의 방향</h1>
 <p class="ab tm num">{WHEN}<span>{VENUE}</span></p><p class="ab tag">{TAG}</p>
 <div class="ab prog"><div class="col">{left(c)}</div><div class="col">{right(c)}</div></div>
 <div class="ab foot">{sign(True)}</div>""")

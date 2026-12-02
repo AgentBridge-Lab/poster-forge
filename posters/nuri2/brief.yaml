@@ -1,4 +1,4 @@
-# 브리프: 우주정책포럼 (공개용 예시. 사람 이름과 기관은 OO 로 가려 적었다)
+# 브리프: 우주정책포럼 (공개용 예시. 사람 이름과 기관은 OO 로, 날짜의 월·일은 0 으로 적었다)
 # 포스터에는 아래 글자만 쓴다. 새 문구·수치·기관명을 지어내지 않는다.
 purpose: event_notice
 hero: [title, key_visual]
@@ -6,7 +6,7 @@ hero: [title, key_visual]
 overline: "OO총연합회 – OO센터 공동 우주정책포럼"
 title: "누리호 2차 발사의 의의와 미래지향적 국가우주개발의 방향"
 tagline: "항공우주와 미래사회, 정책적 수월성을 어떻게 확보할 것인가?"
-datetime: "2022. 6. 28.(화) 14:00–16:00"
+datetime: "2022. 0. 0.(화) 14:00–16:00"
 venue: "서울 OO컨벤션센터 12층 OO홀"
 
 schedule:
@@ -31,7 +31,7 @@ signature: ["OO총연합회", "OO센터"]   # 로고 파일 없음 → 글자로
 missing_assets: [logos, qr, people_photos]
 
 source_notes:
-  - "공개용 예시. 사람 이름과 기관은 OO 로 가려 적었다"
+  - "공개용 예시. 사람 이름과 기관은 OO 로, 날짜의 월·일은 0 으로 적었다"
 
 content_analysis:
   schedule_rows: 6
