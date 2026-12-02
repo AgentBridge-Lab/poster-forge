@@ -116,3 +116,15 @@ logos:
 rhythm:
   measure:   {rule: "제목 묶음의 줄 사이 간격은 렌더 결과에서 글자가 실제로 차지하는 위치를 측정해 맞춘다. 서체·크기가 다른 줄은 CSS 줄 높이가 같아도 눈에 보이는 간격이 달라진다", evidence: "verdict v9 (p4: 46px 와 61px 로 어긋났음)", check: script}
   equal:     {rule: "한 묶음 안의 줄 간격은 서로 3px 이내로 같게. 묶음과 묶음 사이는 그 2배", evidence: own, check: script}
+
+# --- 2026-12-02 verdict v12 ---
+title_fonts:
+  allowed: ["Gothic A1 800/900", "Pretendard 800/900", "Paperlogy 900", "Hahmlet 800", "IBM Plex Sans KR 700"]
+  banned:  ["Black Han Sans", "Bagel Fat One", "Gasoek One"]
+  why:     "획이 굵고 속공간이 좁은 서체는 큰 제목에서 ㄹ·ㅂ·ㅎ 이 메워져 뭉개져 보인다(같은 지적 3회). bin/check.py 가 서체 파일 이름으로 FAIL 처리"
+vertical:
+  void:        {rule: "글자도 그림도 없는 세로 띠는 240px 미만(1414x2000 기준). 프로그램이 일찍 끝나면 묶음 간격과 글자 크기를 키워 아래까지 배분한다", check: "script(빈띠)"}
+  title_gap:   {rule: "제목과 그다음 글 사이 간격은 제목 글자 크기의 35% 이상", check: "script(간격)"}
+legible_concept:
+  rule: "흔한 도상을 피하되 무엇인지 읽히는 그림이어야 한다. 뜻을 설명해야 하는 추상 도형(원기둥, 덩어리)은 쓰지 않는다. 주제의 사물을 계열 색·한 장면으로 그리는 것은 허용(승인 사례: space-forum-a4 발사체, nuri-p1 단 분리)"
+  check: vlm

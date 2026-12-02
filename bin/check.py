@@ -16,7 +16,7 @@ let n;while(n=w.nextNode()){if(!n.nodeValue.trim())continue;const e=n.parentElem
  for(const b of r.getClientRects()){if(b.width<3||b.height<3)continue;
   out.push({x:b.left,y:b.top,w:b.width,h:b.height,fs:parseFloat(cs.fontSize),fw:parseInt(cs.fontWeight)||400,
             color:cs.webkitTextFillColor&&cs.webkitTextFillColor!=='rgba(0, 0, 0, 0)'?cs.webkitTextFillColor:cs.color,
-            clip:cs.webkitBackgroundClip==='text',blur:cs.filter.includes('blur'),t:n.nodeValue.trim().slice(0,14)});}}
+            clip:cs.webkitBackgroundClip==='text',blur:cs.filter.includes('blur'),h1:!!e.closest('h1'),t:n.nodeValue.trim().slice(0,14)});}}
 const p=document.createElement('pre');p.id='__chk';p.textContent=JSON.stringify(out);document.body.appendChild(p);})();
 </script>"""
 HIDE = "<style>.poster *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}</style>"
@@ -83,6 +83,32 @@ def check(rel):
         need = 3.0 if big else 4.5
         if cr < need:
             issues.append(('대비', f"{cr:.1f}:1 (기준 {need}) 글자 {b['fs']:.0f}px", b['t']))
+    # 뭉개지는 제목 서체 (획이 굵고 속공간이 좁아 ㄹ·ㅂ 같은 글자가 메워짐. verdict v8, v12)
+    for bad, nm in (('blackhansans', 'Black Han Sans'), ('bagelfatone', 'Bagel Fat One'), ('gasoekone', 'Gasoek One')):
+        if bad in html.lower():
+            issues.append(('서체', f"{nm} 은 큰 제목에서 획이 뭉개져 보임. Gothic A1·Pretendard·Paperlogy·Hahmlet 로 교체", ''))
+    # 세로 빈 띠: 글자도 그림도 없는 높이 240px 이상의 띠 (아래 여백 과다, 글자가 가운데에만 몰림. verdict v12)
+    rows = sorted((b['y'], b['y'] + b['h']) for b in boxes)
+    edges = [(0, 86)] + rows + [(2000 - 60, 2000)]
+    cur = edges[0][1]
+    for y0, y1 in edges[1:]:
+        if y0 - cur >= 240:
+            band = bg.crop((60, int(cur) + 10, 1354, int(y0) - 10)).resize((120, max(2, int((y0 - cur) / 12))))
+            vals = [0.299 * r + 0.587 * g + 0.114 * bl for r, g, bl in [band.getpixel((i, j)) for j in range(band.height) for i in range(band.width)]]
+            if statistics.pstdev(vals) < 14:
+                issues.append(('빈띠', f"y {int(cur)}–{int(y0)} ({int(y0 - cur)}px) 에 글자도 그림도 없음. 블록을 다시 배분", ''))
+        cur = max(cur, y1)
+    # 제목과 다음 글 사이 간격: 제목 글자 크기의 35% 이상 (제목과 내용이 붙어 보임. verdict v12)
+    h1 = [b for b in boxes if b.get('h1')]
+    if h1:
+        hb = max(b['y'] + b['h'] for b in h1); hx0 = min(b['x'] for b in h1); hx1 = max(b['x'] + b['w'] for b in h1); fs = max(b['fs'] for b in h1)
+        below = [b for b in boxes if not b.get('h1') and b['y'] >= hb - 4 and b['x'] < hx1 and b['x'] + b['w'] > hx0]
+        if below:
+            nb = min(below, key=lambda b: b['y'])
+            # 글자 상자에는 줄 높이의 위아래 여유가 들어 있어 실제 간격보다 작게 잡힌다
+            gap = nb['y'] - hb + (h1[-1]['h'] - fs) / 2 + (nb['h'] - nb['fs']) / 2
+            if gap < 0.35 * fs:
+                issues.append(('간격', f"제목과 다음 글 사이 {gap:.0f}px (제목 글자 {fs:.0f}px 의 35% = {0.35 * fs:.0f}px 이상 필요)", nb['t']))
     # 글자끼리 겹침
     R = [(b['x'], b['y'], b['x'] + b['w'], b['y'] + b['h'], b['t']) for b in boxes]
     for i in range(len(R)):

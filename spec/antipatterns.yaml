@@ -136,6 +136,11 @@ rules:
     seen_in: ["demo-seminar-p1", "demo-seminar-p3", "demo-seminar-p4", "demo-seminar-p5", "demo-seminar-p6"]
     check: vlm   # bin/check.py 로는 잡히지 않는다. 그림 설명을 쓰기 전에 이 목록과 대조
 
+  - id: A35_unreadable_abstraction
+    rule: "무슨 뜻인지 읽히지 않는 추상 도형을 키 비주얼로 쓰지 않는다(A34 를 피하려다 생기는 반대편 실패). craft.yaml legible_concept 참조"
+    seen_in: ["nuri-p1(원기둥 3개)"]
+    check: vlm
+
 not_adopted:   # 웹 UI 목록에는 있으나 좋은 레퍼런스와 충돌해 금지하지 않은 것
   gradient_text:   {reason: "g01 제목 '잇다', g17 이 사용", condition: "한 포스터에 한 곳, 토큰 색 2개 사이에서만"}
   pill_badge:      {reason: "g01 일정표 구분, g03 회차 표기가 사용", condition: "같은 역할의 라벨에만 일관되게"}

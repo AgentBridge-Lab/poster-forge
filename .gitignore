@@ -16,3 +16,6 @@ posters/ai-seminar/brief.private.yaml
 posters/space-forum*/
 posters/ai-seminar/__pycache__/
 posters/_regress*/
+posters/nuri/private_content.py
+posters/nuri/brief.private.yaml
+posters/nuri/__pycache__/
