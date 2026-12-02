@@ -53,7 +53,7 @@ When the content changes, the concept and the artwork are made again. These six 
 
 Six drafts for an information-heavy forum with ten speakers and panelists. Names and organizations are written as OO. All six pass the measurement check.
 
-![Six drafts for a space policy forum](docs/example-3.png)
+![Six drafts for a space policy forum](docs/example-3-v2.png)
 
 ## How it works
 
@@ -126,7 +126,7 @@ python3 bin/fetchlogo.py <org> <official website URL>                   # fetch 
 python3 palettes/sheet_schemes.py <name>                                # palette swatch sheet
 ```
 
-`posters/ai-seminar/` holds the first example's content brief (`brief.yaml`), draft plan (`plans.yaml`) and typesetting script (`build.py`). `posters/demo2/` holds the second example and `posters/nuri/` the third.
+`posters/ai-seminar/` holds the first example's content brief (`brief.yaml`), draft plan (`plans.yaml`) and typesetting script (`build.py`). `posters/demo2/` holds the second example and `posters/nuri2/` the third.
 
 ## Limitations
 

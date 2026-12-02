@@ -53,7 +53,7 @@
 
 为一场有 10 位发言人和讨论人、信息量较大的论坛制作的 6 张初稿。人名和机构写成 OO。这 6 张全部通过测量检查。
 
-![为太空政策论坛制作的 6 张初稿](docs/example-3.png)
+![为太空政策论坛制作的 6 张初稿](docs/example-3-v2.png)
 
 ## 制作方式
 
@@ -126,7 +126,7 @@ python3 bin/fetchlogo.py <机构> <官方网站地址>            # 获取标志
 python3 palettes/sheet_schemes.py <名称>                 # 配色样张
 ```
 
-`posters/ai-seminar/` 中有第一个示例的内容策划（`brief.yaml`）、初稿策划（`plans.yaml`）和排版脚本（`build.py`），`posters/demo2/` 中是第二个示例，`posters/nuri/` 中是第三个示例。
+`posters/ai-seminar/` 中有第一个示例的内容策划（`brief.yaml`）、初稿策划（`plans.yaml`）和排版脚本（`build.py`），`posters/demo2/` 中是第二个示例，`posters/nuri2/` 中是第三个示例。
 
 ## 局限
 

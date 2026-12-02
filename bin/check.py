@@ -10,16 +10,17 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 JS = r"""<script>
-(function(){const out=[];const w=document.createTreeWalker(document.querySelector('.poster'),NodeFilter.SHOW_TEXT);
-let n;while(n=w.nextNode()){if(!n.nodeValue.trim())continue;const e=n.parentElement,cs=getComputedStyle(e);
+/* 웹폰트가 다 불러와진 뒤에 잰다. 그전에 재면 대체 서체 폭으로 측정돼 겹침을 놓친다(verdict v13) */
+document.fonts.ready.then(function(){const out=[];const w=document.createTreeWalker(document.querySelector('.poster'),NodeFilter.SHOW_TEXT);
+let n;while(n=w.nextNode()){if(!n.nodeValue.trim())continue;const e=n.parentElement,cs=getComputedStyle(e);if(e.closest('[data-art]'))continue;   /* 그림 역할의 글자 조형(일부러 잘라 낸 큰 글자)은 검사 제외 */
  const r=document.createRange();r.selectNodeContents(n);
  for(const b of r.getClientRects()){if(b.width<3||b.height<3)continue;
   out.push({x:b.left,y:b.top,w:b.width,h:b.height,fs:parseFloat(cs.fontSize),fw:parseInt(cs.fontWeight)||400,
             color:cs.webkitTextFillColor&&cs.webkitTextFillColor!=='rgba(0, 0, 0, 0)'?cs.webkitTextFillColor:cs.color,
             clip:cs.webkitBackgroundClip==='text',blur:cs.filter.includes('blur'),h1:!!e.closest('h1'),t:n.nodeValue.trim().slice(0,14)});}}
-const p=document.createElement('pre');p.id='__chk';p.textContent=JSON.stringify(out);document.body.appendChild(p);})();
+const p=document.createElement('pre');p.id='__chk';p.textContent=JSON.stringify(out);document.body.appendChild(p);});
 </script>"""
-HIDE = "<style>.poster *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}</style>"
+HIDE = "<style>.poster *:not([data-art]):not([data-art] *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}</style>"
 
 
 def lum(c):
@@ -109,13 +110,20 @@ def check(rel):
             gap = nb['y'] - hb + (h1[-1]['h'] - fs) / 2 + (nb['h'] - nb['fs']) / 2
             if gap < 0.35 * fs:
                 issues.append(('간격', f"제목과 다음 글 사이 {gap:.0f}px (제목 글자 {fs:.0f}px 의 35% = {0.35 * fs:.0f}px 이상 필요)", nb['t']))
+    # 로고: 조판 파일에 로고 이미지가 하나도 없으면 알린다(가려 적은 공개용 예시는 예외라 FAIL 로 세지 않음)
+    if 'assets/logos/' not in html:
+        print(f"      [주의] {name}: 개최기관 로고가 없음. bin/fetchlogo.py 로 공식 홈페이지에서 받았는지, 못 구한 이유를 보고했는지 확인")
     # 글자끼리 겹침
-    R = [(b['x'], b['y'], b['x'] + b['w'], b['y'] + b['h'], b['t']) for b in boxes]
+    # 줄 높이의 여유를 빼고 글자 크기(em) 높이로 줄인 상자끼리 비교한다. 2px 이상 겹치면 FAIL
+    # (verdict v13: 제목 둘째 줄 끝 글자가 오른쪽 시간 글자와 겹친 것을 이전 기준이 놓쳤다)
+    R = [(b['x'], b['y'] + (b['h'] - b['fs']) / 2, b['x'] + b['w'], b['y'] + (b['h'] + b['fs']) / 2, b['t']) for b in boxes]
     for i in range(len(R)):
         for j in range(i + 1, len(R)):
             a, c = R[i], R[j]
             ox, oy = min(a[2], c[2]) - max(a[0], c[0]), min(a[3], c[3]) - max(a[1], c[1])
-            if ox > 6 and oy > 0.45 * min(a[3] - a[1], c[3] - c[1]):
+            if ox <= 2 and oy > 2 and ox > -28 and (boxes[i].get('h1') != boxes[j].get('h1')):
+                issues.append(('글자근접', f"제목 글자와 다른 글자가 같은 높이에서 {-ox:.0f}px 거리로 붙어 있음(28px 이상 띄울 것)", f"{a[4]} / {c[4]}"))
+            if ox > 2 and oy > 2:
                 issues.append(('글자겹침', "두 글자 상자가 겹침", f"{a[4]} / {c[4]}"))
     return name, issues, len(boxes)
 

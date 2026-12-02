@@ -3,7 +3,7 @@
 purpose: event_notice
 hero: [title, key_visual]
 
-overline: "한국OOOO총연합회 – 국가OOOO센터 공동 우주정책포럼"
+overline: "OO총연합회 – OO센터 공동 우주정책포럼"
 title: "누리호 2차 발사의 의의와 미래지향적 국가우주개발의 방향"
 tagline: "항공우주와 미래사회, 정책적 수월성을 어떻게 확보할 것인가?"
 datetime: "2022. 6. 28.(화) 14:00–16:00"
@@ -11,22 +11,22 @@ venue: "서울 OO컨벤션센터 12층 OO홀"
 
 schedule:
   - {time: "14:00–14:03", label: "개회", who: "사회자"}
-  - {time: "14:03–14:10", label: "환영사", who: "이OO 회장 (한국OOOO총연합회)"}
-  - {time: "14:10–14:30", label: "발제 1", topic: "누리호 2차 발사의 의의와 미래지향적 국가우주개발", who: "이OO 본부장 (한국OOOO연구원)"}
-  - {time: "14:30–14:50", label: "발제 2", topic: "미래지향적 우주개발 거버넌스 개편의 이슈와 쟁점", who: "안OO 팀장 (국가OOOO센터)"}
+  - {time: "14:03–14:10", label: "환영사", who: "이OO 회장 (OO총연합회)"}
+  - {time: "14:10–14:30", label: "발제 1", topic: "누리호 2차 발사의 의의와 미래지향적 국가우주개발", who: "이OO 본부장 (OO연구원)"}
+  - {time: "14:30–14:50", label: "발제 2", topic: "미래지향적 우주개발 거버넌스 개편의 이슈와 쟁점", who: "안OO 팀장 (OO센터)"}
   - time: "14:50–15:50"
     label: "라운드테이블 토론"
-    chair: "이OO 기자 (OO일보, OO기자협회장)"
+    chair: "이OO 기자 (OO일보, OO협회장)"
     panel:
-      - "방OO 교수 (OO대 항공우주공학과)"
-      - "권OO 교수 (OO대 OO공학부)"
-      - "한OO 부문장 (한국OOOO산업 OO부문)"
-      - "윤OO 교수 (OO대 행정학과)"
-      - "김OO 연구위원 (OOOO연구원)"
-      - "김OO 실장 (OOOO진흥원)"
+      - "방OO 교수 (OO대 OO학과)"
+      - "권OO 교수 (OO대 OO학부)"
+      - "한OO 부문장 (OO산업 OO부문)"
+      - "윤OO 교수 (OO대 OO학과)"
+      - "김OO 연구위원 (OO연구원)"
+      - "김OO 실장 (OO진흥원)"
   - {time: "15:50–16:00", label: "플로어", topic: "플로어 질문에 대한 답변 및 토론", who: "사회자"}
 
-signature: ["한국OOOO총연합회", "국가OOOO센터"]   # 로고 파일 없음 → 글자로만 표기. 로고를 그리거나 지어내지 않는다
+signature: ["OO총연합회", "OO센터"]   # 로고 파일 없음 → 글자로만 표기. 로고를 그리거나 지어내지 않는다
 
 missing_assets: [logos, qr, people_photos]
 

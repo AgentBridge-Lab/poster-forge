@@ -29,6 +29,12 @@ cands, ci_links = [], []
 for pg in [home] + extra:
     try:
         h = get(pg)
+        # 첫 화면이 소개 영상·이동 페이지인 사이트: location.href 로 넘기는 본문 페이지를 한 번 따라간다
+        jump = re.search(r"location\.href\s*=\s*['\"]([^'\"]+)['\"]", h)
+        if jump and len(h) < 6000:
+            pg = urllib.parse.urljoin(pg, jump.group(1))
+            print('본문 페이지로 이동:', pg)
+            h = get(pg)
     except Exception as e:
         print('열기 실패', pg, e)
         continue

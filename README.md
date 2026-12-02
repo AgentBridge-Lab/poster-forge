@@ -53,7 +53,7 @@
 
 발표자와 토론자가 10명인, 정보가 많은 포럼으로 만든 6장입니다. 사람 이름과 기관은 OO로 가려 적었습니다. 이 6장은 측정 검사를 모두 통과합니다.
 
-![우주정책포럼으로 만든 시안 6개](docs/example-3.png)
+![우주정책포럼으로 만든 시안 6개](docs/example-3-v2.png)
 
 ## 어떻게 만드는가
 
@@ -126,7 +126,7 @@ python3 bin/fetchlogo.py <기관> <공식 홈페이지 주소>      # 로고 후
 python3 palettes/sheet_schemes.py <이름>                 # 배색 견본 시트
 ```
 
-`posters/ai-seminar/`에 첫 예시의 내용 기획(`brief.yaml`), 시안 기획(`plans.yaml`), 조판 스크립트(`build.py`)가 있고, `posters/demo2/`에 두 번째 예시, `posters/nuri/`에 세 번째 예시가 있습니다.
+`posters/ai-seminar/`에 첫 예시의 내용 기획(`brief.yaml`), 시안 기획(`plans.yaml`), 조판 스크립트(`build.py`)가 있고, `posters/demo2/`에 두 번째 예시, `posters/nuri2/`에 세 번째 예시가 있습니다.
 
 ## 한계
 
