@@ -15,3 +15,6 @@ posters/ai-seminar/private_content.py
 posters/ai-seminar/brief.private.yaml
 posters/space-forum*/
 posters/ai-seminar/__pycache__/
+# 실제 행사 이름이 들어간 예시(공개 저장소에서 제외)
+posters/ai-seminar*/
+posters/_regress*/

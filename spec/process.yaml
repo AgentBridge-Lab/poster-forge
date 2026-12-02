@@ -53,7 +53,7 @@ steps:
     out: poster.html
 
   - id: 7_measure
-    do: "렌더 후 DOM 측정으로 craft·antipatterns 의 script 항목 판정"
+    do: "python3 bin/check.py posters/<이름> 으로 겹침(글자 아래·옆 바탕의 복잡도), 대비, 최소 글자 크기, 가장자리 여백, 글자끼리 겹침을 잰다. FAIL 이면 고치고 다시. 사람에게 보여주기 전에 반드시 통과시킨다"
     gate: script
 
   - id: 8_critique

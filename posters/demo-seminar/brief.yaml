@@ -1,0 +1,24 @@
+# 브리프: 가상의 세미나 (README 예시용으로 지어낸 행사. 실제 행사·인물·기관과 무관)
+purpose: event_notice
+hero: [title, key_visual]
+on_poster:
+  overline: "OO부 · 한국OO연구원"
+  title: "2027 신흥기술 국제협력 정책세미나"
+  title_split: ["신흥기술 국제협력", "정책세미나"]
+  tagline: "기술 전환기의 과학기술외교, 무엇을 준비할 것인가"
+  datetime: "2027. 3. 18.(목) 14:00–17:00"
+  venue: "서울 OO컨벤션센터 3층 OO홀"
+  schedule:
+    - {time: "14:00–14:10", label: "개회사", who: "김OO 국장 (OO부 OO정책국)"}
+    - {time: "14:10–14:50", label: "기조발제", topic: "신흥기술과 국제 규범의 형성", who: "이OO 원장 (한국OO연구원)"}
+    - {time: "14:50–15:20", label: "발제 1", topic: "인공지능 국제 거버넌스의 쟁점과 대응", who: "박OO 센터장 (국가OOOO센터)"}
+    - {time: "15:20–15:50", label: "발제 2", topic: "핵심 광물과 공급망 협력의 과제", who: "최OO 선임연구위원 (OO경제연구원)"}
+    - {time: "15:50–16:00", label: "휴식"}
+    - time: "16:00–16:50"
+      label: "종합토론"
+      chair: "정OO 교수 (OO대학교 국제학부)"
+      panel: ["강OO 과장 (OO부 OO과)", "윤OO 책임연구원 (한국OO기술연구원)", "한OO 이사 (OO산업협회)"]
+    - {time: "16:50–17:00", label: "폐회"}
+  contact: "문의  세미나 운영사무국  02-000-0000"
+missing_assets: [speaker_photos, qr_or_registration]
+logo_note: "아래쪽 로고는 배치 예시로 넣은 정부 CI(행정안전부 공식 홈페이지)이며 해당 기관은 이 예시와 관련이 없다"
