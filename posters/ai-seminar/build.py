@@ -37,7 +37,8 @@ else:
 def B(s): return s      # 공개용은 이름·소속·메일을 OO 로 가려 적는다(흐림 처리는 쓰지 않음)
 def talk(i,c1,c2): l,t,h,s,w,o,b=T[i]; return f'<div class="talk"><p class="lb" style="color:{c1}">{l}<span class="num">{t}</span></p><h3>{h}</h3><p class="sub">{s}</p><p class="who">{B(w)}<span>{B(o)}</span></p><p class="bio" style="color:{c2}">{B(b)}</p></div>'
 def sched(c1): return f'<div class="sch"><span class="t num" style="color:{c1}">18:30–19:00</span><span><b>저녁식사 및 네트워킹</b></span><span class="t num" style="color:{c1}">19:00–19:10</span><span><b>오픈세미나 및 AI 업무혁신 연구회 소개</b> <i>{B(INTRO)}</i></span><span class="t num" style="color:{c1}">19:10–19:50</span><span><b>제1주제</b> <i>{B(SP[0])}</i></span><span class="t num" style="color:{c1}">19:50–20:30</span><span><b>제2주제</b> <i>{B(SP[1])}</i></span></div>'
-DATE='2026. 7. 23.(목) 18:30–20:30'; VENUE='대전광역시 유성구 도룡동'; AUD='대한민국 과학기술인'; 
+DATE='2026. 7. 23.(목) 18:30–20:30' if REAL else '2026. 0. 0.(목) 18:30–20:30'; MD='7.23' if REAL else '0.0'; YMD='2026. 7. 23.(목)' if REAL else '2026. 0. 0.(목)'   # 공개용은 월·일을 0 으로
+VENUE='대전광역시 유성구 도룡동'; AUD='대한민국 과학기술인'; 
 LG='../../assets/logos/'
 def logos(white):
     def img(d,e,h,wv): return f'<img src="{LG}{d}/logo{"_white" if white and wv else ""}.{e}" alt="" style="height:{h}px">'
@@ -79,7 +80,7 @@ h1{left:86px;top:1010px;font-family:"D";font-weight:900;font-size:84px;line-heig
 <path d="M430 20 L548 248 H312 Z" fill="#59BBF1"/>
 <rect x="1030" y="20" width="190" height="910" fill="#EFEFEF"/><rect x="930" y="20" width="390" height="120" fill="#EFEFEF"/><rect x="930" y="810" width="390" height="120" fill="#EFEFEF"/>
 <rect x="1030" y="140" width="190" height="60" fill="#59BBF1"/></svg>
-<p class="ab yr num">2026</p><p class="ab dt num">7.23</p><p class="ab tm num">(목)<br>18:30–20:30</p>
+<p class="ab yr num">2026</p><p class="ab dt num">{MD}</p><p class="ab tm num">(목)<br>18:30–20:30</p>
 <h1 class="ab">AI 업무혁신 연구회 오픈세미나</h1>
 <p class="ab meta"><b>{B(OVER)}</b>{VENUE}&nbsp;&nbsp;|&nbsp;&nbsp;{AUD}</p>
 <div class="ab cols">{talk(0,'#FFD9C7','#E3F3FB')}{talk(1,'#FFD9C7','#E3F3FB')}</div>
@@ -98,7 +99,7 @@ h1{left:86px;top:140px;font-family:"D";font-weight:900;font-size:98px;line-heigh
 .foot{left:86px;right:86px;bottom:56px;display:flex;justify-content:space-between;font-size:22px;font-weight:600;color:#CCFBF1}.foot .sg{display:flex;gap:30px;font-weight:800;color:#fff}
 ''',f'''<img class="ab art" src="assets/art.png" alt="">
 <p class="ab over">{B(OVER)}</p><h1 class="ab">AI 업무혁신<br>연구회<br>오픈세미나</h1>
-<p class="ab dt num">7.23</p><p class="ab tm num">2026 (목) 18:30–20:30<span>{VENUE} · {AUD}</span></p>
+<p class="ab dt num">{MD}</p><p class="ab tm num">2026 (목) 18:30–20:30<span>{VENUE} · {AUD}</span></p>
 <div class="ab talks">{talk(0,'#5EEAD4','#99F6E4')}{talk(1,'#5EEAD4','#99F6E4')}</div>
 <div class="ab bt">{sched('#5EEAD4')}</div>
 <div class="ab foot"><span>{CONTACT}</span>{logos(True)}</div>''')
@@ -116,7 +117,7 @@ h1{left:80px;top:138px;font-family:"D";font-size:178px;line-height:1.06;letter-s
 .foot{left:86px;bottom:52px;width:640px;font-size:21px;font-weight:600;line-height:1.6;color:#111;display:grid;row-gap:18px}
 ''',f'''<img class="ab art" src="assets/art.png" alt="">
 <p class="ab over">{B(OVER)}</p><h1 class="ab">AI<br>업무혁신<small>연구회 오픈세미나</small></h1>
-<div class="ab bar"></div><p class="ab dt num">2026. 7. 23.(목)<br>18:30–20:30<span>{VENUE} · {AUD}</span></p>
+<div class="ab bar"></div><p class="ab dt num">{YMD}<br>18:30–20:30<span>{VENUE} · {AUD}</span></p>
 <div class="ab talks">{talk(0,'#B8442A','#3C6E71')}{talk(1,'#B8442A','#3C6E71')}</div>
 <div class="ab bt">{sched('#0D4A4E')}</div>
 <div class="ab foot">{logos(False)}<span>{CONTACT}</span></div>''')
@@ -134,7 +135,7 @@ h1{left:86px;top:1040px;font-family:"D";font-weight:800;font-size:96px;line-heig
 .foot{left:86px;right:86px;bottom:52px;display:flex;justify-content:space-between;font-size:21px;font-weight:600;color:#CFE9E5}.foot .sg{display:flex;gap:30px;font-weight:800;color:#fff}
 ''',f'''<img class="ab art" src="assets/art.png" alt=""><div class="ab ln"></div>
 <p class="ab over">{B(OVER)}</p><h1 class="ab">AI 업무혁신<br>연구회<br>오픈세미나</h1>
-<p class="ab dt num">7.23</p><p class="ab tm num">2026 (목) 18:30–20:30<span>{VENUE} · {AUD}</span></p>
+<p class="ab dt num">{MD}</p><p class="ab tm num">2026 (목) 18:30–20:30<span>{VENUE} · {AUD}</span></p>
 <div class="ab talks">{talk(0,'#62C6BF','#A9D9D4')}{talk(1,'#62C6BF','#A9D9D4')}</div>
 <div class="ab bt">{sched('#F8ED43')}</div>
 <div class="ab foot"><span>{CONTACT}</span>{logos(True)}</div>''')
@@ -151,7 +152,7 @@ h1{left:86px;top:820px;font-family:"D";font-weight:800;font-size:112px;line-heig
 .bt{left:86px;right:86px;top:1640px;border-top:1px solid rgba(220,227,242,.45);padding-top:24px}
 .foot{left:86px;right:86px;bottom:52px;display:flex;justify-content:space-between;font-size:21px;font-weight:600;color:#DCE3F2}
 ''',f'''<img class="ab ph" src="assets/art.png" alt=""><div class="ab tint"></div>
-<p class="ab over">{B(OVER)}</p><p class="ab dt num">7.23</p>
+<p class="ab over">{B(OVER)}</p><p class="ab dt num">{MD}</p>
 <h1 class="ab">AI 업무혁신 연구회<br>오픈세미나</h1>
 <p class="ab tm num">2026 (목) 18:30–20:30<span>{VENUE} · {AUD}</span></p>
 <div class="ab cols">{talk(0,'#F3B670','#B9C4DC')}{talk(1,'#F3B670','#B9C4DC')}</div>
