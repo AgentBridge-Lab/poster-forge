@@ -1,0 +1,83 @@
+# 사용자 판정 기록. 비평자는 이 기록을 기준으로 삼는다. 새 판정은 아래에 추가만 한다.
+- id: v1
+  date: 2026-12-02
+  subject: "posters/space-forum-a, -b, -c (우주정책포럼 시안)"
+  verdict:
+    b: "가장 사람이 만든 것처럼 보임. 그래도 조금 부족"
+    a: "AI 티가 많이 남"
+    c: "AI 티가 많이 남"
+  my_reading:   # 사용자 말이 아니라 작성자의 해석
+    - "B 만 아트에 면적과 덩어리가 있다. A·C 는 가는 선과 점뿐"
+    - "세 장 모두 일정표가 웹페이지 표처럼 보인다"
+    - "A·C 는 위에서 아래로 문서처럼 쌓였고 날짜가 묻혔다"
+    - "A·C 는 제목 처리(굵게/가늘게/굵게)와 서체(Pretendard 단독)가 똑같이 나왔다"
+  led_to: "craft.yaml presence, program_typography, fonts_available"
+- id: v2
+  date: 2026-12-02
+  subject: "posters/space-forum-b2, 그리고 a·c 원안"
+  verdict:
+    b2: "좋다('누리'가 크게 적힌 개선본)"
+    a: "여전히 퀄리티가 떨어져 보임"
+    c: "여전히 퀄리티가 떨어져 보임"
+  user_reason: "배경에 디자인적 요소가 없는 것(배경 그라데이션, 글씨 효과 등 각종 디자인 요소)이 가장 문제"
+  user_rule: "모든 시안의 퀄리티가 충분해야 그때 디자인을 선택한다"
+  led_to: "craft.yaml presence.finish 를 필수 3곳 적용으로 변경, antipatterns A31, A22 완화. a2·c2 제작"
+- id: v3
+  date: 2026-12-02
+  subject: "posters/space-forum-a2, -c2"
+  verdict: {a2: "별로", c2: "별로. 글자와 디자인 도형이 겹쳐져 있음"}
+  my_reading:
+    - "글자를 도형 위에 올리거나 기울인 것이 지저분하게 보였다(내가 넣은 '겹침=긴장' 규칙의 부작용)"
+    - "SVG 기본 도형으로 그린 사물(궤적 띠, 원탁)은 도식처럼 보인다"
+  led_to: "antipatterns A32, A33. craft presence.tension 수정. codex 이미지 생성으로 a3, c3 제작"
+- id: v4
+  date: 2026-12-02
+  subject: "posters/space-forum-a3, -c3"
+  verdict: "핵심적으로 색상 조합이 별로"
+  user_proposal: "보기 좋은 색상 조합을 색상 코드로 미리 DB화해 두고 선택해서 쓰는 편이 안전"
+  my_reading: ["a3 는 스스로 금지한 남색+주황+크림(A30)을 다시 썼다", "c3 의 짙은 청록+코랄+크림도 모델이 자주 고르는 조합"]
+  led_to: "palettes/ (build.py, palettes.json 929개, sheet.py), craft.yaml color"
+- id: v5
+  date: 2026-12-02
+  subject: "배색 견본 시트(평면 3~4색)와 a3·c3"
+  verdict: "내가 말하는 퀄리티의 포스터는 훨씬 더 많은 색이 들어가야 하고 그라데이션 같은 요소가 많다"
+  user_refs: [g03, g04, g02, g08, g09]
+  my_reading: ["'많은 색'은 서로 다른 색상이 아니라 한 계열 안의 많은 단계와 그라데이션(측정으로 확인)", "아트도 바탕과 같은 계열로 그려야 한 덩어리로 보인다"]
+  led_to: "craft.yaml color_model, antipatterns A01 수정, a4·c4 제작"
+- id: v6
+  date: 2026-12-02
+  subject: "posters/space-forum-a4, -c4"
+  verdict: "마음에 든다"
+  user_principles:
+    - "배경과 그래픽을 같은 색상 계열로 구성. 아주 다른 색은 쓰지 않음"
+    - "배경 위에 디자인 요소를 덧입힌 형태"
+    - "배경, 디자인 요소, 글씨체가 서로 비슷한 스타일"
+    - "배경과 글이 어우러져야 하고, 너무 다른 색을 쓰면 AI 티가 난다"
+    - "디자인 요소는 집중적으로만 들어간다"
+    - "글자 뒤 그림자 효과 등 처리는 포스터마다 다양"
+  led_to: "craft.yaml harmony, palettes/schemes.json(계열 배색 59개), palettes/sheet_schemes.py"
+- id: v7
+  date: 2026-12-02
+  subject: "방식의 다양성"
+  verdict: "이대로만 하면 단조로울 것 같다. '누리' 포스터(b2)도 마음에 든다. 이건 그래픽이 강조된 것"
+  my_reading: ["계열 그라데이션 방식은 여러 방식 중 하나여야 한다", "b2 처럼 대비와 큰 그래픽이 주인공인 방식도 승인된 방식"]
+  led_to: "spec/modes.yaml (모드 6개, 승인 2개), harmony 규칙의 적용 범위 한정"
+- id: v8
+  date: 2026-12-02
+  subject: "posters/ai-seminar-p1 ~ p6 (모드별 시안 6개)"
+  verdict:
+    p1: "디자인 만족"
+    p2: "디자인 만족, 색 조합은 별로(노랑+파랑+빨강)"
+    p3: "디자인 만족"
+    p4: "디자인 만족"
+    p5: "세미나명 글씨체가 약간 뭉개져 보임(Bagel Fat One)"
+    p6: "색 조합이 이상함(남색+파랑 띠+진홍 띠+금색)"
+  user_request: "개최기관 CI 를 맨 위나 맨 아래에 넣는 경우가 많다. 레퍼런스에서 위치를 학습하고, 공식 CI 가 검색되면 함께 넣도록 코드 수정"
+  led_to: "p2 색 교체(ref-g16-si30), p5 서체 교체, p6 색을 남색 한 계열로, craft.yaml logos, bin/fetchlogo.py, assets/logos/, modes.yaml 상태 갱신"
+  note_fonts: "Bagel Fat One, Gasoek One 은 제목에 쓰지 않는다(뭉개짐·납작함). 날짜 숫자도 제목과 같은 서체로"
+- id: v9
+  date: 2026-12-02
+  subject: "posters/ai-seminar-p1 ~ p6 수정본"
+  verdict: "다 마음에 든다. 단 p4 는 제목 부분의 위아래 빈 공간이 일정하지 않고, p6 은 심미적으로 예쁘지 않다"
+  my_reading: ["p4: 글자 상자가 아니라 실제 글자(잉크) 사이 간격이 46/61 로 달랐다", "p6: 사진과 무관한 색 띠를 쌓은 구성이 문제. 색도 사진에서 나오지 않았다"]
+  led_to: "p4 제목 줄 간격을 실측 46px 로 통일(묶음 사이 92px). p6 은 사진에서 뽑은 남색·호박색으로, 제목을 사진 하단 번짐 위에 올리는 구성으로 재조판. craft.yaml rhythm, modes.yaml photo 갱신"

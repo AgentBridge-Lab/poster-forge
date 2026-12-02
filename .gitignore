@@ -1,0 +1,17 @@
+# 렌더 결과·작업 로그 (다시 만들 수 있음)
+out/
+logs/
+preview/
+.DS_Store
+# 다른 사람이 만든 포스터(기준 자료). 저작권이 있어 저장소에 올리지 않는다
+refs/
+posters/kird-itda/
+# 기관 로고(상표). bin/fetchlogo.py 로 공식 홈페이지에서 직접 받는다
+assets/logos/
+# 에이전트 작업 상태
+.omc/
+# 실제 행사 내용(실명·연락처)
+posters/ai-seminar/private_content.py
+posters/ai-seminar/brief.private.yaml
+posters/space-forum*/
+posters/ai-seminar/__pycache__/

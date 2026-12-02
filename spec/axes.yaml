@@ -1,0 +1,64 @@
+# 디자인 축 v0 (2026-12-02)
+# 포스터 한 장 = 축마다 값 하나를 고른 조합(direction). 값은 refs/good 에서 귀납했다.
+# 템플릿은 두지 않는다. 좌표는 CSS grid/flex 가 계산하고 LLM 은 좌표를 쓰지 않는다.
+
+axes:
+  skeleton:   # 큰 덩어리의 배치
+    stack_center:      {desc: "전부 가운데 정렬로 위에서 아래로", refs: [g02, g10, g14, g17]}
+    title_left_program_right: {desc: "좌 제목·일시, 우 좁은 프로그램 열", refs: [g03, g11]}
+    program_left_art_right:   {desc: "좌 제목+프로그램, 우 세로로 긴 아트", refs: [g12]}
+    title_art_program: {desc: "상 제목, 중 아트, 하 2단 일정", refs: [g04, g20]}
+    art_top_info_split: {desc: "상 아트 띠, 하 좌우 2단 정보", refs: [g06]}
+    sidebar_split:     {desc: "좁은 정보 사이드바 + 넓은 아트 면", refs: [g19]}
+    title_card_grid:   {desc: "제목 + 균등 카드 격자", refs: [g13]}
+    title_art_table:   {desc: "좌상 제목, 우 아트, 하단 표(표 옆에 인물)", refs: [g01]}
+
+  ground:     # 바탕
+    dark_solid:   {refs: [g11, g12, g14, g17]}
+    light_solid:  {refs: [g20]}
+    color_flat:   {desc: "채도 있는 단색 면", refs: [g06, g16]}
+    soft_gradient: {desc: "같은 색상 안의 2색 그라데이션", refs: [g03, g04, g09]}
+    stock_tech:   {desc: "육각형·입자 스톡 배경. 기본값으로 쓰지 않는다", refs: [g02, g08, g10, g15]}
+
+  palette:    # 주색 1 + 보조 1 + 강조 0~1. 무채색 제외 3색 이하
+    mono_accent:  {desc: "한 색상 계열 + 강조 1색", refs: [g11, g12, g16, g20]}
+    duo:          {desc: "대비되는 2색", refs: [g01, g06, g19]}
+    tint_family:  {desc: "한 색상의 명도 단계만", refs: [g03, g04]}
+
+  type:       # 서체 1~2종. 크기 단계 5개 이하
+    heavy_gothic_title: {desc: "굵은 고딕 제목 + 같은 가족 본문", refs: [g01, g04, g12]}
+    display_title:      {desc: "개성 있는 제목용 서체 1종 + 중립 본문", refs: [g03, g17]}
+    condensed_caps:     {desc: "좁고 큰 영문 대문자 제목", refs: [g20]}
+    lettering:          {desc: "제목 자체를 도형으로 그림(art.kind=lettering 과 함께)", refs: [g01, g16]}
+
+  density:    # 본문 정보량
+    airy:    {desc: "정보 블록 3개 이하", refs: [g10, g17]}
+    medium:  {refs: [g01, g11, g12]}
+    dense:   {desc: "블록 7개 이상. 구분선과 2단으로 정리, 상자 금지", refs: [g04, g06, g20]}
+
+  info_surface: # 정보 블록을 담는 방식
+    rules_only:   {desc: "가는 구분선만", refs: [g03, g11, g16, g20]}
+    label_bar:    {desc: "섹션 제목만 색 띠, 본문은 바탕 위", refs: [g12, g06]}
+    white_panel:  {desc: "밝은 패널 1~2개에 모아 담음", refs: [g01, g04]}
+    table_grid:   {desc: "표 선", refs: [g02, g14]}
+
+  art:        # key_visual 칸 명세. kind 는 한 포스터에 하나
+    kind:
+      lettering:   {make: code_svg,   desc: "글자를 도형으로 조립", refs: [g01, g16]}
+      generative:  {make: code_svg,   desc: "입자·선·격자를 스크립트로 생성(seed 고정)", refs: [g11, g12, g20]}
+      render_3d:   {make: image_model, desc: "오브제 하나를 단색 배경으로 생성 후 배경 제거", refs: [g04, g09]}
+      flat_illust: {make: image_model_or_assets, desc: "평면 벡터 삽화. 팔레트 3~4색 고정", refs: [g03, g05, g06, g19]}
+      photo:       {make: real_asset, desc: "실제 사진 + 듀오톤/그라데이션 덮기", refs: [g07]}
+      none:        {desc: "아트 없이 타이포만", refs: [g17]}
+    spec_fields:   # 아트 칸마다 반드시 채운다
+      concept:    "주제를 바꾼 시각 은유 한 문장. 은유 없이 주제어를 그대로 그린 것은 불합격"
+      kind:       "위 kind 중 하나"
+      colors:     "토큰 팔레트의 부분집합. 이미지 모델 결과는 후처리로 팔레트에 사상"
+      quiet_zone: "글자가 올라갈 영역. 아트는 이 영역을 비운다"
+      bleed:      "가장자리 밖으로 흘릴 변(없으면 none). 사각 틀 안에 가두지 않는다"
+
+conflicts:   # 함께 고를 수 없는 조합
+  - [density.dense, skeleton.stack_center]          # 가운데 정렬은 정보가 많으면 읽히지 않는다
+  - [density.dense, info_surface.white_panel, art.kind.flat_illust]  # 상자+삽화+과밀 = bad/b01, b02 형
+  - [ground.stock_tech, art.kind.render_3d]         # 배경과 오브제가 다툰다
+  - [type.lettering, art.kind.flat_illust]          # 아트가 두 덩어리가 된다

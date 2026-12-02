@@ -1,0 +1,61 @@
+# 시안 6개 병렬 기획 (모드별 1개). 내용은 brief.yaml on_poster 공통. 서로 구성·색·서체·아트가 겹치지 않게 배정.
+# 공통: 캔버스 1414x2000, 글자는 코드 조판, 글자를 도형 위에 올리지 않음, 발표 2건은 '발표 카드'로.
+
+p1_tonal_3d:
+  mode: tonal_3d            # approved
+  concept: "저녁의 실험대. 플라스크(AI for Science)와 방패(AI 신뢰성)가 한 받침 위에 나란히 놓인다 — 병치"
+  color: {source: "schemes: tw-orange-light", ground: ["#F97316", "#FB923C", "#FED7AA"], art: ["#FFFFFF", "#FFF7ED", "#FFEDD5"], deep: "#7C2D12", accent: null}
+  note_color: "흰 글자 대비가 낮은 계열(위 2.8, 아래 1.4). 흰색은 상단의 큰 제목·날짜에만, 나머지는 흰 판 위 짙은 갈색"
+  art: {by: codex, prompt_core: "soft matte 3D diorama: a round pedestal holding a glass laboratory flask with a softly glowing liquid, a rounded shield with a check mark, and a small stack of papers; everything in whites, creams and warm orange tones with rich soft shading", zone: "가운데 34~66%"}
+  type: {display: "Paperlogy 900", effect: "짙은 주황갈색 그림자"}
+  layout: "상단 좌 제목 2줄 + 우 날짜 / 중단 아트 / 하단 발표 카드 2개(흰 판 나란히) + 그 아래 일정 한 줄 띠"
+
+p2_bold_graphic:
+  mode: bold_graphic        # approved
+  concept: "'AI' 두 글자를 크게 조립. A 는 위로 솟는 화살(혁신), I 는 깜박이는 입력 커서(업무) — 융합"
+  color: {source: "palettes: wada154-l1", ground: "#FFF200", main: "#006EB8", accent: "#CC1236", ink: "#111111"}
+  art: {by: svg_code, spec: "A·I 를 굵은 기하 도형으로. 좌우·상단 재단 밖으로 잘림, 캔버스 40% 이상. 커서(I) 옆 빈 속공간에 날짜를 맞물림. 2차 디테일은 화살 끝의 겹침 색 한 곳", zone: "상단 0~46%"}
+  type: {display: "Gasoek One(영문·숫자), Paperlogy 900(한글)", effect: "없음"}
+  layout: "상단 글자 조형 / 그 아래 제목 한 줄 크게 / 하단 2단: 좌 제1주제, 우 제2주제. 굵은 검정 선 하나로 구분, 판 없음"
+
+p3_dark_glow:
+  mode: dark_glow           # untested
+  concept: "빛나는 핵(AI)을 여러 겹의 투명한 막(검증과 신뢰)이 감싼다 — 융합"
+  color: {source: "schemes: tw-teal-dark", ground: ["#042F2E", "#134E4A", "#0F766E"], art: ["#99F6E4", "#5EEAD4", "#2DD4BF"], accent: "#67E8F9", ink: "#FFFFFF"}
+  art: {by: codex, prompt_core: "a large luminous glass sphere with a bright core, wrapped in several concentric translucent glass shells, soft volumetric light, abstract, no technology icons; deep teal gradient background", zone: "오른쪽 절반, 오른쪽 재단 밖으로 일부 잘림"}
+  type: {display: "Gothic A1 900", effect: "없음(대비 충분)"}
+  layout: "좌측 단에 제목 3줄·날짜·발표 2건·일정을 세로로 / 우측 전체가 아트 (서울퀀텀포럼 4회 구성)"
+
+p4_light_editorial:
+  mode: light_editorial     # untested
+  concept: "제목이 곧 그림. 'AI 업무혁신'을 포스터 폭 가득 아주 크게, 그 사이를 한 줄기 흐름(일의 흐름)이 지나간다 — 치환"
+  color: {source: "palettes: chr-cc245-l1", ground: "#F6F4ED", main: "#0D4A4E", accent: "#FF947B", extra: ["#5284AB", "#EAD3A2"], ink: "#111111"}
+  art: {by: codex, prompt_core: "abstract flowing paper ribbons and soft ink-wash shapes sweeping diagonally, layered translucent, deep teal with salmon and sand accents on an off-white background, right half only", zone: "오른쪽 40%, 위에서 아래로"}
+  type: {display: "Black Han Sans, 제목 180px 이상", effect: "없음"}
+  layout: "상단 좌 아주 큰 제목 3줄(왼끝 맞춤) / 우측 흐름 그래픽 / 중단 좌 날짜·장소 아이콘 없이 3열 / 하단 좌 발표 2건, 우 일정"
+
+p5_flat_illust:
+  mode: flat_illust         # untested
+  concept: "커다란 노트북 화면이 창문처럼 열려 있고, 연구자 두 사람이 화면 속 그래프 조각을 함께 맞춘다 — 치환(화면=작업대)"
+  color: {source: "palettes: wada189-d1", ground: "#253122", main: "#F8ED43", accent: "#62C6BF", ink: "#FFFFFF"}
+  art: {by: codex, prompt_core: "flat vector illustration, no gradients, strong silhouettes, limited to deep green, yellow, mint and white: two researchers (generic, faceless style) assembling chart pieces on a giant open laptop screen, small floating document and molecule shapes", zone: "상단 0~44% 띠"}
+  type: {display: "Bagel Fat One", effect: "없음"}
+  layout: "상단 삽화 띠 / 하단 좌우 2단: 좌 제목(노랑 큰 글자)·날짜·대상, 우 발표 2건·일정 (NTIS 구성)"
+
+p6_photo:
+  mode: photo               # untested, 조건부
+  concept: "세미나가 열리는 저녁의 자리. 불 켜진 테이블과 빈 의자 — 열린 자리(오픈)"
+  color: {source: "palettes: ref-g07-khu", ground: "#343C63", main: "#AE9772", accent: "#A90C1E", ink: "#FFFFFF"}
+  art: {by: "실제 사진이 원칙. 사진이 없으므로 codex 로 사람 없는 실사풍 정물(테이블, 노트북, 스탠드 조명)을 생성해 남색으로 덮는 대체안", zone: "상단 0~40%", deviation: "modes.yaml photo 의 '생성 금지'에서 벗어남. 연사 사진이나 행사장 사진을 주시면 그것으로 교체"}
+  type: {display: "Hahmlet 800(명조)", effect: "없음"}
+  layout: "상단 사진 / 사진 아래로 내려오는 색 띠 2개에 발표 1건씩(경희대 포스터 구성) / 하단 일정·문의"
+
+diversity_check:
+  ground: [주황 그라데이션, 노랑 단색, 짙은 청록 그라데이션, 미색, 짙은 녹색 단색, 남색+사진]
+  display_font: [Paperlogy, Gasoek One, Gothic A1, Black Han Sans, Bagel Fat One, Hahmlet]
+  art: [3D 정물, 글자 조형, 추상 빛, 흐름 그래픽, 평면 삽화, 사진]
+  skeleton: [상-중-하 + 카드 2, 조형 + 2단, 좌 글자 우 아트, 큰 제목 + 우측 흐름, 상단 띠 + 2단, 사진 + 색 띠]
+
+execution:
+  parallel: "codex 이미지 5장(p1, p3, p4, p5, p6) 동시 생성 → 6개 시안 조판 → 측정 검사 → 한 장으로 모아 전송"
+  cost: "이미지 생성 5회(장당 1~3분), 조판·렌더 6회"

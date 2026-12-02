@@ -1,0 +1,15 @@
+[
+{"id":"ref-g01-kird","name":"KIRD 잇다 페스티벌","colors":["#F4FAFD","#0E8A4C","#141B5C","#0B5EC6","#7DB928"],"roles":{"ground":"#F4FAFD","main":"#0E8A4C","accent":"#0B5EC6","ink":"#141B5C"},"evidence":"사용자 레퍼런스 g01. 녹색·남색은 눈으로 추정(est)"},
+{"id":"ref-g02-hubtalk","name":"허브토크데이","colors":["#001837","#24E3FB","#184980","#FFFFFF"],"roles":{"ground":"#001837","main":"#24E3FB","accent":"#38A9C6","ink":"#FFFFFF"},"evidence":"사용자 레퍼런스 g02. 추출값"},
+{"id":"ref-g03-sipf","name":"서울연구원 정책포럼","colors":["#6CC19F","#518B76","#DAEBEB","#FFFFFF"],"roles":{"ground":"#518B76","main":"#DAEBEB","accent":"#6CC19F","ink":"#FFFFFF"},"evidence":"사용자 레퍼런스 g03. 추출값. 원본 바탕은 #6CC19F 이나 흰 글자 대비 확보를 위해 짙은 쪽을 바탕으로 둠"},
+{"id":"ref-g06-ntis","name":"NTIS 경진대회","colors":["#26467D","#FEF604","#4FC3F0","#FFFFFF"],"roles":{"ground":"#26467D","main":"#FEF604","accent":"#4FC3F0","ink":"#FFFFFF"},"evidence":"사용자 레퍼런스 g06. 하늘색은 est"},
+{"id":"ref-g07-khu","name":"경희대 Quantum Materials","colors":["#343C63","#285387","#A90C1E","#AE9772","#FFFFFF"],"roles":{"ground":"#343C63","main":"#AE9772","accent":"#A90C1E","ink":"#FFFFFF"},"evidence":"사용자 레퍼런스 g07. 추출값"},
+{"id":"ref-g09-incheon","name":"인천 미래기술 트렌드","colors":["#125B7A","#1EACAC","#A0CFD5","#FFFFFF"],"roles":{"ground":"#125B7A","main":"#A0CFD5","accent":"#1EACAC","ink":"#FFFFFF"},"evidence":"사용자 레퍼런스 g09. 추출값"},
+{"id":"ref-g12-quantum4","name":"서울퀀텀플랫폼포럼 4회","colors":["#201630","#383F66","#9FB2C3","#6FC3F5","#FFFFFF"],"roles":{"ground":"#201630","main":"#6FC3F5","accent":"#9FB2C3","ink":"#FFFFFF"},"evidence":"사용자 레퍼런스 g12. 하늘색은 est"},
+{"id":"ref-g13-kaist","name":"KAIST 바이오및뇌공학과","colors":["#0D1943","#8AE5FE","#14477B","#FFFFFF"],"roles":{"ground":"#0D1943","main":"#8AE5FE","accent":"#3473B0","ink":"#FFFFFF"},"evidence":"사용자 레퍼런스 g13. 추출값"},
+{"id":"ref-g16-si30","name":"서울연구 30년","colors":["#018AC8","#EFEFEF","#FE996D","#59BBF1","#FFFFFF"],"roles":{"ground":"#018AC8","main":"#EFEFEF","accent":"#FE996D","ink":"#FFFFFF"},"evidence":"사용자 레퍼런스 g16. 추출값. 흰 글자 대비 3.8 로 큰 글자에만 적합"},
+{"id":"ref-g18-marketing","name":"마케팅 세미나","colors":["#EAF8EE","#11AEC0","#1A1A1A"],"roles":{"ground":"#EAF8EE","main":"#0C8796","accent":"#11AEC0","ink":"#1A1A1A"},"evidence":"사용자 레퍼런스 g18. main 은 대비 확보를 위해 원색보다 어둡게 조정"},
+{"id":"ref-g19-healthcare","name":"Healthcare AI challenge","colors":["#88F7F1","#3255FF","#EC74FF","#FFFFFF","#1B2A6B"],"roles":{"ground":"#88F7F1","main":"#3255FF","accent":"#EC74FF","ink":"#1B2A6B"},"evidence":"사용자 레퍼런스 g19. 글자색은 est"},
+{"id":"ref-g20-tta","name":"TTA Quantum Paradigm","colors":["#FFFFF9","#0B3B32","#C0D633","#F08A5D"],"roles":{"ground":"#FFFFF9","main":"#0B3B32","accent":"#F08A5D","ink":"#0B3B32"},"evidence":"사용자 레퍼런스 g20. 짙은 녹색·주황은 est. 연두 #C0D633 은 큰 글자용 보조색"},
+{"id":"ref-b2-nuri","name":"우주정책포럼 B 개선본(사용자 승인)","colors":["#1E34D2","#15249A","#D4F53C","#FFFFFF"],"roles":{"ground":"#1E34D2","main":"#FFFFFF","accent":"#D4F53C","ink":"#FFFFFF"},"evidence":"verdict v2 에서 사용자가 '좋다'고 판정한 시안의 색"}
+]

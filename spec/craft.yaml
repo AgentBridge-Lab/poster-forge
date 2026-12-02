@@ -1,0 +1,118 @@
+# 조형 규칙 v0 (2026-12-02) — 디자이너가 지키는 규칙을 수치로 옮긴 것
+# evidence: primary = 표준·저자·제작자 문서 / practice = 업계 관행, 근거 약함 / own = 근거 없는 우리 하한(렌더 비교로 보정 대상)
+# 출처 원문은 서브에이전트가 열람했고 인용 수치는 구현 전 재대조 필요.
+# 캔버스: A2 420x594mm. 1pt = 0.3528mm.
+
+type_ko:
+  body_line_height:   {rule: "1.5 ~ 1.75", evidence: primary, src: ["https://www.w3.org/TR/klreq/", "https://www.krds.go.kr/html/site/style/style_03.html"]}
+  title_line_height:  {rule: "1.15 ~ 1.25 (큰 글자)", evidence: practice, src: ["https://www.apple.com/kr/app-store/styles/main.built.css"]}
+  body_tracking:      {rule: "기본 0. 좁혀도 -0.02em 까지", evidence: "primary(0) + own(-0.02em 하한)", src: ["https://www.w3.org/TR/klreq/"], note: "kird-itda 재현본은 -0.035~-0.055em 으로 이 규칙 위반. 원본을 따라 맞춘 값"}
+  title_tracking:     {rule: "고정값 없음. 서체별로 렌더 비교해 토큰에 기록", evidence: "미확인"}
+  caps_tracking:      {rule: "영문 대문자 라벨 +0.05 ~ +0.12em", evidence: primary, src: ["https://practicaltypography.com/letterspacing.html"]}
+  weights:            {rule: "굵기 종류 4개 이하", evidence: primary, src: ["https://www.krds.go.kr/html/site/style/style_03.html"]}
+  wrap:               {rule: "제목·짧은 문단은 word-break: keep-all + text-wrap: balance. 끝줄에 한 어절만 남기지 않는다", evidence: primary, src: ["https://developer.mozilla.org/en-US/docs/Web/CSS/word-break", "https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap"]}
+  kinsoku:            {rule: "닫는 괄호·문장부호가 줄 머리에, 여는 괄호가 줄 끝에 오지 않는다", evidence: primary, src: ["https://www.w3.org/TR/klreq/"]}
+  punctuation:        {rule: "반각 쉼표·마침표. 전각 ，。 금지", evidence: primary, src: ["https://www.w3.org/TR/klreq/"]}
+  numerals:           {rule: "시간·날짜 열은 font-variant-numeric: tabular-nums lining-nums", evidence: primary, src: ["https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric"]}
+  measure:            {rule: "문단 한 줄 45~75자(라틴 기준 차용)", evidence: "primary(라틴) / 한글 근거 미확인", src: ["https://webtypography.net/2.1.2"]}
+
+scale:
+  steps:              {rule: "크기 단계 4~5개. 제목 위계는 3단 이하", evidence: primary, src: ["https://practicaltypography.com/headings.html"]}
+  ratio:              {rule: "인접 단계 1.25 이상(하한), 권장 1.33~1.5. 최상위와 그 다음 단계는 2배 이상", evidence: "primary(1.25~1.5, 화면 기준) + practice(2배)", src: ["https://www.krds.go.kr/html/site/style/style_03.html", "https://wiki.ubc.ca/Science:Science_Writing_Resources/Communicating_in_the_STEM_Disciplines/Poster_Presentations/Font_size"]}
+  title_vs_body:      {rule: "제목은 본문의 4~5배", evidence: practice}
+  absolute_a2:        {rule: "제목 100pt(35mm) 이상, 본문 24pt(8.5mm) 이상, 촘촘한 일정표 16pt(5.6mm) 이상", evidence: practice, note: "1~2m 거리 기준. 학술 포스터 지침에서 차용", src: ["https://wiki.ubc.ca/Science:Science_Writing_Resources/Communicating_in_the_STEM_Disciplines/Poster_Presentations/Font_size", "https://knightadrc.wustl.edu/professionals-clinicians/poster-printing/fonts-posters/"]}
+
+layout:
+  grid:               {rule: "단 수와 거터를 먼저 선언. 거터는 본문 행 높이의 정수배, 모든 블록의 좌우 끝은 단 경계에 맞춘다", evidence: primary, src: ["https://neugraphic.com/muller-brockmann/muller-brockmann-text2.html"]}
+  spacing_rhythm:     {rule: "블록 사이 간격 > 블록 안 간격. 간격 값이 전부 같으면 불합격", evidence: primary, src: ["https://alistapart.com/article/web-typography-tables/"]}
+  centered_text:      {rule: "가운데 맞춤은 제목·짧은 구절만. 3줄 이상 문단은 왼끝 맞춤", evidence: "primary(원칙) + own(3줄)", src: ["https://practicaltypography.com/centered-text.html"]}
+  image_sizes:        {rule: "인물 사진 크기 종류 2개 이하, 같은 크롭", evidence: primary, src: ["https://neugraphic.com/muller-brockmann/muller-brockmann-text2.html"]}
+  outer_margin:       {rule: "짧은 변의 5% 이상", evidence: own}
+  color_area:         {rule: "주색 면적이 가장 크고 강조색은 소면적. 60-30-10 은 검사 기준으로 쓰지 않는다", evidence: practice}
+
+table:
+  borders:            {rule: "외곽 상자·세로선 금지. 필요하면 가늘고 옅은 가로선만", evidence: primary, src: ["https://alistapart.com/article/web-typography-tables/", "https://practicaltypography.com/tables.html"]}
+  align:              {rule: "글자 열은 왼쪽, 숫자·시간 열은 자리 고정. 셀 안 가운데 맞춤 금지(시간 열 제외)", evidence: primary}
+  width:              {rule: "열 너비는 내용에 맞춘다. 빽빽하면 선을 긋지 말고 셀 여백을 늘린다", evidence: primary}
+
+print:
+  bleed:              {rule: "사방 3mm. A2 판형 426x600mm, 배경은 재단선 밖까지", evidence: practice}
+  safe_area:          {rule: "미확정. 인쇄소 확인 후 기입", evidence: "미확인"}
+  contrast:           {rule: "글자 대비 4.5:1 이상, 큰 글자 3:1 이상(WCAG 화면 기준 차용). 사진·그라데이션 위 글자도 측정", evidence: primary, src: ["https://www.w3.org/TR/WCAG22/"]}
+  qr:                 {rule: "사방 4모듈 여백. 한 변 = 스캔 거리의 1/10 (1m 면 100mm)", evidence: "primary(여백) + practice(크기)", src: ["https://www.qrcode.com/en/howto/code.html"]}
+  raster_ppi:         {rule: "1:1 배치 기준 150ppi 이상. 이미지 모델 최대 변 3840px 이면 A2 전면 배경으로는 부족하므로 오브제로만 사용", evidence: practice}
+  color_mode:         {rule: "인쇄 납품은 CMYK 변환 필요. Chrome PDF 의 SVG 필터·블렌드 래스터화 여부는 시험 출력으로 확인", evidence: "미확인"}
+
+# --- 2026-12-02 사용자 판정 반영(spec/verdicts.yaml v1). "막는 규칙"이 아니라 "더하는 규칙" ---
+presence:
+  art_mass:           {rule: "키 비주얼의 채워진 도형이 캔버스 면적의 25% 이상. 선·점만으로 된 도식형 아트는 기본안에서 제외", evidence: "own(verdict v1)", check: script}
+  thumbnail_test:     {rule: "렌더를 폭 140px 로 줄였을 때 큰 형태 하나와 제목 덩어리가 구분되어야 한다", evidence: own, check: "script(축소 저장) + vlm"}
+  date_second_hero:   {rule: "날짜 숫자는 제목 글자 크기의 50% 이상(제목이 짧고 클 때), 또는 본문의 3배 이상", evidence: "own. 근거 레퍼런스 g03, g06, g12, g16", check: script}
+  tension:            {rule: "다음 중 2가지 이상: 글자가 아트의 빈 속공간에 맞물림 / 아트가 가장자리 밖으로 잘림 / 최대·최소 글자 크기 비 8배 이상 / 비대칭 배치. 글자를 도형 위에 겹치는 것은 긴장 장치로 인정하지 않는다(verdict v3)", evidence: own, check: vlm}
+  art_layers:         {rule: "아트는 3겹: 큰 형태, 2차 디테일(겹침 색·속 무늬·이음매), 강조점(소면적 강조색)", evidence: "own. 근거 g01, g16, g20", check: vlm}
+  finish:             {rule: "마감은 필수이며 세 곳 모두에 적용: (1) 바탕 처리 — 단색 평면 금지, 동일 색상 계열 그라데이션·빛 번짐·면 분할 중 하나 이상 (2) 아트 처리 — 그라데이션 채움·그림자·겹침 색 중 하나 이상 (3) 글자 처리 — 제목 또는 날짜에 그라데이션 채움·그림자·아트와의 겹침 중 하나. 효과의 색은 전부 토큰 팔레트 안", evidence: "verdict v2(사용자: 배경과 글씨에 디자인 요소가 없는 것이 가장 큰 문제)", check: "script(바탕 단색 여부) + vlm"}
+  texture:            {rule: "입자 질감은 선택. 쓰면 포스터 전체에 한 가지 세기로", evidence: own, check: vlm}
+
+program_typography:   # 일정표를 웹 표가 아니라 포스터 조판으로
+  area:               {rule: "일정 블록 면적은 캔버스의 35% 이하", evidence: own, check: script}
+  no_row_rules:       {rule: "행마다 구분선을 긋지 않는다. 묶음 사이에만 여백 또는 굵은 선 1개", evidence: "own + practicaltypography.com/tables.html", check: script}
+  size_contrast:      {rule: "시간·순서명·발표자는 서로 다른 크기나 굵기. 순서명이 가장 크다", evidence: own, check: script}
+  split:              {rule: "가장 긴 묶음(예: 토론자 명단)은 표에서 빼내 별도 덩어리로 둔다", evidence: "own. 근거 g01, g03, g12", check: vlm}
+
+fonts_available:      # fonts/ 폴더(모두 SIL OFL 1.1, 각 폴더의 OFL.txt). @font-face 로 파일 경로 지정
+  display: ["Black Han Sans", "Gasoek One", "Bagel Fat One", "Paperlogy 700/900(시스템)", "Gothic A1 800/900"]
+  text:    ["Pretendard(시스템)", "Gothic A1 400/500", "IBM Plex Sans KR 300~700"]
+  serif:   ["Hahmlet(가변)", "Gowun Batang 400/700", "Noto Serif CJK KR(시스템)"]
+  rule: "방향 후보마다 제목 서체를 다르게 배정한다. Pretendard 단독 조합은 후보 중 1개까지만"
+
+# --- 2026-12-02 verdict v4: 색은 새로 짓지 않고 배색 DB에서 고른다 ---
+color:
+  source:      {rule: "포스터의 모든 색은 palettes/palettes.json 의 한 항목에서만. 모델이 색상 코드를 새로 짓지 않는다", evidence: "verdict v4(사용자 제안)", check: script}
+  roles:       {rule: "ground(바탕) / main(큰 형태·강조 글자) / accent(소면적) / ink(본문). 그라데이션·빛 번짐은 이 색들의 명도 변형만", evidence: own, check: script}
+  selection:   {rule: "방향 후보마다 서로 다른 항목을 배정하고 견본 시트(palettes/sheet.py)로 사람에게 보여 고르게 한다", evidence: own, gate: human}
+  generated_art: {rule: "이미지 생성 프롬프트에 선택한 항목의 색상 코드를 넣고, 결과물의 주요 색이 그 항목에서 벗어나면 다시 생성하거나 색을 사상한다", evidence: own, check: script}
+  db:          {note: "929개. 출처: Sanzo Wada 배색 사전 316, nice-color-palettes 411, chromotome 189, 사용자 레퍼런스 13. 대비 조건(ink 7 이상, main 3 이상)을 통과한 것만 수록. 역할 배정은 자동이라 사람이 고른 원래 비율과 다를 수 있다"}
+
+# --- 2026-12-02 verdict v5: 사용자가 말하는 퀄리티 = 한 색상 계열의 풍부한 단계 + 그라데이션 ---
+color_model:
+  finding:     "측정(palettes/src/ref_gradients_measured.json): 사용자가 다시 짚은 레퍼런스 5장(g02 g03 g04 g08 g09)은 바탕이 위아래로 다른 색인 그라데이션이고, 면적 0.5% 이상인 색 15~31단계가 인접한 1~2개 색상 계열에 몰려 있다. 평면 3~4색 배색(색상 계열이 서로 다른 조합)은 이 취향과 다르다"
+  scheme:      {rule: "배색 = 색상 계열 1개(또는 인접 2개)의 명도 단계 7개 이상 + 바탕 그라데이션 2~3 지점 + 강조 1색(소면적) + 글자색(흰색 또는 계열의 가장 짙은 색)", evidence: "verdict v5 + 측정", check: script}
+  ground:      {rule: "바탕은 반드시 그라데이션(위아래 지점의 색이 달라야 함). 단색 바탕은 글자 조형 시안처럼 형태가 주인공일 때만", evidence: "verdict v2, v5", check: script}
+  art:         {rule: "아트는 바탕과 같은 색상 계열의 밝은 단계로 그리고 음영을 풍부하게. 강조색은 아트 안 한두 곳에만", evidence: "g03, g04", check: vlm}
+  panels:      {rule: "밝은 그라데이션 바탕에서 진행표는 흰 판(둥근 모서리, 옅은 그림자) 위에 계열의 짙은 색 글자로", evidence: "g04", check: vlm}
+  flat_db:     {note: "palettes/palettes.json(평면 배색 929개)은 글자 조형·단색 바탕 시안과 강조색 선택용으로 유지. 그라데이션 시안은 위 scheme 을 따른다"}
+
+# --- 2026-12-02 verdict v6: 사용자가 직접 정리한 원칙 ---
+# 적용 범위: spec/modes.yaml 의 tonal_3d, dark_glow 모드. bold_graphic 등 대비가 주인공인 모드에는 one_family 를 적용하지 않는다(verdict v7)
+harmony:
+  one_family:      {rule: "바탕과 그래픽은 같은 색상 계열. 계열과 아주 다른 색은 쓰지 않는다(강조 1색을 아트 안 소면적에만). 색은 palettes/schemes.json 의 한 항목에서", evidence: "verdict v6(사용자)", check: script}
+  layering:        {rule: "구조는 3층: 그라데이션 바탕 → 그 위에 그래픽 → 그 위에 글자·흰 판. 그래픽 생성 시 바탕 그라데이션까지 한 장으로 만들어 이음매를 없앤다", evidence: "verdict v6", check: vlm}
+  style_match:     {rule: "바탕·그래픽·서체의 성격을 맞춘다. 부드러운 3D·둥근 그래픽 → 획이 굵고 모서리가 부드러운 고딕 / 평면·기하 그래픽 → 기하학적 고딕 / 어두운 기술풍 → 폭이 좁고 단단한 고딕. 방향을 정할 때 세 가지를 한 줄로 함께 적는다", evidence: "verdict v6", check: vlm}
+  text_harmony:    {rule: "글자색은 흰색 또는 계열의 가장 짙은 단계만. 글자에 계열 밖의 색을 쓰지 않는다", evidence: "verdict v6(너무 다른 색을 쓰면 AI 티)", check: script}
+  focus:           {rule: "디자인 요소는 한 구역에 집중한다(키 비주얼 한 덩어리). 나머지 구역은 바탕과 글자만. 구석마다 장식을 흩뿌리지 않는다", evidence: "verdict v6", check: vlm}
+  type_effects:    {rule: "글자 효과는 포스터마다 하나를 골라 일관되게: 계열 짙은 색의 부드러운 그림자 / 그라데이션 채움 / 효과 없음(대비가 충분할 때). 그림자 색도 계열 안에서", evidence: "verdict v6", check: vlm}
+
+# --- 2026-12-02 verdict v8: 개최기관 CI 배치 (사용자 레퍼런스 20장에서 관찰) ---
+logos:
+  observed:
+    bottom_row: "11장 (g01 g04 g05 g07 g08 g10 g11 g12 g14 g15 g20). 가장 흔함"
+    top:        "9장 (g06 g08 g11 g12 g13 g15 g16 g19 g20). 좌상단 또는 우상단, g06 은 상단 흰 띠"
+    both:       "5장. 위에는 주최 브랜드, 아래에는 주최·주관·후원 줄"
+    none:       "3장 (g02 g03 g09)"
+    role_label: "5장이 로고 앞에 '주최 | 주관 | 후원' 작은 글자를 붙임"
+    on_dark:    "짙은 바탕에서는 흰색판 로고(g01 g10 g11 g12), 흰색판이 없으면 흰 띠 위에 색상판(g06 g08)"
+    size:       "로고 높이는 포스터 높이의 약 1.5~3%"
+  rule:
+    place:   "기본은 맨 아래 줄(문의 글자와 같은 줄의 오른쪽, 또는 가운데). 기관이 4곳 이상이거나 주최·주관·후원 구분이 있으면 역할 글자를 붙여 아래 줄에 나열. 주최 한 곳을 내세울 때만 좌상단에도 둔다"
+    size:    "높이 40~56px(1414x2000 기준), 로고 사이 간격은 로고 높이 이상. 서로 눈에 보이는 무게가 비슷하게 높이를 조정"
+    version: "밝은 바탕=색상판 / 짙거나 채도 높은 바탕=공식 흰색판 / 흰색판이 없으면 둥근 흰 판 위에 색상판. 로고의 색·비율을 바꾸지 않는다"
+    role:    "브리프에 주최·주관·후원 구분이 있을 때만 역할 글자를 붙인다. 구분이 없으면 로고만"
+  source:
+    order:   "(1) 사용자가 준 파일 (2) 기관 공식 홈페이지의 로고·CI 페이지 — bin/fetchlogo.py (3) 못 구하면 기관명 글자 표기. 제3자 사이트·검색 이미지의 로고는 쓰지 않는다"
+    record:  "assets/logos/<기관>/source.json 에 받은 주소와 날짜를 남긴다. 한 번 받은 로고는 다음 포스터에서 재사용"
+    check:   "받은 후보는 사람이 눈으로 확인해 logo.<ext>, logo_white.<ext> 로 확정한다(자동 확정 금지)"
+
+# --- 2026-12-02 verdict v9: 세로 간격은 글자 상자가 아니라 실제 글자(잉크) 기준으로 맞춘다 ---
+rhythm:
+  measure:   {rule: "제목 묶음의 줄 사이 간격은 렌더 결과에서 글자가 실제로 차지하는 위치를 측정해 맞춘다. 서체·크기가 다른 줄은 CSS 줄 높이가 같아도 눈에 보이는 간격이 달라진다", evidence: "verdict v9 (p4: 46px 와 61px 로 어긋났음)", check: script}
+  equal:     {rule: "한 묶음 안의 줄 간격은 서로 3px 이내로 같게. 묶음과 묶음 사이는 그 2배", evidence: own, check: script}

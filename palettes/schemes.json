@@ -1,0 +1,2505 @@
+[
+ {
+  "id": "ref-g04-ceed",
+  "name": "CEED 컨퍼런스",
+  "kind": "light",
+  "family": [
+   "sky",
+   "blue"
+  ],
+  "ground_stops": [
+   "#529AD4",
+   "#6BADDE",
+   "#AFDEF7"
+  ],
+  "ramp": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD",
+   "#7DD3FC",
+   "#38BDF8",
+   "#0EA5E9",
+   "#0284C7",
+   "#0369A1",
+   "#075985",
+   "#0C4A6E"
+  ],
+  "art_tones": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD"
+  ],
+  "accent": "#F59E0B",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#12306B",
+  "panel": "#FFFFFF",
+  "shadow": "#12306B",
+  "evidence": "측정값. 사용자 레퍼런스",
+  "contrast": {
+   "ink_vs_ground_top": 3.0,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 12.6
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "ref-g03-sipf",
+  "name": "서울연구원 정책포럼",
+  "kind": "blend",
+  "family": [
+   "teal",
+   "green"
+  ],
+  "ground_stops": [
+   "#61C1BF",
+   "#6EC090",
+   "#85C68C"
+  ],
+  "ramp": [
+   "#F0FDFA",
+   "#CCFBF1",
+   "#99F6E4",
+   "#5EEAD4",
+   "#2DD4BF",
+   "#14B8A6",
+   "#0D9488",
+   "#0F766E",
+   "#115E59",
+   "#134E4A"
+  ],
+  "art_tones": [
+   "#F0FDFA",
+   "#CCFBF1",
+   "#99F6E4"
+  ],
+  "accent": "#E0603F",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#0F4A45",
+  "panel": "#FFFFFF",
+  "shadow": "#0F4A45",
+  "evidence": "측정값. 사용자 레퍼런스",
+  "contrast": {
+   "ink_vs_ground_top": 2.1,
+   "ink_vs_ground_bottom": 2.0,
+   "deep_vs_panel": 10.1
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "ref-g02-hubtalk",
+  "name": "허브토크데이",
+  "kind": "dark",
+  "family": [
+   "blue",
+   "cyan"
+  ],
+  "ground_stops": [
+   "#001837",
+   "#11305E",
+   "#3A97B6"
+  ],
+  "ramp": [
+   "#ECFEFF",
+   "#CFFAFE",
+   "#A5F3FC",
+   "#67E8F9",
+   "#22D3EE",
+   "#06B6D4",
+   "#0891B2",
+   "#0E7490",
+   "#155E75",
+   "#164E63"
+  ],
+  "art_tones": [
+   "#ECFEFF",
+   "#CFFAFE",
+   "#A5F3FC"
+  ],
+  "accent": "#24E3FB",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#001837",
+  "panel": "#FFFFFF",
+  "shadow": "#001837",
+  "evidence": "측정값. 사용자 레퍼런스",
+  "contrast": {
+   "ink_vs_ground_top": 17.7,
+   "ink_vs_ground_bottom": 3.3,
+   "deep_vs_panel": 17.7
+  },
+  "note": ""
+ },
+ {
+  "id": "ref-g09-incheon",
+  "name": "인천 미래기술 트렌드",
+  "kind": "blend",
+  "family": [
+   "sky",
+   "teal"
+  ],
+  "ground_stops": [
+   "#23709A",
+   "#1FB9B9",
+   "#215181"
+  ],
+  "ramp": [
+   "#ECFEFF",
+   "#CFFAFE",
+   "#A5F3FC",
+   "#67E8F9",
+   "#22D3EE",
+   "#06B6D4",
+   "#0891B2",
+   "#0E7490",
+   "#155E75",
+   "#164E63"
+  ],
+  "art_tones": [
+   "#ECFEFF",
+   "#CFFAFE",
+   "#A5F3FC"
+  ],
+  "accent": "#A7F3D0",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#0C3A55",
+  "panel": "#FFFFFF",
+  "shadow": "#0C3A55",
+  "evidence": "측정값. 사용자 레퍼런스",
+  "contrast": {
+   "ink_vs_ground_top": 5.4,
+   "ink_vs_ground_bottom": 8.2,
+   "deep_vs_panel": 12.0
+  },
+  "note": ""
+ },
+ {
+  "id": "ref-g08-dgfez",
+  "name": "DGFEZ 세미나",
+  "kind": "dark",
+  "family": [
+   "indigo",
+   "blue"
+  ],
+  "ground_stops": [
+   "#2B2F8A",
+   "#3E5CA1",
+   "#567FAC"
+  ],
+  "ramp": [
+   "#EEF2FF",
+   "#E0E7FF",
+   "#C7D2FE",
+   "#A5B4FC",
+   "#818CF8",
+   "#6366F1",
+   "#4F46E5",
+   "#4338CA",
+   "#3730A3",
+   "#312E81"
+  ],
+  "art_tones": [
+   "#EEF2FF",
+   "#E0E7FF",
+   "#C7D2FE"
+  ],
+  "accent": "#7DD3FC",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#1B1F5E",
+  "panel": "#FFFFFF",
+  "shadow": "#1B1F5E",
+  "evidence": "측정값(상단 색은 est). 사용자 레퍼런스",
+  "contrast": {
+   "ink_vs_ground_top": 11.2,
+   "ink_vs_ground_bottom": 4.2,
+   "deep_vs_panel": 15.0
+  },
+  "note": ""
+ },
+ {
+  "id": "ref-g12-quantum4",
+  "name": "서울퀀텀플랫폼포럼 4회",
+  "kind": "dark",
+  "family": [
+   "indigo",
+   "violet"
+  ],
+  "ground_stops": [
+   "#2A284D",
+   "#221C36",
+   "#11081B"
+  ],
+  "ramp": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD",
+   "#7DD3FC",
+   "#38BDF8",
+   "#0EA5E9",
+   "#0284C7",
+   "#0369A1",
+   "#075985",
+   "#0C4A6E"
+  ],
+  "art_tones": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD"
+  ],
+  "accent": "#6FC3F5",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#11081B",
+  "panel": "#FFFFFF",
+  "shadow": "#11081B",
+  "evidence": "측정값. 사용자 레퍼런스",
+  "contrast": {
+   "ink_vs_ground_top": 13.9,
+   "ink_vs_ground_bottom": 19.5,
+   "deep_vs_panel": 19.5
+  },
+  "note": ""
+ },
+ {
+  "id": "ok-a4-launch",
+  "name": "우주정책포럼 A4(사용자 승인)",
+  "kind": "light",
+  "family": [
+   "blue",
+   "sky"
+  ],
+  "ground_stops": [
+   "#529AD4",
+   "#6BADDE",
+   "#A3DCFC"
+  ],
+  "ramp": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD",
+   "#7DD3FC",
+   "#38BDF8",
+   "#0EA5E9",
+   "#0284C7",
+   "#0369A1",
+   "#075985",
+   "#0C4A6E"
+  ],
+  "art_tones": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD"
+  ],
+  "accent": "#E8742C",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#12306B",
+  "panel": "#FFFFFF",
+  "shadow": "#12306B",
+  "evidence": "verdict v6 에서 승인된 시안",
+  "contrast": {
+   "ink_vs_ground_top": 3.0,
+   "ink_vs_ground_bottom": 1.5,
+   "deep_vs_panel": 12.6
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "ok-c4-table",
+  "name": "우주정책포럼 C4(사용자 승인)",
+  "kind": "blend",
+  "family": [
+   "teal",
+   "green"
+  ],
+  "ground_stops": [
+   "#61C1BF",
+   "#6EC090",
+   "#7BCB8F"
+  ],
+  "ramp": [
+   "#F0FDFA",
+   "#CCFBF1",
+   "#99F6E4",
+   "#5EEAD4",
+   "#2DD4BF",
+   "#14B8A6",
+   "#0D9488",
+   "#0F766E",
+   "#115E59",
+   "#134E4A"
+  ],
+  "art_tones": [
+   "#F0FDFA",
+   "#CCFBF1",
+   "#99F6E4"
+  ],
+  "accent": "#E0603F",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#0F4A45",
+  "panel": "#FFFFFF",
+  "shadow": "#0F4A45",
+  "evidence": "verdict v6 에서 승인된 시안",
+  "contrast": {
+   "ink_vs_ground_top": 2.1,
+   "ink_vs_ground_bottom": 1.9,
+   "deep_vs_panel": 10.1
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-red-light",
+  "name": "빨강 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "red"
+  ],
+  "ground_stops": [
+   "#EF4444",
+   "#F87171",
+   "#FECACA"
+  ],
+  "ramp": [
+   "#FEF2F2",
+   "#FEE2E2",
+   "#FECACA",
+   "#FCA5A5",
+   "#F87171",
+   "#EF4444",
+   "#DC2626",
+   "#B91C1C",
+   "#991B1B",
+   "#7F1D1D"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FEF2F2",
+   "#FEE2E2"
+  ],
+  "accent": "#22D3EE",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#7F1D1D",
+  "panel": "#FFFFFF",
+  "shadow": "#7F1D1D",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 3.8,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 10.0
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-red-blend",
+  "name": "빨강→주황 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "red",
+   "orange"
+  ],
+  "ground_stops": [
+   "#F87171",
+   "#FB923C",
+   "#FDBA74"
+  ],
+  "ramp": [
+   "#FEF2F2",
+   "#FEE2E2",
+   "#FECACA",
+   "#FCA5A5",
+   "#F87171",
+   "#EF4444",
+   "#DC2626",
+   "#B91C1C",
+   "#991B1B",
+   "#7F1D1D"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FEF2F2",
+   "#FFEDD5"
+  ],
+  "accent": "#22D3EE",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#7F1D1D",
+  "panel": "#FFFFFF",
+  "shadow": "#7F1D1D",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.8,
+   "ink_vs_ground_bottom": 1.7,
+   "deep_vs_panel": 10.0
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-red-dark",
+  "name": "빨강 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "red"
+  ],
+  "ground_stops": [
+   "#450A0A",
+   "#7F1D1D",
+   "#B91C1C"
+  ],
+  "ramp": [
+   "#FEF2F2",
+   "#FEE2E2",
+   "#FECACA",
+   "#FCA5A5",
+   "#F87171",
+   "#EF4444",
+   "#DC2626",
+   "#B91C1C",
+   "#991B1B",
+   "#7F1D1D"
+  ],
+  "art_tones": [
+   "#FECACA",
+   "#FCA5A5",
+   "#F87171"
+  ],
+  "accent": "#FDBA74",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#450A0A",
+  "panel": "#FFFFFF",
+  "shadow": "#450A0A",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 16.1,
+   "ink_vs_ground_bottom": 6.5,
+   "deep_vs_panel": 16.1
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-orange-light",
+  "name": "주황 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "orange"
+  ],
+  "ground_stops": [
+   "#F97316",
+   "#FB923C",
+   "#FED7AA"
+  ],
+  "ramp": [
+   "#FFF7ED",
+   "#FFEDD5",
+   "#FED7AA",
+   "#FDBA74",
+   "#FB923C",
+   "#F97316",
+   "#EA580C",
+   "#C2410C",
+   "#9A3412",
+   "#7C2D12"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FFF7ED",
+   "#FFEDD5"
+  ],
+  "accent": "#38BDF8",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#7C2D12",
+  "panel": "#FFFFFF",
+  "shadow": "#7C2D12",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.8,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 9.4
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-orange-blend",
+  "name": "주황→호박 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "orange",
+   "amber"
+  ],
+  "ground_stops": [
+   "#FB923C",
+   "#FBBF24",
+   "#FCD34D"
+  ],
+  "ramp": [
+   "#FFF7ED",
+   "#FFEDD5",
+   "#FED7AA",
+   "#FDBA74",
+   "#FB923C",
+   "#F97316",
+   "#EA580C",
+   "#C2410C",
+   "#9A3412",
+   "#7C2D12"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FFF7ED",
+   "#FEF3C7"
+  ],
+  "accent": "#38BDF8",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#7C2D12",
+  "panel": "#FFFFFF",
+  "shadow": "#7C2D12",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.3,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 9.4
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-orange-dark",
+  "name": "주황 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "orange"
+  ],
+  "ground_stops": [
+   "#431407",
+   "#7C2D12",
+   "#C2410C"
+  ],
+  "ramp": [
+   "#FFF7ED",
+   "#FFEDD5",
+   "#FED7AA",
+   "#FDBA74",
+   "#FB923C",
+   "#F97316",
+   "#EA580C",
+   "#C2410C",
+   "#9A3412",
+   "#7C2D12"
+  ],
+  "art_tones": [
+   "#FED7AA",
+   "#FDBA74",
+   "#FB923C"
+  ],
+  "accent": "#FCD34D",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#431407",
+  "panel": "#FFFFFF",
+  "shadow": "#431407",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 15.7,
+   "ink_vs_ground_bottom": 5.2,
+   "deep_vs_panel": 15.7
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-amber-light",
+  "name": "호박 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "amber"
+  ],
+  "ground_stops": [
+   "#F59E0B",
+   "#FBBF24",
+   "#FDE68A"
+  ],
+  "ramp": [
+   "#FFFBEB",
+   "#FEF3C7",
+   "#FDE68A",
+   "#FCD34D",
+   "#FBBF24",
+   "#F59E0B",
+   "#D97706",
+   "#B45309",
+   "#92400E",
+   "#78350F"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FFFBEB",
+   "#FEF3C7"
+  ],
+  "accent": "#60A5FA",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#78350F",
+  "panel": "#FFFFFF",
+  "shadow": "#78350F",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.1,
+   "ink_vs_ground_bottom": 1.2,
+   "deep_vs_panel": 9.1
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-amber-blend",
+  "name": "호박→노랑 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "amber",
+   "yellow"
+  ],
+  "ground_stops": [
+   "#FBBF24",
+   "#FACC15",
+   "#FDE047"
+  ],
+  "ramp": [
+   "#FFFBEB",
+   "#FEF3C7",
+   "#FDE68A",
+   "#FCD34D",
+   "#FBBF24",
+   "#F59E0B",
+   "#D97706",
+   "#B45309",
+   "#92400E",
+   "#78350F"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FFFBEB",
+   "#FEF9C3"
+  ],
+  "accent": "#60A5FA",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#78350F",
+  "panel": "#FFFFFF",
+  "shadow": "#78350F",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 1.7,
+   "ink_vs_ground_bottom": 1.3,
+   "deep_vs_panel": 9.1
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-amber-dark",
+  "name": "호박 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "amber"
+  ],
+  "ground_stops": [
+   "#451A03",
+   "#78350F",
+   "#B45309"
+  ],
+  "ramp": [
+   "#FFFBEB",
+   "#FEF3C7",
+   "#FDE68A",
+   "#FCD34D",
+   "#FBBF24",
+   "#F59E0B",
+   "#D97706",
+   "#B45309",
+   "#92400E",
+   "#78350F"
+  ],
+  "art_tones": [
+   "#FDE68A",
+   "#FCD34D",
+   "#FBBF24"
+  ],
+  "accent": "#FDE047",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#451A03",
+  "panel": "#FFFFFF",
+  "shadow": "#451A03",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 15.0,
+   "ink_vs_ground_bottom": 5.0,
+   "deep_vs_panel": 15.0
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-yellow-light",
+  "name": "노랑 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "yellow"
+  ],
+  "ground_stops": [
+   "#EAB308",
+   "#FACC15",
+   "#FEF08A"
+  ],
+  "ramp": [
+   "#FEFCE8",
+   "#FEF9C3",
+   "#FEF08A",
+   "#FDE047",
+   "#FACC15",
+   "#EAB308",
+   "#CA8A04",
+   "#A16207",
+   "#854D0E",
+   "#713F12"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FEFCE8",
+   "#FEF9C3"
+  ],
+  "accent": "#818CF8",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#713F12",
+  "panel": "#FFFFFF",
+  "shadow": "#713F12",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 1.9,
+   "ink_vs_ground_bottom": 1.2,
+   "deep_vs_panel": 8.7
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-yellow-blend",
+  "name": "노랑→연두 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "yellow",
+   "lime"
+  ],
+  "ground_stops": [
+   "#FACC15",
+   "#A3E635",
+   "#BEF264"
+  ],
+  "ramp": [
+   "#FEFCE8",
+   "#FEF9C3",
+   "#FEF08A",
+   "#FDE047",
+   "#FACC15",
+   "#EAB308",
+   "#CA8A04",
+   "#A16207",
+   "#854D0E",
+   "#713F12"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FEFCE8",
+   "#ECFCCB"
+  ],
+  "accent": "#818CF8",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#713F12",
+  "panel": "#FFFFFF",
+  "shadow": "#713F12",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 1.5,
+   "ink_vs_ground_bottom": 1.3,
+   "deep_vs_panel": 8.7
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-yellow-dark",
+  "name": "노랑 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "yellow"
+  ],
+  "ground_stops": [
+   "#422006",
+   "#713F12",
+   "#A16207"
+  ],
+  "ramp": [
+   "#FEFCE8",
+   "#FEF9C3",
+   "#FEF08A",
+   "#FDE047",
+   "#FACC15",
+   "#EAB308",
+   "#CA8A04",
+   "#A16207",
+   "#854D0E",
+   "#713F12"
+  ],
+  "art_tones": [
+   "#FEF08A",
+   "#FDE047",
+   "#FACC15"
+  ],
+  "accent": "#BEF264",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#422006",
+  "panel": "#FFFFFF",
+  "shadow": "#422006",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 14.6,
+   "ink_vs_ground_bottom": 4.9,
+   "deep_vs_panel": 14.6
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-lime-light",
+  "name": "연두 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "lime"
+  ],
+  "ground_stops": [
+   "#84CC16",
+   "#A3E635",
+   "#D9F99D"
+  ],
+  "ramp": [
+   "#F7FEE7",
+   "#ECFCCB",
+   "#D9F99D",
+   "#BEF264",
+   "#A3E635",
+   "#84CC16",
+   "#65A30D",
+   "#4D7C0F",
+   "#3F6212",
+   "#365314"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F7FEE7",
+   "#ECFCCB"
+  ],
+  "accent": "#A78BFA",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#365314",
+  "panel": "#FFFFFF",
+  "shadow": "#365314",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.0,
+   "ink_vs_ground_bottom": 1.2,
+   "deep_vs_panel": 8.7
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-lime-blend",
+  "name": "연두→녹색 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "lime",
+   "green"
+  ],
+  "ground_stops": [
+   "#A3E635",
+   "#4ADE80",
+   "#86EFAC"
+  ],
+  "ramp": [
+   "#F7FEE7",
+   "#ECFCCB",
+   "#D9F99D",
+   "#BEF264",
+   "#A3E635",
+   "#84CC16",
+   "#65A30D",
+   "#4D7C0F",
+   "#3F6212",
+   "#365314"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F7FEE7",
+   "#DCFCE7"
+  ],
+  "accent": "#A78BFA",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#365314",
+  "panel": "#FFFFFF",
+  "shadow": "#365314",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 1.5,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 8.7
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-lime-dark",
+  "name": "연두 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "lime"
+  ],
+  "ground_stops": [
+   "#1A2E05",
+   "#365314",
+   "#4D7C0F"
+  ],
+  "ramp": [
+   "#F7FEE7",
+   "#ECFCCB",
+   "#D9F99D",
+   "#BEF264",
+   "#A3E635",
+   "#84CC16",
+   "#65A30D",
+   "#4D7C0F",
+   "#3F6212",
+   "#365314"
+  ],
+  "art_tones": [
+   "#D9F99D",
+   "#BEF264",
+   "#A3E635"
+  ],
+  "accent": "#86EFAC",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#1A2E05",
+  "panel": "#FFFFFF",
+  "shadow": "#1A2E05",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 14.6,
+   "ink_vs_ground_bottom": 5.0,
+   "deep_vs_panel": 14.6
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-green-light",
+  "name": "녹색 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "green"
+  ],
+  "ground_stops": [
+   "#22C55E",
+   "#4ADE80",
+   "#BBF7D0"
+  ],
+  "ramp": [
+   "#F0FDF4",
+   "#DCFCE7",
+   "#BBF7D0",
+   "#86EFAC",
+   "#4ADE80",
+   "#22C55E",
+   "#16A34A",
+   "#15803D",
+   "#166534",
+   "#14532D"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F0FDF4",
+   "#DCFCE7"
+  ],
+  "accent": "#C084FC",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#14532D",
+  "panel": "#FFFFFF",
+  "shadow": "#14532D",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.3,
+   "ink_vs_ground_bottom": 1.2,
+   "deep_vs_panel": 9.1
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-green-blend",
+  "name": "녹색→에메랄드 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "green",
+   "emerald"
+  ],
+  "ground_stops": [
+   "#4ADE80",
+   "#34D399",
+   "#6EE7B7"
+  ],
+  "ramp": [
+   "#F0FDF4",
+   "#DCFCE7",
+   "#BBF7D0",
+   "#86EFAC",
+   "#4ADE80",
+   "#22C55E",
+   "#16A34A",
+   "#15803D",
+   "#166534",
+   "#14532D"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F0FDF4",
+   "#D1FAE5"
+  ],
+  "accent": "#C084FC",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#14532D",
+  "panel": "#FFFFFF",
+  "shadow": "#14532D",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 1.7,
+   "ink_vs_ground_bottom": 1.5,
+   "deep_vs_panel": 9.1
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-green-dark",
+  "name": "녹색 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "green"
+  ],
+  "ground_stops": [
+   "#052E16",
+   "#14532D",
+   "#15803D"
+  ],
+  "ramp": [
+   "#F0FDF4",
+   "#DCFCE7",
+   "#BBF7D0",
+   "#86EFAC",
+   "#4ADE80",
+   "#22C55E",
+   "#16A34A",
+   "#15803D",
+   "#166534",
+   "#14532D"
+  ],
+  "art_tones": [
+   "#BBF7D0",
+   "#86EFAC",
+   "#4ADE80"
+  ],
+  "accent": "#6EE7B7",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#052E16",
+  "panel": "#FFFFFF",
+  "shadow": "#052E16",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 14.9,
+   "ink_vs_ground_bottom": 5.0,
+   "deep_vs_panel": 14.9
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-emerald-light",
+  "name": "에메랄드 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "emerald"
+  ],
+  "ground_stops": [
+   "#10B981",
+   "#34D399",
+   "#A7F3D0"
+  ],
+  "ramp": [
+   "#ECFDF5",
+   "#D1FAE5",
+   "#A7F3D0",
+   "#6EE7B7",
+   "#34D399",
+   "#10B981",
+   "#059669",
+   "#047857",
+   "#065F46",
+   "#064E3B"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#ECFDF5",
+   "#D1FAE5"
+  ],
+  "accent": "#E879F9",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#064E3B",
+  "panel": "#FFFFFF",
+  "shadow": "#064E3B",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.5,
+   "ink_vs_ground_bottom": 1.3,
+   "deep_vs_panel": 9.7
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-emerald-blend",
+  "name": "에메랄드→청록 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "emerald",
+   "teal"
+  ],
+  "ground_stops": [
+   "#34D399",
+   "#2DD4BF",
+   "#5EEAD4"
+  ],
+  "ramp": [
+   "#ECFDF5",
+   "#D1FAE5",
+   "#A7F3D0",
+   "#6EE7B7",
+   "#34D399",
+   "#10B981",
+   "#059669",
+   "#047857",
+   "#065F46",
+   "#064E3B"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#ECFDF5",
+   "#CCFBF1"
+  ],
+  "accent": "#E879F9",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#064E3B",
+  "panel": "#FFFFFF",
+  "shadow": "#064E3B",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 1.9,
+   "ink_vs_ground_bottom": 1.5,
+   "deep_vs_panel": 9.7
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-emerald-dark",
+  "name": "에메랄드 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "emerald"
+  ],
+  "ground_stops": [
+   "#022C22",
+   "#064E3B",
+   "#047857"
+  ],
+  "ramp": [
+   "#ECFDF5",
+   "#D1FAE5",
+   "#A7F3D0",
+   "#6EE7B7",
+   "#34D399",
+   "#10B981",
+   "#059669",
+   "#047857",
+   "#065F46",
+   "#064E3B"
+  ],
+  "art_tones": [
+   "#A7F3D0",
+   "#6EE7B7",
+   "#34D399"
+  ],
+  "accent": "#5EEAD4",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#022C22",
+  "panel": "#FFFFFF",
+  "shadow": "#022C22",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 15.2,
+   "ink_vs_ground_bottom": 5.5,
+   "deep_vs_panel": 15.2
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-teal-light",
+  "name": "청록 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "teal"
+  ],
+  "ground_stops": [
+   "#14B8A6",
+   "#2DD4BF",
+   "#99F6E4"
+  ],
+  "ramp": [
+   "#F0FDFA",
+   "#CCFBF1",
+   "#99F6E4",
+   "#5EEAD4",
+   "#2DD4BF",
+   "#14B8A6",
+   "#0D9488",
+   "#0F766E",
+   "#115E59",
+   "#134E4A"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F0FDFA",
+   "#CCFBF1"
+  ],
+  "accent": "#F472B6",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#134E4A",
+  "panel": "#FFFFFF",
+  "shadow": "#134E4A",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.5,
+   "ink_vs_ground_bottom": 1.3,
+   "deep_vs_panel": 9.5
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-teal-blend",
+  "name": "청록→시안 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "teal",
+   "cyan"
+  ],
+  "ground_stops": [
+   "#2DD4BF",
+   "#22D3EE",
+   "#67E8F9"
+  ],
+  "ramp": [
+   "#F0FDFA",
+   "#CCFBF1",
+   "#99F6E4",
+   "#5EEAD4",
+   "#2DD4BF",
+   "#14B8A6",
+   "#0D9488",
+   "#0F766E",
+   "#115E59",
+   "#134E4A"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F0FDFA",
+   "#CFFAFE"
+  ],
+  "accent": "#F472B6",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#134E4A",
+  "panel": "#FFFFFF",
+  "shadow": "#134E4A",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 1.9,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 9.5
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-teal-dark",
+  "name": "청록 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "teal"
+  ],
+  "ground_stops": [
+   "#042F2E",
+   "#134E4A",
+   "#0F766E"
+  ],
+  "ramp": [
+   "#F0FDFA",
+   "#CCFBF1",
+   "#99F6E4",
+   "#5EEAD4",
+   "#2DD4BF",
+   "#14B8A6",
+   "#0D9488",
+   "#0F766E",
+   "#115E59",
+   "#134E4A"
+  ],
+  "art_tones": [
+   "#99F6E4",
+   "#5EEAD4",
+   "#2DD4BF"
+  ],
+  "accent": "#67E8F9",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#042F2E",
+  "panel": "#FFFFFF",
+  "shadow": "#042F2E",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 14.5,
+   "ink_vs_ground_bottom": 5.5,
+   "deep_vs_panel": 14.5
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-cyan-light",
+  "name": "시안 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "cyan"
+  ],
+  "ground_stops": [
+   "#06B6D4",
+   "#22D3EE",
+   "#A5F3FC"
+  ],
+  "ramp": [
+   "#ECFEFF",
+   "#CFFAFE",
+   "#A5F3FC",
+   "#67E8F9",
+   "#22D3EE",
+   "#06B6D4",
+   "#0891B2",
+   "#0E7490",
+   "#155E75",
+   "#164E63"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#ECFEFF",
+   "#CFFAFE"
+  ],
+  "accent": "#FB7185",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#164E63",
+  "panel": "#FFFFFF",
+  "shadow": "#164E63",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.4,
+   "ink_vs_ground_bottom": 1.2,
+   "deep_vs_panel": 9.1
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-cyan-blend",
+  "name": "시안→하늘 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "cyan",
+   "sky"
+  ],
+  "ground_stops": [
+   "#22D3EE",
+   "#38BDF8",
+   "#7DD3FC"
+  ],
+  "ramp": [
+   "#ECFEFF",
+   "#CFFAFE",
+   "#A5F3FC",
+   "#67E8F9",
+   "#22D3EE",
+   "#06B6D4",
+   "#0891B2",
+   "#0E7490",
+   "#155E75",
+   "#164E63"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#ECFEFF",
+   "#E0F2FE"
+  ],
+  "accent": "#FB7185",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#164E63",
+  "panel": "#FFFFFF",
+  "shadow": "#164E63",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 1.8,
+   "ink_vs_ground_bottom": 1.7,
+   "deep_vs_panel": 9.1
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-cyan-dark",
+  "name": "시안 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "cyan"
+  ],
+  "ground_stops": [
+   "#083344",
+   "#164E63",
+   "#0E7490"
+  ],
+  "ramp": [
+   "#ECFEFF",
+   "#CFFAFE",
+   "#A5F3FC",
+   "#67E8F9",
+   "#22D3EE",
+   "#06B6D4",
+   "#0891B2",
+   "#0E7490",
+   "#155E75",
+   "#164E63"
+  ],
+  "art_tones": [
+   "#A5F3FC",
+   "#67E8F9",
+   "#22D3EE"
+  ],
+  "accent": "#7DD3FC",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#083344",
+  "panel": "#FFFFFF",
+  "shadow": "#083344",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 13.4,
+   "ink_vs_ground_bottom": 5.4,
+   "deep_vs_panel": 13.4
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-sky-light",
+  "name": "하늘 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "sky"
+  ],
+  "ground_stops": [
+   "#0EA5E9",
+   "#38BDF8",
+   "#BAE6FD"
+  ],
+  "ramp": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD",
+   "#7DD3FC",
+   "#38BDF8",
+   "#0EA5E9",
+   "#0284C7",
+   "#0369A1",
+   "#075985",
+   "#0C4A6E"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F0F9FF",
+   "#E0F2FE"
+  ],
+  "accent": "#F87171",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#0C4A6E",
+  "panel": "#FFFFFF",
+  "shadow": "#0C4A6E",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.8,
+   "ink_vs_ground_bottom": 1.3,
+   "deep_vs_panel": 9.5
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-sky-blend",
+  "name": "하늘→파랑 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "sky",
+   "blue"
+  ],
+  "ground_stops": [
+   "#38BDF8",
+   "#60A5FA",
+   "#93C5FD"
+  ],
+  "ramp": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD",
+   "#7DD3FC",
+   "#38BDF8",
+   "#0EA5E9",
+   "#0284C7",
+   "#0369A1",
+   "#075985",
+   "#0C4A6E"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F0F9FF",
+   "#DBEAFE"
+  ],
+  "accent": "#F87171",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#0C4A6E",
+  "panel": "#FFFFFF",
+  "shadow": "#0C4A6E",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.1,
+   "ink_vs_ground_bottom": 1.8,
+   "deep_vs_panel": 9.5
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-sky-dark",
+  "name": "하늘 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "sky"
+  ],
+  "ground_stops": [
+   "#082F49",
+   "#0C4A6E",
+   "#0369A1"
+  ],
+  "ramp": [
+   "#F0F9FF",
+   "#E0F2FE",
+   "#BAE6FD",
+   "#7DD3FC",
+   "#38BDF8",
+   "#0EA5E9",
+   "#0284C7",
+   "#0369A1",
+   "#075985",
+   "#0C4A6E"
+  ],
+  "art_tones": [
+   "#BAE6FD",
+   "#7DD3FC",
+   "#38BDF8"
+  ],
+  "accent": "#93C5FD",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#082F49",
+  "panel": "#FFFFFF",
+  "shadow": "#082F49",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 13.9,
+   "ink_vs_ground_bottom": 5.9,
+   "deep_vs_panel": 13.9
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-blue-light",
+  "name": "파랑 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "blue"
+  ],
+  "ground_stops": [
+   "#3B82F6",
+   "#60A5FA",
+   "#BFDBFE"
+  ],
+  "ramp": [
+   "#EFF6FF",
+   "#DBEAFE",
+   "#BFDBFE",
+   "#93C5FD",
+   "#60A5FA",
+   "#3B82F6",
+   "#2563EB",
+   "#1D4ED8",
+   "#1E40AF",
+   "#1E3A8A"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#EFF6FF",
+   "#DBEAFE"
+  ],
+  "accent": "#FB923C",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#1E3A8A",
+  "panel": "#FFFFFF",
+  "shadow": "#1E3A8A",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 3.7,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 10.4
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-blue-blend",
+  "name": "파랑→남색 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "blue",
+   "indigo"
+  ],
+  "ground_stops": [
+   "#60A5FA",
+   "#818CF8",
+   "#A5B4FC"
+  ],
+  "ramp": [
+   "#EFF6FF",
+   "#DBEAFE",
+   "#BFDBFE",
+   "#93C5FD",
+   "#60A5FA",
+   "#3B82F6",
+   "#2563EB",
+   "#1D4ED8",
+   "#1E40AF",
+   "#1E3A8A"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#EFF6FF",
+   "#E0E7FF"
+  ],
+  "accent": "#FB923C",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#1E3A8A",
+  "panel": "#FFFFFF",
+  "shadow": "#1E3A8A",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.5,
+   "ink_vs_ground_bottom": 2.0,
+   "deep_vs_panel": 10.4
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-blue-dark",
+  "name": "파랑 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "blue"
+  ],
+  "ground_stops": [
+   "#172554",
+   "#1E3A8A",
+   "#1D4ED8"
+  ],
+  "ramp": [
+   "#EFF6FF",
+   "#DBEAFE",
+   "#BFDBFE",
+   "#93C5FD",
+   "#60A5FA",
+   "#3B82F6",
+   "#2563EB",
+   "#1D4ED8",
+   "#1E40AF",
+   "#1E3A8A"
+  ],
+  "art_tones": [
+   "#BFDBFE",
+   "#93C5FD",
+   "#60A5FA"
+  ],
+  "accent": "#A5B4FC",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#172554",
+  "panel": "#FFFFFF",
+  "shadow": "#172554",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 14.7,
+   "ink_vs_ground_bottom": 6.7,
+   "deep_vs_panel": 14.7
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-indigo-light",
+  "name": "남색 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "indigo"
+  ],
+  "ground_stops": [
+   "#6366F1",
+   "#818CF8",
+   "#C7D2FE"
+  ],
+  "ramp": [
+   "#EEF2FF",
+   "#E0E7FF",
+   "#C7D2FE",
+   "#A5B4FC",
+   "#818CF8",
+   "#6366F1",
+   "#4F46E5",
+   "#4338CA",
+   "#3730A3",
+   "#312E81"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#EEF2FF",
+   "#E0E7FF"
+  ],
+  "accent": "#FBBF24",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#312E81",
+  "panel": "#FFFFFF",
+  "shadow": "#312E81",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 4.5,
+   "ink_vs_ground_bottom": 1.5,
+   "deep_vs_panel": 11.4
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-indigo-blend",
+  "name": "남색→보라 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "indigo",
+   "violet"
+  ],
+  "ground_stops": [
+   "#818CF8",
+   "#A78BFA",
+   "#C4B5FD"
+  ],
+  "ramp": [
+   "#EEF2FF",
+   "#E0E7FF",
+   "#C7D2FE",
+   "#A5B4FC",
+   "#818CF8",
+   "#6366F1",
+   "#4F46E5",
+   "#4338CA",
+   "#3730A3",
+   "#312E81"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#EEF2FF",
+   "#EDE9FE"
+  ],
+  "accent": "#FBBF24",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#312E81",
+  "panel": "#FFFFFF",
+  "shadow": "#312E81",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 3.0,
+   "ink_vs_ground_bottom": 1.8,
+   "deep_vs_panel": 11.4
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-indigo-dark",
+  "name": "남색 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "indigo"
+  ],
+  "ground_stops": [
+   "#1E1B4B",
+   "#312E81",
+   "#4338CA"
+  ],
+  "ramp": [
+   "#EEF2FF",
+   "#E0E7FF",
+   "#C7D2FE",
+   "#A5B4FC",
+   "#818CF8",
+   "#6366F1",
+   "#4F46E5",
+   "#4338CA",
+   "#3730A3",
+   "#312E81"
+  ],
+  "art_tones": [
+   "#C7D2FE",
+   "#A5B4FC",
+   "#818CF8"
+  ],
+  "accent": "#C4B5FD",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#1E1B4B",
+  "panel": "#FFFFFF",
+  "shadow": "#1E1B4B",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 16.0,
+   "ink_vs_ground_bottom": 7.9,
+   "deep_vs_panel": 16.0
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-violet-light",
+  "name": "보라 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "violet"
+  ],
+  "ground_stops": [
+   "#8B5CF6",
+   "#A78BFA",
+   "#DDD6FE"
+  ],
+  "ramp": [
+   "#F5F3FF",
+   "#EDE9FE",
+   "#DDD6FE",
+   "#C4B5FD",
+   "#A78BFA",
+   "#8B5CF6",
+   "#7C3AED",
+   "#6D28D9",
+   "#5B21B6",
+   "#4C1D95"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F5F3FF",
+   "#EDE9FE"
+  ],
+  "accent": "#FACC15",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#4C1D95",
+  "panel": "#FFFFFF",
+  "shadow": "#4C1D95",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 4.2,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 11.0
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-violet-blend",
+  "name": "보라→자주 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "violet",
+   "purple"
+  ],
+  "ground_stops": [
+   "#A78BFA",
+   "#C084FC",
+   "#D8B4FE"
+  ],
+  "ramp": [
+   "#F5F3FF",
+   "#EDE9FE",
+   "#DDD6FE",
+   "#C4B5FD",
+   "#A78BFA",
+   "#8B5CF6",
+   "#7C3AED",
+   "#6D28D9",
+   "#5B21B6",
+   "#4C1D95"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#F5F3FF",
+   "#F3E8FF"
+  ],
+  "accent": "#FACC15",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#4C1D95",
+  "panel": "#FFFFFF",
+  "shadow": "#4C1D95",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.7,
+   "ink_vs_ground_bottom": 1.8,
+   "deep_vs_panel": 11.0
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-violet-dark",
+  "name": "보라 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "violet"
+  ],
+  "ground_stops": [
+   "#2E1065",
+   "#4C1D95",
+   "#6D28D9"
+  ],
+  "ramp": [
+   "#F5F3FF",
+   "#EDE9FE",
+   "#DDD6FE",
+   "#C4B5FD",
+   "#A78BFA",
+   "#8B5CF6",
+   "#7C3AED",
+   "#6D28D9",
+   "#5B21B6",
+   "#4C1D95"
+  ],
+  "art_tones": [
+   "#DDD6FE",
+   "#C4B5FD",
+   "#A78BFA"
+  ],
+  "accent": "#D8B4FE",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#2E1065",
+  "panel": "#FFFFFF",
+  "shadow": "#2E1065",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 15.2,
+   "ink_vs_ground_bottom": 7.1,
+   "deep_vs_panel": 15.2
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-purple-light",
+  "name": "자주 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "purple"
+  ],
+  "ground_stops": [
+   "#A855F7",
+   "#C084FC",
+   "#E9D5FF"
+  ],
+  "ramp": [
+   "#FAF5FF",
+   "#F3E8FF",
+   "#E9D5FF",
+   "#D8B4FE",
+   "#C084FC",
+   "#A855F7",
+   "#9333EA",
+   "#7E22CE",
+   "#6B21A8",
+   "#581C87"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FAF5FF",
+   "#F3E8FF"
+  ],
+  "accent": "#A3E635",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#581C87",
+  "panel": "#FFFFFF",
+  "shadow": "#581C87",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 4.0,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 10.9
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-purple-blend",
+  "name": "자주→자홍 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "purple",
+   "fuchsia"
+  ],
+  "ground_stops": [
+   "#C084FC",
+   "#E879F9",
+   "#F0ABFC"
+  ],
+  "ramp": [
+   "#FAF5FF",
+   "#F3E8FF",
+   "#E9D5FF",
+   "#D8B4FE",
+   "#C084FC",
+   "#A855F7",
+   "#9333EA",
+   "#7E22CE",
+   "#6B21A8",
+   "#581C87"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FAF5FF",
+   "#FAE8FF"
+  ],
+  "accent": "#A3E635",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#581C87",
+  "panel": "#FFFFFF",
+  "shadow": "#581C87",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.6,
+   "ink_vs_ground_bottom": 1.8,
+   "deep_vs_panel": 10.9
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-purple-dark",
+  "name": "자주 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "purple"
+  ],
+  "ground_stops": [
+   "#3B0764",
+   "#581C87",
+   "#7E22CE"
+  ],
+  "ramp": [
+   "#FAF5FF",
+   "#F3E8FF",
+   "#E9D5FF",
+   "#D8B4FE",
+   "#C084FC",
+   "#A855F7",
+   "#9333EA",
+   "#7E22CE",
+   "#6B21A8",
+   "#581C87"
+  ],
+  "art_tones": [
+   "#E9D5FF",
+   "#D8B4FE",
+   "#C084FC"
+  ],
+  "accent": "#F0ABFC",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#3B0764",
+  "panel": "#FFFFFF",
+  "shadow": "#3B0764",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 15.0,
+   "ink_vs_ground_bottom": 7.0,
+   "deep_vs_panel": 15.0
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-fuchsia-light",
+  "name": "자홍 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "fuchsia"
+  ],
+  "ground_stops": [
+   "#D946EF",
+   "#E879F9",
+   "#F5D0FE"
+  ],
+  "ramp": [
+   "#FDF4FF",
+   "#FAE8FF",
+   "#F5D0FE",
+   "#F0ABFC",
+   "#E879F9",
+   "#D946EF",
+   "#C026D3",
+   "#A21CAF",
+   "#86198F",
+   "#701A75"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FDF4FF",
+   "#FAE8FF"
+  ],
+  "accent": "#4ADE80",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#701A75",
+  "panel": "#FFFFFF",
+  "shadow": "#701A75",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 3.5,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 10.0
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-fuchsia-blend",
+  "name": "자홍→분홍 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "fuchsia",
+   "pink"
+  ],
+  "ground_stops": [
+   "#E879F9",
+   "#F472B6",
+   "#F9A8D4"
+  ],
+  "ramp": [
+   "#FDF4FF",
+   "#FAE8FF",
+   "#F5D0FE",
+   "#F0ABFC",
+   "#E879F9",
+   "#D946EF",
+   "#C026D3",
+   "#A21CAF",
+   "#86198F",
+   "#701A75"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FDF4FF",
+   "#FCE7F3"
+  ],
+  "accent": "#4ADE80",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#701A75",
+  "panel": "#FFFFFF",
+  "shadow": "#701A75",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.5,
+   "ink_vs_ground_bottom": 1.8,
+   "deep_vs_panel": 10.0
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-fuchsia-dark",
+  "name": "자홍 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "fuchsia"
+  ],
+  "ground_stops": [
+   "#4A044E",
+   "#701A75",
+   "#A21CAF"
+  ],
+  "ramp": [
+   "#FDF4FF",
+   "#FAE8FF",
+   "#F5D0FE",
+   "#F0ABFC",
+   "#E879F9",
+   "#D946EF",
+   "#C026D3",
+   "#A21CAF",
+   "#86198F",
+   "#701A75"
+  ],
+  "art_tones": [
+   "#F5D0FE",
+   "#F0ABFC",
+   "#E879F9"
+  ],
+  "accent": "#F9A8D4",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#4A044E",
+  "panel": "#FFFFFF",
+  "shadow": "#4A044E",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 14.8,
+   "ink_vs_ground_bottom": 6.3,
+   "deep_vs_panel": 14.8
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-pink-light",
+  "name": "분홍 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "pink"
+  ],
+  "ground_stops": [
+   "#EC4899",
+   "#F472B6",
+   "#FBCFE8"
+  ],
+  "ramp": [
+   "#FDF2F8",
+   "#FCE7F3",
+   "#FBCFE8",
+   "#F9A8D4",
+   "#F472B6",
+   "#EC4899",
+   "#DB2777",
+   "#BE185D",
+   "#9D174D",
+   "#831843"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FDF2F8",
+   "#FCE7F3"
+  ],
+  "accent": "#34D399",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#831843",
+  "panel": "#FFFFFF",
+  "shadow": "#831843",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 3.5,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 9.6
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-pink-blend",
+  "name": "분홍→장미 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "pink",
+   "rose"
+  ],
+  "ground_stops": [
+   "#F472B6",
+   "#FB7185",
+   "#FDA4AF"
+  ],
+  "ramp": [
+   "#FDF2F8",
+   "#FCE7F3",
+   "#FBCFE8",
+   "#F9A8D4",
+   "#F472B6",
+   "#EC4899",
+   "#DB2777",
+   "#BE185D",
+   "#9D174D",
+   "#831843"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FDF2F8",
+   "#FFE4E6"
+  ],
+  "accent": "#34D399",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#831843",
+  "panel": "#FFFFFF",
+  "shadow": "#831843",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.6,
+   "ink_vs_ground_bottom": 1.9,
+   "deep_vs_panel": 9.6
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-pink-dark",
+  "name": "분홍 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "pink"
+  ],
+  "ground_stops": [
+   "#500724",
+   "#831843",
+   "#BE185D"
+  ],
+  "ramp": [
+   "#FDF2F8",
+   "#FCE7F3",
+   "#FBCFE8",
+   "#F9A8D4",
+   "#F472B6",
+   "#EC4899",
+   "#DB2777",
+   "#BE185D",
+   "#9D174D",
+   "#831843"
+  ],
+  "art_tones": [
+   "#FBCFE8",
+   "#F9A8D4",
+   "#F472B6"
+  ],
+  "accent": "#FDA4AF",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#500724",
+  "panel": "#FFFFFF",
+  "shadow": "#500724",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 15.0,
+   "ink_vs_ground_bottom": 6.0,
+   "deep_vs_panel": 15.0
+  },
+  "note": ""
+ },
+ {
+  "id": "tw-rose-light",
+  "name": "장미 밝은 그라데이션",
+  "kind": "light",
+  "family": [
+   "rose"
+  ],
+  "ground_stops": [
+   "#F43F5E",
+   "#FB7185",
+   "#FECDD3"
+  ],
+  "ramp": [
+   "#FFF1F2",
+   "#FFE4E6",
+   "#FECDD3",
+   "#FDA4AF",
+   "#FB7185",
+   "#F43F5E",
+   "#E11D48",
+   "#BE123C",
+   "#9F1239",
+   "#881337"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FFF1F2",
+   "#FFE4E6"
+  ],
+  "accent": "#2DD4BF",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#881337",
+  "panel": "#FFFFFF",
+  "shadow": "#881337",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g04 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 3.7,
+   "ink_vs_ground_bottom": 1.4,
+   "deep_vs_panel": 9.6
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-rose-blend",
+  "name": "장미→빨강 인접 그라데이션",
+  "kind": "blend",
+  "family": [
+   "rose",
+   "red"
+  ],
+  "ground_stops": [
+   "#FB7185",
+   "#F87171",
+   "#FCA5A5"
+  ],
+  "ramp": [
+   "#FFF1F2",
+   "#FFE4E6",
+   "#FECDD3",
+   "#FDA4AF",
+   "#FB7185",
+   "#F43F5E",
+   "#E11D48",
+   "#BE123C",
+   "#9F1239",
+   "#881337"
+  ],
+  "art_tones": [
+   "#FFFFFF",
+   "#FFF1F2",
+   "#FEE2E2"
+  ],
+  "accent": "#2DD4BF",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#881337",
+  "panel": "#FFFFFF",
+  "shadow": "#881337",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g03 을 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 2.7,
+   "ink_vs_ground_bottom": 1.9,
+   "deep_vs_panel": 9.6
+  },
+  "note": "흰 글자 대비가 3 미만이면 큰 글자에만 흰색을 쓰고 작은 글자는 deep 색 또는 흰 판 위에"
+ },
+ {
+  "id": "tw-rose-dark",
+  "name": "장미 어두운 그라데이션",
+  "kind": "dark",
+  "family": [
+   "rose"
+  ],
+  "ground_stops": [
+   "#4C0519",
+   "#881337",
+   "#BE123C"
+  ],
+  "ramp": [
+   "#FFF1F2",
+   "#FFE4E6",
+   "#FECDD3",
+   "#FDA4AF",
+   "#FB7185",
+   "#F43F5E",
+   "#E11D48",
+   "#BE123C",
+   "#9F1239",
+   "#881337"
+  ],
+  "art_tones": [
+   "#FECDD3",
+   "#FDA4AF",
+   "#FB7185"
+  ],
+  "accent": "#FCA5A5",
+  "ink_on_ground": "#FFFFFF",
+  "deep": "#4C0519",
+  "panel": "#FFFFFF",
+  "shadow": "#4C0519",
+  "evidence": "색 단계는 사람이 조정한 표, 조합 규칙은 g02 를 본뜬 자동 생성",
+  "contrast": {
+   "ink_vs_ground_top": 15.6,
+   "ink_vs_ground_bottom": 6.3,
+   "deep_vs_panel": 15.6
+  },
+  "note": ""
+ }
+]

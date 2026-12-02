@@ -1,0 +1,50 @@
+# 역할 라벨 어휘 v0 (2026-12-02)
+# 근거: refs/good 20장에서 관찰한 요소. 브리프는 이 어휘만 써서 내용을 적는다.
+# 어휘에 없는 요소가 필요하면 브리프에 끼워 넣지 말고 여기에 먼저 추가한다.
+
+roles:
+  # 식별
+  overline:      {desc: "제목 위 한 줄(회차, 시리즈명, 주최 표기)", ex: "2024년 제9회 서울연구원 정책포럼"}
+  title:         {desc: "행사명. 포스터에서 가장 큰 글자", required: true}
+  title_en:      {desc: "영문 병기 제목"}
+  tagline:       {desc: "제목 아래 한두 줄 주제문"}
+  lead:          {desc: "3~5줄 소개 문단. 있으면 다른 정보 블록을 줄인다"}
+  # 핵심 사실
+  datetime:      {desc: "일시", required: true}
+  venue:         {desc: "장소", required: true}
+  audience:      {desc: "대상·자격"}
+  # 상세
+  schedule:      {desc: "시간-내용(-발표자) 표", variants: [table, grouped_list, day_columns, date_cards, timeline]}
+  people:        {desc: "연사·패널", variants: [text_list, photo_cards, photo_bands]}
+  tracks:        {desc: "분야·부문 구분(모집형)"}
+  rewards:       {desc: "시상·혜택 표(모집형)"}
+  how_to_apply:  {desc: "신청 기간·방법"}
+  # 행동 유도와 서명
+  qr:            {desc: "QR과 한 줄 캡션", max: 2}
+  contact:       {desc: "문의 전화·메일"}
+  logos:         {desc: "주최·주관·후원 로고 줄", note: "실제 로고 파일만 사용. 생성 금지"}
+  note:          {desc: "※ 유의사항. 가장 작은 글자 단계"}
+  # 아트
+  key_visual:    {desc: "아트 한 덩어리. spec/axes.yaml 의 art 축으로 명세", max: 1}
+
+# 목적별 주인공(hero) 규칙. hero 는 최대 2개이며 나머지보다 한 단계 이상 크다.
+purposes:
+  event_notice:   # 포럼, 세미나, 컨퍼런스
+    hero: [title, key_visual]
+    second: [datetime, venue]
+    body: [schedule, people]
+    refs: [g01, g03, g04, g11, g12, g20]
+  call_for_entry: # 경진대회, 공모, 모집
+    hero: [title, datetime]        # 여기서 datetime 은 접수 기간
+    second: [rewards, audience]
+    body: [tracks, how_to_apply, schedule]
+    refs: [g06, g19]
+  series_notice:  # 학기 세미나처럼 날짜가 여러 개
+    hero: [title]
+    second: [schedule]             # date_cards 변형
+    refs: [g13, g16]
+  simple_notice:  # 발표 1~2건, 정보가 적음
+    hero: [title]
+    second: [datetime, venue]
+    body: [schedule, how_to_apply]
+    refs: [g02, g14, g17]

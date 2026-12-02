@@ -1,0 +1,143 @@
+# 금지 목록 v0 (2026-12-02)
+# 근거: AI 티가 난다고 판정된 포스터 4장(b01~b04, 저장소에는 올리지 않음).
+# check: script = 렌더 결과/DOM 을 측정해 판정, vlm = 고정 오류 코드로 판정.
+
+rules:
+  - id: A01_color_count
+    rule: "색상 계열(hue)은 인접한 1~2개 + 강조 1개까지. 같은 계열 안의 명도·채도 단계와 그라데이션은 제한 없이 풍부하게 쓴다(verdict v5). 서로 다른 계열 4개 이상을 같은 비중으로 쓰는 것이 금지 대상"
+    seen_in: [b01, b02, b03]
+    check: script
+  - id: A02_font_families
+    rule: "서체 2종 이하. 손글씨체는 금지"
+    seen_in: [b01, b03]
+    check: script
+  - id: A03_boxed_everything
+    rule: "테두리 있는 상자는 포스터 전체에 2개 이하. 정보 구분은 구분선·여백·색 띠로"
+    seen_in: [b01, b02]
+    check: script
+  - id: A04_outer_frame
+    rule: "포스터 외곽 테두리 선 금지"
+    seen_in: [b04]
+    check: script
+  - id: A05_type_scale
+    rule: "spec/craft.yaml scale 항목을 따른다(단계 4~5개, 인접 1.25 이상, 제목은 본문의 4~5배)"
+    seen_in: [b01, b04]
+    check: script
+  - id: A06_whitespace
+    rule: "바깥 여백은 짧은 변의 5% 이상(근거 없는 우리 하한). 블록 사이 간격 > 블록 안 간격, 간격 값이 전부 같으면 불합격"
+    seen_in: [b01, b02, b03]
+    check: script
+  - id: A07_label_colon_list
+    rule: "'일정 : ...' 식의 문서형 나열 금지. 라벨과 값을 열로 나누거나 크기 차이를 둔다"
+    seen_in: [b04]
+    check: script
+  - id: A08_art_style_mix
+    rule: "삽화 화풍은 한 가지. 실사풍과 평면 삽화, 서로 다른 선 굵기의 아이콘을 섞지 않는다"
+    seen_in: [b01, b02]
+    check: vlm
+  - id: A09_default_motif
+    rule: "주제어를 그대로 그린 기본 도상 금지(AI=회로 머리·로봇 아이콘, 협력=노트북 앞 두 사람, 가족=웃는 가족)"
+    seen_in: [b01, b02, b04]
+    check: vlm
+  - id: A10_filler_decor
+    rule: "정보도 콘셉트도 없는 장식 금지(하트, 별, 말풍선, 화살표 연결, 붓터치 띠, 종이·테이프 질감)"
+    seen_in: [b01, b02, b03]
+    check: vlm
+  - id: A11_highlight_words
+    rule: "제목 일부 단어만 노란색으로 바꾸는 강조 금지. 강조는 크기나 굵기로"
+    seen_in: [b02, b03]
+    check: vlm
+  - id: A12_icon_per_item
+    rule: "항목마다 원형 아이콘 붙이기 금지. 아이콘은 한 세트(동일 선 굵기)에서만, 한 포스터 6개 이하"
+    seen_in: [b01, b02]
+    check: script
+  - id: A13_baked_text
+    rule: "글자가 들어간 생성 이미지 금지. 모든 글자는 코드로 조판"
+    seen_in: [b01, b02, b03]
+    check: script   # 이미지 에셋 OCR
+  - id: A14_generated_people
+    rule: "실존 인물 사진을 생성·보정 이미지로 대체 금지. 제공된 원본 사진만"
+    seen_in: [b02, b03]
+    check: vlm
+  - id: A15_art_layout_unrelated
+    rule: "아트의 색이 토큰 팔레트 밖이면 불합격. 아트와 글자가 따로 놀지 않게 색을 공유한다"
+    seen_in: [b04]
+    check: script
+  - id: A16_emoji
+    rule: "이모지 금지"
+    seen_in: []
+    check: script
+
+  # --- 2026-12-02 웹조사 반영. 웹 UI 용 목록(impeccable.style/anti-patterns)과 Anthropic 문서에서 포스터에 해당하는 것만 채택 ---
+  - id: A17_widow
+    rule: "제목·문단 끝줄에 한 어절만 남기지 않는다"
+    check: script
+  - id: A18_grey_on_color
+    rule: "색 바탕 위 회색 글자 금지. 바탕색의 명도 변형이나 흰색을 쓴다"
+    check: script
+  - id: A19_nested_cards
+    rule: "카드 안 카드, 동일한 카드의 기계적 격자 금지(날짜 카드 격자처럼 내용이 실제로 균등한 경우 제외)"
+    check: script
+  - id: A20_centered_paragraph
+    rule: "3줄 이상 문단의 가운데 맞춤 금지"
+    check: script
+  - id: A21_table_box
+    rule: "일정표 외곽 상자·세로선 금지"
+    check: script
+  - id: A22_glow
+    rule: "네온 발광, 글자·카드 뒤의 장식용 후광, 흐림 없는 오프셋 그림자 금지. 콘셉트에서 나온 빛(지평선의 발사광, 상판 위 조명)과 깊이감용 그림자는 허용(verdict v2)"
+    check: vlm
+  - id: A23_claude_default
+    rule: "크림 배경 + 세리프 제목 + 이탤릭 강조 + 테라코타 포인트 조합 금지(모델의 기본 화풍)"
+    check: script
+  - id: A24_image_gloss
+    rule: "생성 이미지의 광택 재질, 시네마틱 조명, 과채도, 다중 광원 금지. 무광·광원 1개로 지정"
+    check: vlm
+  - id: A25_vectorize_shading
+    rule: "그라데이션·3D 음영이 있는 이미지를 벡터로 변환하지 않는다"
+    check: script
+  - id: A26_default_noise
+    rule: "생성 그래픽에 노이즈 흐름장을 기본값 그대로 쓰지 않는다. 규칙을 콘셉트에서 도출"
+    check: vlm
+
+  - id: A27_stroke_only_art
+    rule: "가는 선과 작은 점만으로 된 도식형 키 비주얼 금지(코드 생성물의 전형). craft.yaml presence.art_mass 참조"
+    seen_in: ["space-forum-a", "space-forum-c"]
+    check: script
+  - id: A28_web_table
+    rule: "같은 크기 글자·같은 간격·행마다 가는 구분선으로 된 웹페이지형 일정표 금지. craft.yaml program_typography 참조"
+    seen_in: ["space-forum-a", "space-forum-b", "space-forum-c"]
+    check: script
+  - id: A29_document_stack
+    rule: "제목→부제→일시→표→주최를 한 단으로 쌓기만 한 구성 금지. craft.yaml presence.tension 참조"
+    seen_in: ["space-forum-a", "space-forum-c"]
+    check: vlm
+  - id: A30_safe_defaults
+    rule: "남색+크림+주황, Pretendard 단독, 제목 한 줄만 가늘게 처리하는 조합은 모델 기본값. 후보 중 1개까지만 허용"
+    seen_in: ["space-forum-a", "space-forum-c"]
+    check: script
+
+  - id: A31_flat_everything
+    rule: "바탕·아트·글자가 전부 단색 평면인 시안 금지. craft.yaml presence.finish 참조"
+    seen_in: ["space-forum-a", "space-forum-c"]
+    check: script
+
+  - id: A32_text_over_shape
+    rule: "글자가 아트의 도형과 겹치거나 닿는 것 금지. 글자 구역과 아트 구역을 먼저 나누고, 글자는 빈 바탕이나 단색 판 위에만. 글자를 기울이지 않는다"
+    seen_in: ["space-forum-c2"]
+    check: script
+  - id: A33_code_drawn_illustration
+    rule: "사물·장면을 SVG 기본 도형으로 그린 삽화 금지(도식처럼 보인다). 코드로는 글자 조형과 추상 그래픽만, 사물은 이미지 생성(codex)이나 실제 에셋으로"
+    seen_in: ["space-forum-a2", "space-forum-c2"]
+    check: vlm
+
+not_adopted:   # 웹 UI 목록에는 있으나 좋은 레퍼런스와 충돌해 금지하지 않은 것
+  gradient_text:   {reason: "g01 제목 '잇다', g17 이 사용", condition: "한 포스터에 한 곳, 토큰 색 2개 사이에서만"}
+  pill_badge:      {reason: "g01 일정표 구분, g03 회차 표기가 사용", condition: "같은 역할의 라벨에만 일관되게"}
+  overline_label:  {reason: "roles.yaml 의 overline 역할. g03, g12, g20 이 사용"}
+  glass_surface:   {reason: "g01 바탕이 사용", condition: "바탕에만, 정보 블록에는 쓰지 않는다"}
+  grid_lines_bg:   {reason: "g04 바탕이 사용", condition: "아트와 같은 공간감을 만들 때만"}
+
+failure_modes:   # 나쁜 예가 만들어진 경로. 파이프라인이 구조적으로 막는 것
+  whole_image_generation: {refs: [b01, b02, b03], blocked_by: "글자는 코드 조판, 이미지 모델은 key_visual 칸만"}
+  illustration_plus_document_text: {refs: [b04], blocked_by: "역할 라벨별 크기 위계와 A07, A15"}
