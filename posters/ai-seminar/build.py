@@ -37,7 +37,8 @@ else:
 def B(s): return s      # 공개용은 이름·소속·메일을 OO 로 가려 적는다(흐림 처리는 쓰지 않음)
 def talk(i,c1,c2): l,t,h,s,w,o,b=T[i]; return f'<div class="talk"><p class="lb" style="color:{c1}">{l}<span class="num">{t}</span></p><h3>{h}</h3><p class="sub">{s}</p><p class="who">{B(w)}<span>{B(o)}</span></p><p class="bio" style="color:{c2}">{B(b)}</p></div>'
 def sched(c1): return f'<div class="sch"><span class="t num" style="color:{c1}">18:30–19:00</span><span><b>저녁식사 및 네트워킹</b></span><span class="t num" style="color:{c1}">19:00–19:10</span><span><b>오픈세미나 및 AI 업무혁신 연구회 소개</b> <i>{B(INTRO)}</i></span><span class="t num" style="color:{c1}">19:10–19:50</span><span><b>제1주제</b> <i>{B(SP[0])}</i></span><span class="t num" style="color:{c1}">19:50–20:30</span><span><b>제2주제</b> <i>{B(SP[1])}</i></span></div>'
-DATE='2026. 7. 23.(목) 18:30–20:30' if REAL else '2026. 0. 0.(목) 18:30–20:30'; MD='7.23' if REAL else '0.0'; YMD='2026. 7. 23.(목)' if REAL else '2026. 0. 0.(목)'   # 공개용은 월·일을 0 으로
+DATE='2026. 0. 0.(목) 18:30–20:30'; MD='0.0'; YMD='2026. 0. 0.(목)'   # 공개용은 월·일을 0 으로. 실제 날짜는 private_content.py
+if REAL: from private_content import DATE,MD,YMD
 VENUE='대전광역시 유성구 도룡동'; AUD='대한민국 과학기술인'; 
 LG='../../assets/logos/'
 def logos(white):
