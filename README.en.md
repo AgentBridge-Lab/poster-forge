@@ -90,14 +90,16 @@ Using a single approach makes every poster look alike. So a mode is chosen first
 
 The rules were extracted by comparing 20 human-designed posters with 4 posters that look AI-made, and were revised every time a draft received a verdict.
 
+They live in the `spec/` folder.
+
 | File | Contents |
-|---|---|
-| `spec/modes.yaml` | The six style modes and each mode's color, artwork, typeface and layout |
-| `spec/craft.yaml` | Craft numbers: Korean typesetting, type scale, spacing, color, logo placement, print |
-| `spec/antipatterns.yaml` | 35 prohibitions. Examples: text placed over shapes, artwork made only of lines and dots, schedules that look like web tables, four or more hue families at equal weight |
-| `spec/roles.yaml` | Vocabulary for the roles text plays on a poster |
-| `spec/process.yaml` | The generation procedure and the gate for each step |
-| `spec/verdicts.yaml` | Log of human verdicts on drafts |
+|:---|:---|
+| modes.yaml | The six style modes and each mode's color, artwork, typeface and layout |
+| craft.yaml | Craft numbers: Korean typesetting, type scale, spacing, color, logo placement, print |
+| antipatterns.yaml | 35 prohibitions. Examples: text placed over shapes, artwork made only of lines and dots, schedules that look like web tables, four or more hue families at equal weight |
+| roles.yaml | Vocabulary for the roles text plays on a poster |
+| process.yaml | The generation procedure and the gate for each step |
+| verdicts.yaml | Log of human verdicts on drafts |
 
 The model does not invent colors; it picks from palettes built in advance.
 
