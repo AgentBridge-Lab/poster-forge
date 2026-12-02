@@ -131,6 +131,11 @@ rules:
     seen_in: ["space-forum-a2", "space-forum-c2"]
     check: vlm
 
+  - id: A34_stock_motifs
+    rule: "주제어에서 가장 먼저 떠오르는 도상 금지: 국제·글로벌=지구본, 협력=퍼즐 조각·악수·손 모으기, 기술=칩·회로·위성·로봇, 회의=회의장 사진, 미래=빛나는 구슬. 얼굴이 단순한 평면 인물 여럿이 무언가를 함께 드는 삽화도 금지. 콘셉트는 한 단계 옮긴 것으로(만남=양쪽에서 올라와 만나는 계단, 엮임=고리·실·붓질)"
+    seen_in: ["demo-seminar-p1", "demo-seminar-p3", "demo-seminar-p4", "demo-seminar-p5", "demo-seminar-p6"]
+    check: vlm   # bin/check.py 로는 잡히지 않는다. 그림 설명을 쓰기 전에 이 목록과 대조
+
 not_adopted:   # 웹 UI 목록에는 있으나 좋은 레퍼런스와 충돌해 금지하지 않은 것
   gradient_text:   {reason: "g01 제목 '잇다', g17 이 사용", condition: "한 포스터에 한 곳, 토큰 색 2개 사이에서만"}
   pill_badge:      {reason: "g01 일정표 구분, g03 회차 표기가 사용", condition: "같은 역할의 라벨에만 일관되게"}
