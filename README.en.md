@@ -100,6 +100,19 @@ Using a single approach makes every poster look alike. So a mode is chosen first
 | Flat graphic or illustration | Flat color ground, geometric graphic or vector-style illustration, 3 to 4 colors | 5 |
 | Photo | Colors sampled from the photo, ground fading out below the photo | 6 |
 
+### Bold-graphic mode: a new lettering device every time
+
+In the bold-graphic mode, large letters simply set in a typeface and placed in a band end up looking like "just text". So no template is fixed: for each poster, one manipulation applied to the large letters is invented from the subject of that event (`lettering_device` in `spec/modes.yaml`).
+
+1. Pick a short, strong word from the event name.
+2. Take one quality or movement from what the subject means.
+3. Turn that meaning into one manipulation of the letters: cutting, assembling, overlapping, repeating, hiding, stretching, tucking information into the counters, and so on. A manipulation that is not on the list may be invented.
+4. Use one manipulation per poster and draw the letters in code (SVG/CSS). No image generation is used.
+
+Approved drafts are kept as cases, not reused as templates, and drafts in the same set do not share a manipulation. The four below were made for the same seminar with this procedure. From the left: overlapping (where AI and work meet), dot fill (scattered attempts gathering into something clear), repetition (one of the repeated tasks changes), turning (a change of direction). People's names, affiliations and the venue are written as OO, and the month and day as 0.
+
+![Four bold-graphic drafts: overlapping, dot fill, repetition, turning](docs/example-6-lettering.png)
+
 ### Full-bleed graphic approach
 
 Putting the picture in a box and the text in a separate plain area was judged to look like "a stock image with a caption", so an approach where the whole sheet is one graphic was added (`spec/rich.yaml`, `bin/rich.py`).
@@ -233,7 +246,7 @@ python3 bin/logoalpha.py <logo.jpg> <out.png>                           # remove
 - **Photos in photo mode are generated images.** Draft 6 in all three examples uses a generated scene with no people.
 - **What is not in this repository**: the reference posters used to extract the rules and the organization logos belong to others and were not uploaded. Logos are fetched from each organization's official website with `bin/fetchlogo.py`, so re-rendering an example as is leaves the logo area empty.
 - **The layout solver runs on initial values.** The title maximum of 170 px, the top margin of 160 px and the artwork height ranges come from one or two verdicts. Skeleton C has only been solved in the regression, not made into drafts. Because the same content is solved with the same limit table, the text layout of the six drafts looks alike.
-- **The bold-graphic mode is weak when content is thin.** With no information below to support the large lettering, only a band of letters on a flat ground is left. This is still unsolved.
+- **The lettering device of the bold-graphic mode is drawn anew in code for each poster.** It does not come out of a one-line prompt like generated artwork, and the first typeset result has to be looked at and corrected (in the four drafts above, the dot sizes of the second and the layout of the fourth were corrected once). How well a device connects to the subject's meaning cannot be judged by the measurement checks.
 
 ## Sources of included material
 

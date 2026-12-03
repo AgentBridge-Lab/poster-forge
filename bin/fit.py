@@ -2,6 +2,7 @@
 """내용에 맞는 배치 풀이. 글자 수로 판을 고르지 않고, 골격 3종을 조정 비율 r 하나로 풀어 가장 무리 없이 풀리는 판을 고른다.
 근거와 한계표: reports/포스터 정보 레이아웃 설계 원리.md  (verdict v25)
   골격 A 전면 그림 / B 제목·그림 띠·정보 / C 낮은 그림 띠 + 정보 2단
+  골격 D 글자 조형(그래픽 강조 모드 전용, style skeletons 에 'D' 를 적었을 때만): 판 위쪽 절반이 크게 조립한 글자, 일시·장소는 그 글자의 빈 자리에 끼워 넣고(art.svg 안의 자리 요소), 아래에 제목과 정보 2단
   r = -1(전부 하한) ~ 0(기준) ~ +1(전부 상한). 글자 크기·그림 높이·간격·여백이 r 에 맞춰 함께 늘고 준다.
   r=+1 에서도 판이 남으면 '내용 부족', r=-1 에서도 넘치면 '내용 과다'로 그 골격을 버린다. 남은 것 중 |r| 이 가장 작은 판을 고른다.
   남는 높이는 글자가 아니라 그림(A 는 글자 없는 그림 구간)이 받는다.
@@ -17,6 +18,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 TABLE = {
     'A': dict(t=(130, 150, 170), d=(64, 72, 90), b=(36, 40, 48), s=(28, 30, 32), img=(500, 700, 1000), mx=(100, 110, 127), mt=(160, 170, 190), mb=(100, 110, 127), g1=(0, 0, 0), g=(1, 2, 3), lh=1.6),
     'B': dict(t=(124, 140, 160), d=(58, 64, 76), b=(32, 36, 42), s=(24, 28, 30), img=(560, 700, 900), mx=(80, 100, 110), mt=(96, 120, 132), mb=(80, 100, 110), g1=(2, 2, 3), g=(1, 2, 3), lh=1.6),
+    'D': dict(t=(120, 128, 150), d=(48, 56, 64), b=(30, 34, 40), s=(24, 26, 30), img=(700, 900, 1200), mx=(80, 86, 100), mt=(0, 0, 0), mb=(70, 80, 100), g1=(1, 1, 2), g=(1, 1, 2), lh=1.5),
     'C': dict(t=(120, 124, 140), d=(56, 56, 64), b=(30, 30, 34), s=(24, 24, 26), img=(400, 440, 600), mx=(57, 64, 80), mt=(64, 80, 100), mb=(57, 64, 80), g1=(1, 2, 3), g=(1, 2, 3), lh=1.5),
 }
 RS = [round(-1 + i * .1, 1) for i in range(21)]
@@ -53,6 +55,7 @@ h1{font-family:"D";font-weight:800;font-size:var(--t);line-height:1.2;letter-spa
 .sp1{height:var(--g1);flex:none}.sp{height:var(--g);flex:none}.tg,.ig,.ft{flex:none}
 .free{height:var(--img);flex:none}.imgbox{height:var(--img);flex:none;margin:0 calc(var(--mx)*-1);overflow:hidden;position:relative}.imgbox img,.imgbox svg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .sk-C .l3{column-count:2;column-gap:calc(var(--L)*2)}.sk-C .blk{break-inside:auto}
+.sk-D .flow{padding-top:0}.sk-D .imgbox{container-type:size}.sk-D .l3{column-count:2;column-gap:calc(var(--L)*1.6)}.sk-D .blk{break-inside:auto}.sk-D .slot{position:absolute}
 .al-center .tg,.al-center .l2,.al-center .txt{text-align:center}.al-center .ft{justify-content:center;gap:90px}
 .final{height:2000px}.final .flow{height:2000px}.final .free,.final .imgbox{flex:1 1 var(--img);height:auto;min-height:0}
 .bgimg{position:absolute;left:0;width:1414px}.tint{position:absolute;left:0;width:1414px}
@@ -72,6 +75,8 @@ def body(c, sk, art_html=''):
             blks.append('<div class="blk">' + (f'<p class="h">{b["h"]}</p>' if b.get('h') else '') + rows + '</div>')
     l3 = f'<div class="l3">{"".join(blks)}</div>' if blks else ''
     ft = f'<div class="ft">{c["foot_html"]}</div>'
+    if sk == 'D':      # 글자 조형이 맨 위. 일시·장소(l2)는 조형 안의 자리에 넣는 것이 기본이고, content 에 d_l2=True 를 주면 제목 아래 흐름에 둔다
+        return f'<div class="imgbox">{art_html}</div><div class="sp"></div><div class="tg">{tg}</div><div class="sp1"></div><div class="ig">' + (f'{l2}<div class="sp"></div>' if c.get('d_l2') else '') + f'{l3}</div><div class="sp"></div>{ft}'
     if sk == 'A':
         return f'<div class="tg">{tg}</div><div class="free"></div><div class="ig">{l2}' + (f'<div class="sp"></div>{l3}' if l3 else '') + f'</div><div class="sp"></div>{ft}'
     return (f'<div class="tg">{tg}</div><div class="sp1"></div><div class="imgbox">{art_html}</div><div class="sp"></div><div class="ig">{l2}' + (f'<div class="sp"></div>{l3}' if l3 else '') + f'</div><div class="sp"></div>{ft}')
@@ -111,7 +116,7 @@ def solve(d, c, style):
             res[sk] = dict(ok=False, why='내용 부족', r=best['r'], img=img, img_max=T['img'][2]); continue
         tx = [[x, y + (left if y >= best['box'][0] else 0), w, h] for x, y, w, h in best['tx']]      # 남는 높이만큼 아래 글줄이 내려간다
         res[sk] = dict(ok=True, r=best['r'], H=best['H'], img=img, lines=best['lines'], tg=best['tg'], ig=best['ig'], box=best['box'], left=left, tx=tx)
-    cand = [(abs(v['r']), 'ABC'.index(k), k) for k, v in res.items() if v['ok']]
+    cand = [(abs(v['r']), 'ABCD'.index(k), k) for k, v in res.items() if v['ok']]
     return res, (min(cand)[2] if cand else None)
 
 
