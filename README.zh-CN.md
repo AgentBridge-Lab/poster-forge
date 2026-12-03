@@ -111,11 +111,19 @@
 所需环境：
 
 - macOS、Google Chrome、Python 3（Pillow）
-- Claude Code 之类的编码智能体
-- 支持图像生成的 `codex` CLI（只有带插图的模式需要）
+- 编码智能体：推荐 Claude Fable 5.2（Claude Code，推理强度 high）或 GPT-6 Astra（Codex CLI，`model_reasoning_effort = "high"`）。示例是在 Claude Code 中用 Fable 制作的。
+- 图像生成：推荐 OpenAI 的图像生成模型。`bin/genart.sh` 调用 `codex` CLI 内置的图像生成（只有带插图的模式需要）。如需改用其他生成工具，只需替换 `genart.sh`。
 - 字体：Pretendard、Paperlogy（安装在系统中），其余包含在 `fonts/` 中
 
 在本仓库目录下，把活动概要粘贴给智能体，并让它用这份内容制作海报初稿。智能体会读取 `spec/` 并使用下列工具。
+
+> **提示：研讨会信息给得越多，海报越好看。** 只写了时间、地点和发言人的四行通知做出的初稿显得空，连续两次被否决；补上副标题和发言要点后才通过。请一并提供：
+> - 副标题或一句活动目的
+> - 每个发言 2~3 行要点，以及发言人单位
+> - 详细日程
+> - 参加须知（费用、用餐、报名截止）
+>
+> 信息不足时，智能体会虚构内容填补空缺，并报告哪些是虚构的。正式使用前需替换为确定内容。
 
 ```bash
 bin/genart.sh posters/<名称>/assets "<英文插图描述>"      # 生成插图

@@ -111,11 +111,19 @@ The model does not invent colors; it picks from palettes built in advance.
 Requirements:
 
 - macOS, Google Chrome, Python 3 (Pillow)
-- A coding agent such as Claude Code
-- The `codex` CLI with image generation (needed only for modes that use artwork)
+- Coding agent: Claude Fable 5.2 (Claude Code, reasoning effort high) or GPT-6 Astra (Codex CLI, `model_reasoning_effort = "high"`) is recommended. The examples were made with Fable in Claude Code.
+- Image generation: an OpenAI image generation model is recommended. `bin/genart.sh` calls the built-in image generation of the `codex` CLI (needed only for modes that use artwork). To use another generator, replace `genart.sh` only.
 - Fonts: Pretendard and Paperlogy installed on the system; the rest are included in `fonts/`
 
 In this repository folder, paste an event outline to the agent and ask it to make poster drafts from it. The agent reads `spec/` and uses the tools below.
+
+> **Tip: the more seminar information you give, the better the posters look.** Drafts made from a four-line notice with only date, venue and speakers looked empty and were rejected twice in a row; they were approved only after a subtitle and talk summaries were filled in. Include:
+> - a subtitle or one line on the event's purpose
+> - two or three summary lines per talk, and each speaker's affiliation
+> - a detailed schedule
+> - attendance details (fee, meal, registration deadline)
+>
+> If information is missing, the agent fills the gaps with made-up content and reports what it invented. Replace those parts with confirmed content before real use.
 
 ```bash
 bin/genart.sh posters/<name>/assets "<artwork description in English>"   # generate artwork
