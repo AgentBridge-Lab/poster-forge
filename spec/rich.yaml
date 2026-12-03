@@ -1,0 +1,64 @@
+# 판 전체 그래픽 방식 (2026-12-03, verdict v28·v29)
+# 왜: 그림을 상자에 넣고 글자를 민무늬 구역에 따로 두면 "스톡 그림 + 캡션"처럼 보여 사람이 디자인한 느낌이 나지 않는다는 판정.
+#     사용자가 준 기준 자료 refs/template/t01~t09 는 판 전체가 하나의 그래픽이고 글자와 정보 부품이 그 위에 올라간다.
+# 이 파일은 그 방식의 지침이다. 예전 규칙 가운데 이 방식과 부딪히는 것은 맨 아래 relaxes 에 적은 대로 푼다.
+
+layers:      # 아래에서 위로 쌓는다
+  1_ground:   "한 색상 계열의 그라데이션 바탕(짙은 남색·파랑·검정, 또는 밝은 흰색 계열). 판 전체"
+  2_shapes:   "크고 부드러운 반투명 도형과 빛: 긴 알약 모양 막대, 큰 원·덩어리, 유리 판. 가장자리에서 잘린다"
+  3_hero:     "주인공 사물: 광택 있는 3D 사물 또는 실사 질감. 크기가 서로 다르게 2~6개, 대각선으로 흩어지고 가장 큰 것은 가장자리에서 잘린다. 한가운데에 하나만 얌전히 놓지 않는다"
+  4_accents:  "작은 장식: 점 격자, 점이 달린 가는 선, 네 갈래 반짝임, 짧은 그라데이션 막대, 가는 동심원. 서너 군데에만"
+  5_type:     "제목과 정보. 그림 위에 올린다"
+  6_parts:    "정보 부품: 이름표 알약·탭, 가는 줄의 표, 반투명 판"
+generate:
+  how: "1~4 층을 이미지 모델로 한 장에 생성한다(세로 2:3, 판 전체를 덮음). 글자와 부품(5·6)은 코드로 조판한다"
+  zones: >
+    조판을 먼저 풀어(bin/fit.py, A 골격, 왼쪽 정렬) 글자 자리 두 곳을 얻고 그 좌표를 그림 지시에 넣는다.
+    글자 자리에는 '부드러운 그라데이션과 흐릿하고 대비가 낮은 큰 도형만' 두라고 적고, 사물·밝은 도형·장식은 나머지(오른쪽 열과 가운데 띠)에 두라고 적는다.
+    생성물이 자리를 지키지 않을 때를 대비해 bin/fit.py 가 좌우 뒤집기와 위아래 이동 가운데 글자 자리가 가장 조용한 배치를 고른다(art.auto).
+  color: "기관 톤이면 기관색 계열, 아니면 한 색상 계열 + 빛나는 강조색 하나. 사물은 흰색·유리·바탕 계열 색으로 맞춘다"
+type:
+  title: "굵은 고딕, 120~170px, 왼쪽 정렬. 그라데이션 채움(위 흰색 → 아래 계열의 옅은 색)이나 강조색 낱말을 쓸 수 있다"
+  overline: "머리글 앞에 짧은 강조 막대"
+  date: "일시는 강조색"
+  display: "큰 숫자나 영문을 테두리 글자로 겹쳐 쓰는 처리는 받은 글에 그 숫자·영문이 있을 때만(지어내지 않는다)"
+parts:
+  label: "항목 이름(제1주제, 일시 등)은 강조색 알약. 글자는 바탕의 가장 짙은 색"
+  table: "발표·일정은 위아래 가는 줄로 나눈 표. 세로줄과 바깥 테두리는 없다"
+  panel: "밝은 바탕이거나 글자 자리가 시끄러우면 정보를 반투명 흰 판(둥근 모서리, 옅은 그림자) 한 장에 올린다. 판은 한 포스터에 하나"
+legibility:      # 겹침을 금지하지 않는 대신 읽을 수 있어야 한다
+  rule: "글자 아래 바탕에서 글자에 가장 불리한 20% 화소를 기준으로 대비가 큰 글자 3:1, 작은 글자 4.5:1 이상"
+  fix_order: ["그림을 뒤집거나 옮긴다(art.auto)", "글자 자리에만 바탕색 그라데이션 밑판을 깐다(tint)", "정보를 반투명 판에 올린다", "그래도 안 되면 그림을 다시 생성한다"]
+  check: "python3 bin/check.py 가 fit.json 의 overlay 표시를 보고, 겹침 검사 대신 이 기준(가독)으로 판정한다"
+relaxes:      # 이 방식에서 달라지는 예전 규칙
+  A32_text_over_shape:  "글자를 그래픽 위에 올린다. 단 legibility.rule 을 지킨다. 또렷한 사물(흰 키캡 같은 것) 위에 글자가 걸치는 것은 여전히 안 된다"
+  A27_stroke_only_art:  "가는 선과 점은 장식(4층)으로 쓴다. 가는 선과 점만으로 된 그림은 여전히 안 된다"
+  A10_filler_decor:     "장식은 서너 군데까지. 빈자리를 메우려고 뿌리지 않는다"
+  A22_glow:             "빛과 반투명 도형을 쓴다. 한 색상 계열 안에서"
+  A24_image_gloss:      "사물의 광택을 쓴다"
+  A03_boxed_everything: "이름표 알약과 반투명 판 하나는 쓴다. 정보마다 상자를 따로 씌우지는 않는다"
+  A34_stock_motifs:     "기준 자료에 빛나는 구와 AI 머리 도상이 있으나, 주제를 사물 그대로 그리는 흔한 도상은 계속 피한다(판정이 나면 다시 정한다)"
+  modes_common:         "modes.yaml 의 공통 규칙 '글자를 도형 위에 올리지 않음'은 이 방식에서는 legibility.rule 로 바뀐다"
+dense:      # 내용이 많아 A 골격이 탈락할 때(2026-12-03, posters/kari-tech2016, verdict v31)
+  how: "bin/fit.py 가 C 골격을 고르면 그림은 그대로 판 전체를 덮고, 그림 띠 자리가 글자 없는 창이 된다(사물은 그 창과 제목 오른쪽에). 글자 자리 문장도 그에 맞게 나온다"
+  panel: "밝은 바탕의 반투명 판은 정보가 2단이라 좁아지면 글자가 줄어든다. 판을 좌우 여백 쪽으로 28px 넓히고 안쪽 여백을 28px 로 줄여 판 안 글자의 왼쪽 끝을 제목과 맞춘다(posters/kari-tech2016/build.py PANELC)"
+  table: "표가 두 단으로 흐르므로 단 머리글(PROGRAM)은 쓰지 않는다. 문의·주관처럼 긴 연락처는 발 부분에 두 덩어리로 둔다"
+steps:      # 한 장을 만드는 순서
+  1: "조판 스크립트에서 bin/fit.py 를 art=dict(src='assets/art.png', full=True, auto=True, light_text=<짙은 바탕이면 True>) 로 부른다. 그림 파일이 없어도 조판과 fit.json 이 나온다"
+  2: "python3 bin/rich.py zones posters/<이름> 으로 글자 자리 문장을 얻는다(실제 글줄에서 계산한 좌표)"
+  3: "아래 variants 의 지시문 + 그 문장으로 bin/genart.sh 실행"
+  4: "조판 스크립트를 다시 돌린다. 부품은 rich.parts(), 밝은 바탕이면 rich.PANEL 을 더한다"
+  5: "python3 bin/check.py posters/<이름> (가독 기준). FAIL 이면 legibility.fix_order 순서로 고친다"
+variants:      # 지시문 뼈대. <...> 는 포스터마다 채운다. 끝에 2번의 글자 자리 문장을 붙인다
+  common_head: "Tall portrait poster background, 2:3 aspect ratio, highest resolution available. Premium Korean seminar poster background, full-bleed, professionally designed."
+  rich_3d:     "<짙은 색> to <선명한 색> gradient background. Large translucent glowing capsule shapes cross the middle diagonally, cropped by the edges. Floating in front at clearly different sizes, glossy <흰색/유리> 3D objects with soft shadows: <주제의 사물 3~4종>; the largest is at the right edge, partly cropped. Two thin lines with small dots connect some objects."
+  rich_shapes: "Very dark <색> background. Large soft translucent glass-like shapes with smooth gradients and inner glow: one big circle cropped by the upper right corner, one flowing blob across the middle band; several short horizontal gradient bars of different lengths; thin concentric ring lines; one small dot grid; a few tiny four-point sparkles. No objects."
+  rich_glow:   "Near-black <색> background. A huge softly glowing translucent sphere in <강조색> partly visible at the right edge in the middle, with a bright thin rim; thin concentric ring lines; two smaller glassy spheres; tiny sparkles; one thin line with an arrow head; a small dot grid."
+  rich_glass:  "Light glassmorphism: soft luminous gradient from white to pale <기관색 옅은 단계>. Large frosted-glass rounded squares and circles in translucent white and <기관색> tints in the middle band and along the right edge, cropped by the edges. Floating among them at clearly different sizes, glossy 3D objects in translucent <기관색> glass and white: <주제의 사물 3~4종>; the largest is at the right edge, partly cropped."
+  rich_macro:  "Very light background, white to pale <색>. Photorealistic macro of clear glass: transparent glass spheres and rounded glass <주제의 사물> of clearly different sizes with crisp highlights and soft tinted refractions, along the top right and down the right edge, the largest cropped by the corner."
+  subject_rule: "주제의 사물은 행사 내용에서 고른다(이번 세미나: 자판 키, 말풍선, 커서, 앱 창). 사람 얼굴과 로봇은 넣지 않는다"
+verdicts:
+  v28: "그래픽을 예쁘게 생성하는 것이 중요하다(기준 자료 t01~t09)"
+  v29: "좋은데? 이것도 도구에 추가해줘 (aifrenz-rich-p3·p5·p6)"
+  v30: "2·3·4·5번이 괜찮아 보인다 (추상 도형, 빛나는 구, 주황 유리, 민트 유리 실사). 1번 흰 3D 사물과 6번 검정 바탕의 손은 고르지 않음"
+open: ["기준 자료는 9장이며 모두 템플릿형이다", "제목 처리(테두리 글자, 큰 영문·숫자)는 아직 그라데이션 채움뿐이다"]

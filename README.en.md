@@ -94,6 +94,24 @@ Using a single approach makes every poster look alike. So a mode is chosen first
 | Flat graphic or illustration | Flat color ground, geometric graphic or vector-style illustration, 3 to 4 colors | 5 |
 | Photo | Colors sampled from the photo, ground fading out below the photo | 6 |
 
+### Full-bleed graphic approach
+
+Putting the picture in a box and the text in a separate plain area was judged to look like "a stock image with a caption", so an approach where the whole sheet is one graphic was added (`spec/rich.yaml`, `bin/rich.py`).
+
+- The background gradient, translucent shapes and light, objects and small ornaments are generated as one image; the text and information parts (label pills, thin-ruled table, one translucent panel) are typeset on top in code.
+- The layout is solved first to get the coordinates where text will sit (`python3 bin/rich.py zones posters/<name>`), and those coordinates go into the image prompt so the text zones stay calm. If the image ignores them, `bin/fit.py` flips or shifts the image and picks the quietest placement.
+- Because text sits on the graphic, the check uses legibility instead of overlap: measured on the 20% of pixels least favourable to the text, contrast must be at least 3:1 for large text and 4.5:1 for small text.
+- When the content is long and skeleton C is chosen, the image still covers the whole sheet and the image band becomes a text-free window.
+
+| Mode | Character |
+|---|---|
+| Abstract shapes | Dark ground, large translucent shapes, gradient bars, concentric rings, dot grid. No objects |
+| Glowing sphere | Dark ground, a glowing sphere with rings and sparkles |
+| Brand-colour glass | Light ground, glass objects and shapes tinted with the organization's colour, information on a translucent panel |
+| Photoreal glass | Light ground, close-up photoreal glass, information on a translucent panel |
+
+Eight drafts are produced by default: four full-bleed graphics plus four of the modes in the table above (bold graphic, light ground + large title, flat illustration, photo). If asked for a narrower range, only that group is made (`default_set` in `spec/modes.yaml`).
+
 ## Layout that fits the amount of content
 
 Using the same skeleton for 100 characters and for 400 makes the poster look empty or cramped. So the skeleton is not picked by character count; each skeleton is actually solved and the best fit is chosen (`bin/fit.py`).

@@ -23,7 +23,8 @@ const lg=[...document.querySelectorAll('.poster img')].filter(i=>/logos\/|brands
 const p=document.createElement('pre');p.id='__chk';p.textContent=JSON.stringify({boxes:out,logos:lg});document.body.appendChild(p);});
 </script>"""
 HIDE = ("<style>.poster *:not([data-art]):not([data-art] *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}"
-        ".poster [data-art],.poster [data-art] *{-webkit-text-fill-color:currentColor!important}</style>")      # 채움색은 상속되므로 그림 역할의 글자에는 다시 켜 준다
+        ".poster [data-art],.poster [data-art] *{-webkit-text-fill-color:currentColor!important}"
+        ".poster h1{background-image:none!important}</style>")      # 채움색은 상속되므로 그림 역할의 글자에는 다시 켜 준다
 
 
 def lum(c):
@@ -57,6 +58,7 @@ def check(rel, brand=None):
     data = json.loads(H.unescape(m.group(1))); boxes, logos = data['boxes'], data['logos']
     bg = Image.open(bg_png).convert('RGB')
     issues = []
+    _fj = os.path.join(d, 'fit.json'); overlay = os.path.isfile(_fj) and json.load(open(_fj, encoding='utf-8')).get('overlay')      # 판 전체 그래픽 방식(spec/rich.yaml): 글자가 그림 위에 올라간다
     for b in boxes:
         if b['blur']:
             continue
@@ -78,14 +80,20 @@ def check(rel, brand=None):
             tile = [0.299 * r + 0.587 * g + 0.114 * bl for j in range(small.height) for r, g, bl in [small.getpixel((i, j)) for i in range(s, min(small.width, s + 20))]]
             if len(tile) > 8:
                 sd = max(sd, statistics.pstdev(tile))
-        if sd > 26:
+        if sd > 26 and not overlay:
             issues.append(('겹침', f"글자 아래나 바로 옆 바탕이 복잡함(명도 편차 {sd:.0f}). 그림과 겹치거나 닿았을 수 있음", b['t']))
         col = [int(float(v)) for v in re.findall(r'[\d.]+', b['color'])[:3]] or [255, 255, 255]
+        big = b['fs'] >= 32 or (b['fs'] >= 24 and b['fw'] >= 700); need = 3.0 if big else 4.5
+        if overlay:                                    # 겹쳐도 되지만 읽혀야 한다: 글자에 가장 불리한 20% 화소 기준(spec/rich.yaml legibility)
+            inner = bg.crop((max(0, x0), max(0, y0), min(1414, x1), min(2000, y1))); inner = inner.resize((max(2, inner.width // 3), max(2, inner.height // 3)))
+            cs = sorted(contrast(col, inner.getpixel((i, j))) for j in range(inner.height) for i in range(inner.width)); cr = cs[int(len(cs) * .2)]
+            if cr < need:
+                issues.append(('가독', f"불리한 20% 화소에서 {cr:.1f}:1 (기준 {need}) 글자 {b['fs']:.0f}px. 그림을 옮기거나 밑판을 깔 것", b['t']))
+            continue
         if b['clip']:
             continue                                   # 그라데이션 채움 글자는 대비 계산 제외
         px.sort(key=lambda p: sum(p)); med = px[len(px) // 2]
-        cr = contrast(col, med); big = b['fs'] >= 32 or (b['fs'] >= 24 and b['fw'] >= 700)
-        need = 3.0 if big else 4.5
+        cr = contrast(col, med)
         if cr < need:
             issues.append(('대비', f"{cr:.1f}:1 (기준 {need}) 글자 {b['fs']:.0f}px", b['t']))
     # 뭉개지는 제목 서체 (획이 굵고 속공간이 좁아 ㄹ·ㅂ 같은 글자가 메워짐. verdict v8, v12)
@@ -143,7 +151,7 @@ def check(rel, brand=None):
                 issues.append(('배치', f"제목 글자 {fs1:.0f}px (120~170px)", ''))
             if sk == 'A' and y1 < 160:
                 issues.append(('배치', f"제목이 위에서 {y1:.0f}px 에 시작(160px 이상)", ''))
-            if not re.search(r'class="(bgimg|imgbox)"', html) or '<div class="imgbox"></div>' in html:
+            if not re.search(r'class="(bgimg|imgbox)"', html) or ('<div class="imgbox"></div>' in html and 'class="bgimg"' not in html):      # 판 전체 배경이면 그림 띠 자리는 비어 있는 것이 맞다
                 issues.append(('배치', "그림이 없음", ''))
             sizes = sorted({round(b['fs']) for b in boxes}, reverse=True)
             if len(sizes) > 4:
