@@ -94,6 +94,23 @@ Using a single approach makes every poster look alike. So a mode is chosen first
 | Flat graphic or illustration | Flat color ground, geometric graphic or vector-style illustration, 3 to 4 colors | 5 |
 | Photo | Colors sampled from the photo, ground fading out below the photo | 6 |
 
+## Layout that fits the amount of content
+
+Using the same skeleton for 100 characters and for 400 makes the poster look empty or cramped. So the skeleton is not picked by character count; each skeleton is actually solved and the best fit is chosen (`bin/fit.py`).
+
+| Skeleton | Structure | Suits |
+|:---|:---|:---|
+| A | Full-bleed artwork, title above and information below | Little content, artwork that can carry text |
+| B | Title, artwork band, information stacked | Little content |
+| C | Short artwork band + information in two columns | Many talks or a long programme |
+
+- Each skeleton has a minimum, base and maximum for type sizes, artwork height, gaps and margins. One adjustment ratio r stretches or shrinks them together to fit the canvas height (r = −1 all minimum, +1 all maximum).
+- If the canvas is still not full at the maximum the skeleton is dropped as "too little content"; if it overflows at the minimum, as "too much content". Among the rest, the one with r closest to 0 wins.
+- Leftover height goes to the artwork, not to the type. The artwork is generated after typesetting is fixed, to the artwork box the solver decided.
+- A regression runs past verdicts (`bin/fit_regress.py`): on two inputs that had been rejected for thin content, C is not chosen; on two approved amounts, only C solves.
+
+The numbers in the limit table and their sources are in the research report [reports/포스터 정보 레이아웃 설계 원리.md](reports/포스터%20정보%20레이아웃%20설계%20원리.md) (in Korean). The literature gives numbers only for hard limits such as minimum type size, hierarchy ratios, overlap and contrast; it gives none for "is the poster filled appropriately", so that part is being calibrated with human verdicts.
+
 ## Matching an organization's tone (brand kit)
 
 Organizations usually keep posters in line with their CI, typeface and color tone. So there are two ways of choosing colors.
@@ -174,6 +191,8 @@ python3 bin/fontmatch.py <logo image> "<logo text>"                     # find t
 python3 bin/check.py --brand <org> posters/<name> ...                   # include the brand check
 python3 bin/upscale.py posters/<name> --size a2 [--bleed]               # enlarge the chosen draft to print size
 bin/install_upscaler.sh                                                 # install the AI upscaler (optional, about 52 MB)
+python3 bin/fit_regress.py                                              # layout solver regression against past verdicts
+python3 bin/logoalpha.py <logo.jpg> <out.png>                           # remove the white background of a logo
 ```
 
 `posters/ai-seminar/` holds the first example's content brief (`brief.yaml`), draft plan (`plans.yaml`) and typesetting script (`build.py`). `posters/demo2/` holds the second example, `posters/nuri2/` the third and `posters/kird-webinar/` the fourth (organization's tone).
@@ -189,6 +208,8 @@ bin/install_upscaler.sh                                                 # instal
 - **Font paths in the typesetting files are specific to the author's machine.** On another computer the font paths in `build.py` need to be changed.
 - **Photos in photo mode are generated images.** Draft 6 in all three examples uses a generated scene with no people.
 - **What is not in this repository**: the reference posters used to extract the rules and the organization logos belong to others and were not uploaded. Logos are fetched from each organization's official website with `bin/fetchlogo.py`, so re-rendering an example as is leaves the logo area empty.
+- **The layout solver runs on initial values.** The title maximum of 170 px, the top margin of 160 px and the artwork height ranges come from one or two verdicts. Skeleton C has only been solved in the regression, not made into drafts. Because the same content is solved with the same limit table, the text layout of the six drafts looks alike.
+- **The bold-graphic mode is weak when content is thin.** With no information below to support the large lettering, only a band of letters on a flat ground is left. This is still unsolved.
 
 ## Sources of included material
 

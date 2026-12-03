@@ -32,3 +32,9 @@ tools/
 # 인쇄용 확대 산출물
 posters/*/assets/*_print.png
 posters/*/poster_print.html
+posters/kari-nuri*/
+posters/kfsf*/
+# 조사 메모(원문 발췌 포함). 보고서는 reports/
+research_notes/
+posters/aifrenz-seminar*/
+posters/kfsf-fit*/

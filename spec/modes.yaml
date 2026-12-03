@@ -15,6 +15,8 @@ modes:
     fits: "공공기관 행사, 주제를 사물로 보여줄 수 있을 때"
 
   bold_graphic:
+
+    when_sparse: "내용이 적어도 큰 글자 조형 띠(B 골격)를 쓴다. 판 전체 평면 그래픽으로 바꾸는 안은 반려됐다(verdict v26·v27). 이 모드가 내용이 적을 때 아쉽다는 판정(v26)은 풀리지 않은 채 남아 있다"
     desc: "채도 높은 단색(또는 약한 그라데이션) 바탕 + 크게 조립한 글자 조형·기하 도형 + 강한 2색 대비"
     status: approved          # verdict v2, v7 (space-forum-b2)
     refs: [g01, g16]

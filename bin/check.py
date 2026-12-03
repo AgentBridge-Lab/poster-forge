@@ -22,7 +22,8 @@ let n;while(n=w.nextNode()){if(!n.nodeValue.trim())continue;const e=n.parentElem
 const lg=[...document.querySelectorAll('.poster img')].filter(i=>/logos\/|brands\//.test(i.getAttribute('src'))).map(i=>{const r=i.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,src:i.getAttribute('src')}});
 const p=document.createElement('pre');p.id='__chk';p.textContent=JSON.stringify({boxes:out,logos:lg});document.body.appendChild(p);});
 </script>"""
-HIDE = "<style>.poster *:not([data-art]):not([data-art] *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}</style>"
+HIDE = ("<style>.poster *:not([data-art]):not([data-art] *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}"
+        ".poster [data-art],.poster [data-art] *{-webkit-text-fill-color:currentColor!important}</style>")      # 채움색은 상속되므로 그림 역할의 글자에는 다시 켜 준다
 
 
 def lum(c):
@@ -65,9 +66,10 @@ def check(rel, brand=None):
         if b['fs'] < 19:
             issues.append(('크기', f"글자 {b['fs']:.0f}px (최소 19)", b['t']))
         PADX, PADY = 22, 6            # 글자가 그림에 닿을 듯 붙은 경우도 잡기 위해 상자를 조금 넓혀서 잰다
-        crop = bg.crop((max(0, x0 - PADX), max(0, y0 - PADY), min(1414, x1 + PADX), min(2000, y1 + PADY)))
-        if crop.width < 2 or crop.height < 2:
+        cb = (max(0, x0 - PADX), max(0, y0 - PADY), min(1414, x1 + PADX), min(2000, y1 + PADY))
+        if cb[2] - cb[0] < 2 or cb[3] - cb[1] < 2:      # 글자가 판 밖으로 나간 경우(여백 항목에서 이미 잡힘). 잴 바탕이 없으니 건너뛴다
             continue
+        crop = bg.crop(cb)
         small = crop.resize((max(2, crop.width // 3), max(2, crop.height // 3)))
         px = [small.getpixel((i, j)) for j in range(small.height) for i in range(small.width)]
         # 긴 줄의 끝만 그림에 걸친 경우를 놓치지 않도록 가로 20칸(원본 60px) 단위로 잘라 가장 큰 편차를 쓴다
@@ -127,6 +129,31 @@ def check(rel, brand=None):
                 issues.append(('글자근접', f"제목 글자와 다른 글자가 같은 높이에서 {-ox:.0f}px 거리로 붙어 있음(28px 이상 띄울 것)", f"{a[4]} / {c[4]}"))
             if ox > 2 and oy > 2:
                 issues.append(('글자겹침', "두 글자 상자가 겹침", f"{a[4]} / {c[4]}"))
+    # 내용량 단에 맞는 배치인가 (spec/layout.yaml). 내용이 적은데 빽빽한 골격의 크기를 쓰면 판이 비어 보인다(verdict v15, v21, v23)
+    sys.path.insert(0, os.path.join(ROOT, 'bin')); import density
+    nchar, _, tier = density.measure(density.text_of(os.path.join(d, 'poster.html')))
+    fj = os.path.join(d, 'fit.json')
+    if os.path.isfile(fj):      # bin/fit.py 로 푼 판: 조정 비율과 한계표로 판정한다(reports/포스터 정보 레이아웃 설계 원리.md)
+        F = json.load(open(fj, encoding='utf-8')); sk = F.get('chosen'); fr = F['skeletons'][sk] if sk else None
+        if not sk:
+            issues.append(('배치', '세 골격 모두 풀리지 않음: ' + ', '.join(f"{k} {v.get('why')}" for k, v in F['skeletons'].items()), ''))
+        else:
+            fs1 = max((b['fs'] for b in boxes if b.get('h1')), default=0); y1 = min((b['y'] for b in boxes if b.get('h1')), default=0)
+            if not 120 <= fs1 <= 170:
+                issues.append(('배치', f"제목 글자 {fs1:.0f}px (120~170px)", ''))
+            if sk == 'A' and y1 < 160:
+                issues.append(('배치', f"제목이 위에서 {y1:.0f}px 에 시작(160px 이상)", ''))
+            if not re.search(r'class="(bgimg|imgbox)"', html) or '<div class="imgbox"></div>' in html:
+                issues.append(('배치', "그림이 없음", ''))
+            sizes = sorted({round(b['fs']) for b in boxes}, reverse=True)
+            if len(sizes) > 4:
+                issues.append(('배치', f"글자 크기 종류가 {len(sizes)}개 {sizes} (4개 이하)", ''))
+            print(f"      [배치] {name}: 골격 {sk}, r={fr['r']:+.1f}, 그림 {fr['img']}px, 글자 크기 {sizes}")
+    elif tier == 'S':
+        fs1 = max((b['fs'] for b in boxes if b.get('h1')), default=0)
+        if not 120 <= fs1 <= 170:
+            issues.append(('내용량', f"내용이 적은 포스터(S단, {nchar}자)의 제목 글자가 {fs1:.0f}px (120~170px)", ''))
+    print(f"      [내용량] {name}: {tier}단 {nchar}자")
     if brand:
         issues += brand_check(name, brand, boxes, logos, bg, html)
     return name, issues, len(boxes)

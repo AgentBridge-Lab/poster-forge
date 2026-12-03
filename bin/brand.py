@@ -5,17 +5,23 @@
 import sys, os, json, colorsys
 from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STEPS = [(50, .965), (100, .925), (200, .85), (300, .75), (400, .63), (500, None), (600, .40), (700, .32), (800, .245), (900, .18), (950, .12)]
+STEPS = [(50, .965), (100, .925), (200, .85), (300, .75), (400, .63), (500, .52), (600, .40), (700, .32), (800, .245), (900, .18), (950, .12)]
 
 
 def ramp(hx):
+    """기관색을 그 밝기에 가장 가까운 칸에 그대로 두고, 나머지 칸을 같은 색상으로 채운다.
+    기관색이 중간 밝기(0.42~0.62)면 500 칸에 둔다. 아주 어둡거나 밝은 기관색(KARI Green Blue, Royal Gray)은 제 밝기의 칸에 둬야 단계가 뒤집히지 않는다"""
     r, g, b = [int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     h, l, s = colorsys.rgb_to_hls(r, g, b)
+    base = 500 if abs(l - .52) <= .1 else min(STEPS, key=lambda t: abs(t[1] - l))[0]
     out = {}
     for k, L in STEPS:
-        if L is None:
+        if k == base:
             out[k] = hx.upper(); continue
-        S = s * (.92 if L < l else 1.0)          # 어두운 단계는 채도를 조금 낮춰 탁해지지 않게
+        if L < l:
+            S = s * .92                                        # 어두운 단계는 채도를 조금 낮춰 탁해지지 않게
+        else:
+            S = s * (1 - .45 * (L - l) / (1 - l)) if s > .8 else s   # 채도가 아주 높은 기관색은 밝은 단계가 형광색이 되지 않게 낮춘다
         out[k] = '#%02X%02X%02X' % tuple(round(v * 255) for v in colorsys.hls_to_rgb(h, L, S))
     return out
 

@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.expanduser('~/Library/Fonts')
+LOW = 0.65       # 이보다 낮으면 '닮은 서체 없음'으로 본다. KIRD 로고타입 1위가 0.80, 같은 글자를 명조로 찍으면 0.3~0.4
 
 
 def candidates():
@@ -22,8 +23,21 @@ def candidates():
     return c
 
 
+def rasterize_svg(path):
+    """SVG 로고는 Chrome 으로 흰 바탕에 크게 찍어 PNG 로 만든다"""
+    import subprocess, re
+    d = open(path, errors='ignore').read(); vb = re.search(r'viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"', d); w, h = (float(vb.group(1)), float(vb.group(2))) if vb else (400, 100)
+    W = 2000; Hh = round(W * h / w); tmp = os.path.join(ROOT, 'out', '_fontmatch_src'); os.makedirs(os.path.dirname(tmp), exist_ok=True)
+    open(tmp + '.html', 'w').write(f'<body style="margin:0;background:#fff"><img src="file://{os.path.abspath(path)}" style="width:{W}px;height:{Hh}px;display:block"></body>')
+    subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={ROOT}/out/.chrome-profile-misc",
+                    "--allow-file-access-from-files", "--hide-scrollbars", f"--window-size={W},{Hh}", f"--screenshot={tmp}.png", f"file://{tmp}.html"], capture_output=True)
+    return tmp + '.png'
+
+
 def ink_from_logo(path):
     """글자만 남긴다: 무채색(채도 낮음)이고 짙은 화소. 색이 있는 심벌은 빠진다"""
+    if path.lower().endswith('.svg'):
+        path = rasterize_svg(path)
     im = Image.open(path).convert('RGBA'); bg = Image.new('RGBA', im.size, (255, 255, 255, 255)); bg.alpha_composite(im); im = bg.convert('RGB')
     m = Image.new('L', im.size, 0); px = im.load(); mp = m.load()
     for y in range(im.height):
@@ -64,3 +78,6 @@ if __name__ == '__main__':
     for i, r in enumerate(top):
         sh.paste(Image.eval(r[4], lambda v: 255 - v), (20, 20 + 130 * (i + 1)))
     sh.save(a.out); print('견본:', a.out, '(맨 위가 로고타입, 아래로 닮은 순서)')
+    if rows[0][0] < LOW:
+        print(f"[주의] 가장 닮은 서체의 겹침이 {rows[0][0]:.2f} 로 낮다(기준 {LOW}). 로고타입이 따로 그린 도안이라 닮은 서체가 없다는 뜻이다. "
+              "이 결과로 제목 서체를 정하지 말고 기관 홈페이지 본문 서체(없으면 Pretendard)를 Bold 이상으로 쓴다")
