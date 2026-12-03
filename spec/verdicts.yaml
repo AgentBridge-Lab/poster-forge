@@ -252,3 +252,9 @@
   verdict: "README 가 아직 시안 6개로 되어 있다. 그냥 6개 뽑는 버전으로 돌려라. 사용자가 내용을 짧게 넣으면 LLM 이 '이렇게 만들어드릴까요?' 하고 8장(그래픽 4, 기존 4) 버전을 제안하게 절차를 바꿔라"
   my_reading: "기본은 6장. 8장은 내용이 짧을 때의 제안으로만. '짧다'의 기준은 사용자가 정하지 않았고, bin/density.py 의 S단(220자 미만)으로 잡은 것은 내 해석"
   led_to: "spec/modes.yaml default_set.default(6장)·offer_when_short(8장), spec/process.yaml 0_intake offer_when_short, README 의 판 전체 그래픽 절 마지막 문단"
+- id: v33
+  date: 2026-12-03
+  subject: "posters/aifrenz-v3-p1 ~ p6 (기존 여섯 모드 포맷, 그림 새로 생성. 8장 구성에 넣을 기존 방식 4개를 고르기 위해 만든 것)"
+  verdict: "8장 생성 시에 기존 스타일은 1, 3, 4, 5로 하자"
+  my_reading: "고른 것: tonal_3d(1), dark_glow(3), light_editorial(4), flat_illust(5). 고르지 않은 것: bold_graphic(2, 큰 R&D 글자 조형), photo(6, 자판 실사). 이유는 말하지 않았다. 이 선택은 8장 구성에만 적용하고 기본 6장은 그대로 둔다고 읽었다"
+  led_to: "spec/modes.yaml default_set.offer_when_short.classic, README 3종의 해당 문단"

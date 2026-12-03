@@ -61,6 +61,12 @@ Instead of choosing colors freely, this mode matches an organization's CI. If yo
 
 ![Six drafts made in organization-tone mode](docs/example-4-brand-v2.png)
 
+### Fifth example: the eight-draft set for short content
+
+The text given was short (114 characters), so the first set of questions offered the eight-draft set, and these are the result. The top row is the full-bleed graphic approach (abstract shapes, glowing sphere, brand-colour glass, photoreal glass); the bottom row is four existing modes (tonal gradient + 3D graphic, dark ground + glowing graphic, light ground + large title, flat graphic). All colours come from the single orange of the AiFrenz logo. People's names, affiliations and the venue are written as OO, and the month and day as 0. The method is described under [Full-bleed graphic approach](#full-bleed-graphic-approach) below.
+
+![The eight-draft set for short content: four full-bleed graphics and four existing modes](docs/example-5-rich.png)
+
 ## How it works
 
 | Layer | How it is made | Why |
@@ -110,7 +116,7 @@ Putting the picture in a box and the text in a separate plain area was judged to
 | Brand-colour glass | Light ground, glass objects and shapes tinted with the organization's colour, information on a translucent panel |
 | Photoreal glass | Light ground, close-up photoreal glass, information on a translucent panel |
 
-The default is still the six style modes above. When the content you give is short, the first set of questions offers an eight-draft set instead (four full-bleed graphics plus four existing modes: bold graphic, light ground + large title, flat illustration, photo), and it is made that way if you accept (`default_set` in `spec/modes.yaml`, `offer_when_short` in `spec/process.yaml`).
+The default is still the six style modes above. When the content you give is short, the first set of questions offers an eight-draft set instead (four full-bleed graphics plus four existing modes: tonal gradient + 3D graphic, dark ground + glowing graphic, light ground + large title, flat graphic/illustration), and it is made that way if you accept (`default_set` in `spec/modes.yaml`, `offer_when_short` in `spec/process.yaml`).
 
 ## Layout that fits the amount of content
 
