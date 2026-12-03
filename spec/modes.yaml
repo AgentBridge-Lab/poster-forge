@@ -3,14 +3,15 @@
 # 공통 규칙(모든 모드): craft.yaml 의 type_ko, scale, table, print, program_typography / antipatterns 전체 / 글자는 코드 조판, 글자를 도형 위에 올리지 않음(판 전체 그래픽 방식에서는 spec/rich.yaml 의 가독 기준으로 바뀐다)
 # status: approved = 사용자가 시안을 보고 승인 / untested = 레퍼런스에는 있으나 아직 만들어 보지 않음
 
-# ── 운영(2026-12-03, verdict v29): 시안은 기본 8장. 판 전체 그래픽 4장 + 기존 방식 4장을 함께 낸다.
-#    두 방식은 성격이 달라 서로 대체하지 않는다(판정이 좋았던 글자 조형·콜라주·사진은 기존 방식에만 있다).
-#    기존 방식의 tonal_3d·dark_glow 는 판 전체 그래픽의 rich_3d·rich_glow 가 그 자리를 맡는다(따로 요청하면 예전 방식으로도 만든다).
+# ── 운영(2026-12-03, verdict v32): 시안은 기본 6장(아래 modes 의 여섯 모드). 8장으로 바꿨다가(v29~v31) 되돌렸다.
+#    받은 내용이 짧을 때만 처음 질문에서 8장 구성(판 전체 그래픽 4 + 기존 방식 4)을 제안하고, 사용자가 받아들이면 그 구성으로 만든다(spec/process.yaml 0_intake offer_when_short).
 default_set:
-  rich:    [rich_shapes, rich_glow, rich_glass, rich_macro]       # spec/rich.yaml, bin/rich.py. 배치는 bin/fit.py A 골격(왼쪽 정렬). verdict v30 에서 고른 네 가지
-  classic: [bold_graphic, light_editorial, flat_illust, photo]    # 아래 modes. 배치는 bin/fit.py 가 고른 골격
-  order:   "시안 번호는 rich 4개 다음 classic 4개. 사용자가 범위를 줄이면 그 묶음만 만든다"
-  cost:    "8장에 그림 7장(글자 조형은 그림 없음). 이미지 생성이 한도(429)에 걸리면 한 장씩 차례로 다시 시도하고, 그동안 완성된 장부터 보여 준다"
+  default: [tonal_3d, bold_graphic, dark_glow, light_editorial, flat_illust, photo]      # 6장
+  offer_when_short:      # 8장. 내용이 짧아 제안했고 사용자가 받아들였을 때, 또는 사용자가 판 전체 그래픽을 먼저 요청했을 때
+    rich:    [rich_shapes, rich_glow, rich_glass, rich_macro]       # spec/rich.yaml, bin/rich.py. verdict v30 에서 고른 네 가지
+    classic: [bold_graphic, light_editorial, flat_illust, photo]    # tonal_3d·dark_glow 는 판 전체 그래픽과 성격이 겹쳐 뺀다
+    order:   "시안 번호는 rich 4개 다음 classic 4개"
+    cost:    "8장에 그림 7장(글자 조형은 그림 없음). 이미지 생성이 한도(429)에 걸리면 한 장씩 차례로 다시 시도하고, 그동안 완성된 장부터 보여 준다"
 
 rich_modes:      # 지침은 spec/rich.yaml. 지시문 뼈대는 그 파일의 variants
   rich_shapes: {desc: "큰 반투명 도형·그라데이션 막대·동심원·점 격자. 사물 없음", ref: [t08, t01], status: "approved (verdict v30, aifrenz-rich-p2)"}

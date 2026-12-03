@@ -110,7 +110,7 @@ Putting the picture in a box and the text in a separate plain area was judged to
 | Brand-colour glass | Light ground, glass objects and shapes tinted with the organization's colour, information on a translucent panel |
 | Photoreal glass | Light ground, close-up photoreal glass, information on a translucent panel |
 
-Eight drafts are produced by default: four full-bleed graphics plus four of the modes in the table above (bold graphic, light ground + large title, flat illustration, photo). If asked for a narrower range, only that group is made (`default_set` in `spec/modes.yaml`).
+The default is still the six style modes above. When the content you give is short, the first set of questions offers an eight-draft set instead (four full-bleed graphics plus four existing modes: bold graphic, light ground + large title, flat illustration, photo), and it is made that way if you accept (`default_set` in `spec/modes.yaml`, `offer_when_short` in `spec/process.yaml`).
 
 ## Layout that fits the amount of content
 

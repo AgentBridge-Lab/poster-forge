@@ -246,3 +246,9 @@
   verdict: "응 좋아 이대로 푸시하자"
   my_reading: "8장 구성과 C 골격 위의 판 전체 그래픽을 받아들인 것으로 읽었다. 장별 평가는 없었다. 받은 글의 글자 인식 오류로 보이는 곳(내돌, 위성향, 운송인)에 대한 답은 받지 못했다"
   led_to: "spec/rich.yaml dense 를 그대로 유지하고 공개 저장소에 반영"
+- id: v32
+  date: 2026-12-03
+  subject: "시안 기본 장수(8장 구성을 공개 저장소에 올린 직후)"
+  verdict: "README 가 아직 시안 6개로 되어 있다. 그냥 6개 뽑는 버전으로 돌려라. 사용자가 내용을 짧게 넣으면 LLM 이 '이렇게 만들어드릴까요?' 하고 8장(그래픽 4, 기존 4) 버전을 제안하게 절차를 바꿔라"
+  my_reading: "기본은 6장. 8장은 내용이 짧을 때의 제안으로만. '짧다'의 기준은 사용자가 정하지 않았고, bin/density.py 의 S단(220자 미만)으로 잡은 것은 내 해석"
+  led_to: "spec/modes.yaml default_set.default(6장)·offer_when_short(8장), spec/process.yaml 0_intake offer_when_short, README 의 판 전체 그래픽 절 마지막 문단"
