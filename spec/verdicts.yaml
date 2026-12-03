@@ -144,3 +144,13 @@
   verdict: "질문 4개는 많으니 순서대로 묻지 말고 한꺼번에. 말을 너무 많이 하면 안 된다. 로고 파일은 웹에 있을 수도 있다. 인쇄용이면 시안 확정 후 스케일업할 수 있게 스킬을 추가하자"
   led_to: "0_intake 를 한 메시지·한 줄 질문으로 수정, 로고는 묻지 않고 웹에서 먼저 찾음, bin/upscale.py·bin/install_upscaler.sh·.claude/skills/poster-print-upscale 추가, 9_print 를 시안 확정 뒤 단계로 수정"
   open: ["AI 확대 엔진(Real-ESRGAN)은 설치하지 않아 그 경로는 시험되지 않음. 보간 확대와 A2 PDF 출력만 kird-webinar-p1·p2·p6 으로 확인", "0_intake 는 아직 실제 요청에 적용해 보지 않음"]
+- id: v18
+  date: 2026-12-03
+  subject: "기관 서체 반영 방식"
+  verdict: "서체까지 선택하게 하는 건 너무 과하다. 알아서 해 달라. 전용 서체는 거의 없으니 없는 KIRD 로 실험"
+  led_to: "bin/fontmatch.py(로고타입과 닮은 서체를 측정으로 고름), spec/brand.yaml apply.type. KIRD: IBM Plex Sans KR Bold 겹침 0.799 로 1위, 기존 제목 서체 Paperlogy Black 은 0.575(잉크 +56%)"
+- id: v19
+  date: 2026-12-03
+  subject: "서체를 바꾼 KIRD 웨비나 시안 (IBM Plex Sans KR Bold)"
+  verdict: "좋다. 다만 제목은 기관 서체가 얇더라도 이것처럼 어느 정도 두께가 있어야 한다"
+  led_to: "spec/brand.yaml apply.type.weight: 제목의 주된 줄은 700 이상, 900 까지 올리지는 않음"

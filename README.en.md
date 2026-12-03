@@ -57,9 +57,9 @@ Six drafts for an information-heavy forum with ten speakers and panelists. Names
 
 ### A fourth example: organization-tone mode
 
-Instead of choosing colors freely, this mode matches an organization's CI. If you pick "organization's tone" in the opening questions, the six style modes stay the same and only the colors are tied to the organization's color family. Below are six webinar drafts made with only KIRD's blue and green. Names, affiliations, the department and the phone number are written as OO and 0, and the edition number and the month and day as 0. See [Matching an organization's tone](#matching-an-organizations-tone-brand-kit) below.
+Instead of choosing colors freely, this mode matches an organization's CI. If you pick "organization's tone" in the opening questions, the six style modes stay the same and only the colors are tied to the organization's color family. Below are six webinar drafts made with only KIRD's blue and green, in the typeface closest to KIRD's logotype. Names, affiliations, the department and the phone number are written as OO and 0, and the edition number and the month and day as 0. See [Matching an organization's tone](#matching-an-organizations-tone-brand-kit) below.
 
-![Six drafts made in organization-tone mode](docs/example-4-brand.png)
+![Six drafts made in organization-tone mode](docs/example-4-brand-v2.png)
 
 ## How it works
 
@@ -116,7 +116,7 @@ What you can provide (only what exists is used):
 The agent reads this material and the organization's official website, writes `brand.json`, and records a source for every value. The template is `brands/_template/brand.json`.
 
 - **Color**: `bin/brand.py` expands each brand color into 11 lightness steps, and both typesetting and artwork prompts pick colors only from those. The secondary color is used for one or two accents.
-- **Typeface**: if the organization has one, it is used for titles.
+- **Typeface**: the agent decides without asking. If the organization has a typeface it is used for titles; if not, `bin/fontmatch.py` measures which available typeface is closest to the lettering in the logo. Titles stay at Bold or heavier even when the organization's typeface is thin.
 - **Logo**: proportions and colors are not changed; clear space and minimum size are kept; it sits on a plain ground.
 - **Check**: `bin/check.py --brand <org>` checks logo size, proportions, clear space and the ground around it, and the share of brand-family colors on the poster.
 
@@ -170,6 +170,7 @@ python3 bin/check.py posters/<name> ...                                 # measur
 python3 bin/fetchlogo.py <org> <official website URL>                   # fetch logo candidates
 python3 palettes/sheet_schemes.py <name>                                # palette swatch sheet
 python3 bin/brand.py <org>                                              # expand brand colors into 11 lightness steps
+python3 bin/fontmatch.py <logo image> "<logo text>"                     # find the typeface closest to the logotype
 python3 bin/check.py --brand <org> posters/<name> ...                   # include the brand check
 python3 bin/upscale.py posters/<name> --size a2 [--bleed]               # enlarge the chosen draft to print size
 bin/install_upscaler.sh                                                 # install the AI upscaler (optional, about 52 MB)
