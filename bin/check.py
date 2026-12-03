@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """포스터 측정 검사. 사람이 눈으로 찾던 문제를 렌더 결과에서 먼저 잡는다.
-사용: python3 bin/check.py posters/<이름> [posters/<이름> ...]
+사용: python3 bin/check.py [--brand <기관>] posters/<이름> [posters/<이름> ...]
+      --brand 를 주면 brands/<기관>/brand.json 기준으로 로고 크기·비례·주변 여백·바탕, 화면 색이 기관색 계열인지도 본다
 검사: (1) 글자 아래 바탕이 복잡한가 = 그림 위에 글자가 올라갔는가  (2) 글자와 바탕의 대비
       (3) 최소 글자 크기  (4) 캔버스 가장자리 여백  (5) 글자끼리 겹침
 방법: 글자 상자 좌표는 Chrome 에서 DOM 으로 읽고, 글자를 투명하게 한 렌더(바탕+그림만)에서 그 자리의 화소를 잰다."""
-import sys, os, re, json, subprocess, statistics
+import sys, os, re, json, subprocess, statistics, colorsys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,7 +19,8 @@ let n;while(n=w.nextNode()){if(!n.nodeValue.trim())continue;const e=n.parentElem
   out.push({x:b.left,y:b.top,w:b.width,h:b.height,fs:parseFloat(cs.fontSize),fw:parseInt(cs.fontWeight)||400,
             color:cs.webkitTextFillColor&&cs.webkitTextFillColor!=='rgba(0, 0, 0, 0)'?cs.webkitTextFillColor:cs.color,
             clip:cs.webkitBackgroundClip==='text',blur:cs.filter.includes('blur'),h1:!!e.closest('h1'),t:n.nodeValue.trim().slice(0,14)});}}
-const p=document.createElement('pre');p.id='__chk';p.textContent=JSON.stringify(out);document.body.appendChild(p);});
+const lg=[...document.querySelectorAll('.poster img')].filter(i=>/logos\/|brands\//.test(i.getAttribute('src'))).map(i=>{const r=i.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,src:i.getAttribute('src')}});
+const p=document.createElement('pre');p.id='__chk';p.textContent=JSON.stringify({boxes:out,logos:lg});document.body.appendChild(p);});
 </script>"""
 HIDE = "<style>.poster *:not([data-art]):not([data-art] *){color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}</style>"
 
@@ -34,7 +36,7 @@ def contrast(a, b):
     return (max(la, lb) + .05) / (min(la, lb) + .05)
 
 
-def check(rel):
+def check(rel, brand=None):
     d = os.path.join(ROOT, rel.rstrip('/'))
     name = os.path.basename(d)
     html = open(os.path.join(d, 'poster.html'), encoding='utf-8').read()
@@ -51,7 +53,7 @@ def check(rel):
     if not m:
         return name, [('ERROR', 'DOM 을 읽지 못함', '')], 0
     import html as H
-    boxes = json.loads(H.unescape(m.group(1)))
+    data = json.loads(H.unescape(m.group(1))); boxes, logos = data['boxes'], data['logos']
     bg = Image.open(bg_png).convert('RGB')
     issues = []
     for b in boxes:
@@ -111,7 +113,7 @@ def check(rel):
             if gap < 0.35 * fs:
                 issues.append(('간격', f"제목과 다음 글 사이 {gap:.0f}px (제목 글자 {fs:.0f}px 의 35% = {0.35 * fs:.0f}px 이상 필요)", nb['t']))
     # 로고: 조판 파일에 로고 이미지가 하나도 없으면 알린다(가려 적은 공개용 예시는 예외라 FAIL 로 세지 않음)
-    if 'assets/logos/' not in html:
+    if 'assets/logos/' not in html and 'brands/' not in html:
         print(f"      [주의] {name}: 개최기관 로고가 없음. bin/fetchlogo.py 로 공식 홈페이지에서 받았는지, 못 구한 이유를 보고했는지 확인")
     # 글자끼리 겹침
     # 줄 높이의 여유를 빼고 글자 크기(em) 높이로 줄인 상자끼리 비교한다. 2px 이상 겹치면 FAIL
@@ -125,13 +127,59 @@ def check(rel):
                 issues.append(('글자근접', f"제목 글자와 다른 글자가 같은 높이에서 {-ox:.0f}px 거리로 붙어 있음(28px 이상 띄울 것)", f"{a[4]} / {c[4]}"))
             if ox > 2 and oy > 2:
                 issues.append(('글자겹침', "두 글자 상자가 겹침", f"{a[4]} / {c[4]}"))
+    if brand:
+        issues += brand_check(name, brand, boxes, logos, bg, html)
     return name, issues, len(boxes)
 
 
+def brand_check(name, slug, boxes, logos, bg, html):
+    """기관 브랜드 키트 기준 검사. 로고는 CI 금지 규정(비례 변경, 최소 공간 무시, 복잡한 바탕)에서, 색은 기관색 계열에서 벗어났는지를 본다"""
+    b = json.load(open(os.path.join(ROOT, 'brands', slug, 'brand.json'), encoding='utf-8')); out = []; lock = b.get('lock', [])
+    L = b.get('logo', {}); mine = [g for g in logos if f'/{slug}/' in g['src']]
+    if not mine:
+        out.append(('로고', f"{b['name']} 로고가 조판에 없음", ''))
+    for g in mine:
+        if g['h'] < L.get('min_height_px', 0):
+            out.append(('로고크기', f"로고 높이 {g['h']:.0f}px (최소 {L['min_height_px']}px)", ''))
+        if g['nw'] and g['nh'] and abs(g['w'] / g['h'] - g['nw'] / g['nh']) / (g['nw'] / g['nh']) > .02:
+            out.append(('로고비례', "로고의 가로세로 비례가 원본과 다름(늘리거나 줄이지 말 것)", ''))
+        pad = L.get('clear_space_ratio', 0) * g['h']; x0, y0, x1, y1 = g['x'] - pad, g['y'] - pad, g['x'] + g['w'] + pad, g['y'] + g['h'] + pad
+        for t in boxes:
+            ty0, ty1 = t['y'] + (t['h'] - t['fs']) / 2, t['y'] + (t['h'] + t['fs']) / 2
+            if min(x1, t['x'] + t['w']) - max(x0, t['x']) > 1 and min(y1, ty1) - max(y0, ty0) > 1:
+                out.append(('로고여백', f"로고 주변 여백({pad:.0f}px) 안에 글자가 들어옴", t['t']))
+        ring = [bg.getpixel((x, y)) for x in range(max(0, int(x0)), min(1414, int(x1)), 3) for y in range(max(0, int(y0)), min(2000, int(y1)), 3)
+                if not (g['x'] <= x <= g['x'] + g['w'] and g['y'] <= y <= g['y'] + g['h'])]
+        if len(ring) > 8 and statistics.pstdev([0.299 * r + 0.587 * gg + 0.114 * bl for r, gg, bl in ring]) > 26:
+            out.append(('로고바탕', "로고 둘레의 바탕이 복잡함(복잡한 패턴 위 적용 금지)", ''))
+    # 화면의 색이 기관색 계열 안에 있는가: 채도 있는 화소 가운데 기관색 색상(hue)에서 허용 각도 안에 든 비율
+    hues = [colorsys.rgb_to_hsv(*[int(v['hex'][i:i + 2], 16) / 255 for i in (1, 3, 5)])[0] * 360 for k, v in b['colors'].items() if isinstance(v, dict) and k != 'text']
+    tol = b.get('hue_tolerance_deg', 30); small = bg.resize((141, 200)); n = ok = 0
+    for r, g, bl in [small.getpixel((i, j)) for j in range(small.height) for i in range(small.width)]:
+        h, sa, v = colorsys.rgb_to_hsv(r / 255, g / 255, bl / 255)
+        if sa > .28 and v > .15:
+            n += 1; ok += any(min(abs(h * 360 - q), 360 - abs(h * 360 - q)) <= tol for q in hues)
+    share = ok / n if n else 1
+    if share < .7:
+        msg = f"채도 있는 화소 중 기관색 계열이 {share * 100:.0f}% (70% 이상 권장)"
+        if 'colors' in lock:
+            out.append(('브랜드색', msg, ''))
+        else:
+            print(f"      [주의] {name}: {msg}")
+    else:
+        print(f"      [브랜드] {name}: 기관색 계열 {share * 100:.0f}%, 로고 {len(mine)}개")
+    tf = (b.get('fonts', {}).get('title') or {}).get('file')
+    if tf and 'fonts' in lock and os.path.basename(tf) not in html:
+        out.append(('브랜드서체', f"제목에 기관 서체({os.path.basename(tf)})를 쓰지 않음", ''))
+    return out
+
+
 if __name__ == '__main__':
-    total = 0
-    for rel in sys.argv[1:]:
-        name, issues, n = check(rel)
+    total = 0; args = sys.argv[1:]; brand = None
+    if '--brand' in args:
+        i = args.index('--brand'); brand = args[i + 1]; del args[i:i + 2]
+    for rel in args:
+        name, issues, n = check(rel, brand)
         kinds = {}
         for k, _, _ in issues:
             kinds[k] = kinds.get(k, 0) + 1

@@ -55,6 +55,12 @@ Six drafts for an information-heavy forum with ten speakers and panelists. Names
 
 ![Six drafts for a space policy forum](docs/example-3-v3.png)
 
+### A fourth example: organization-tone mode
+
+Instead of choosing colors freely, this mode matches an organization's CI. If you pick "organization's tone" in the opening questions, the six style modes stay the same and only the colors are tied to the organization's color family. Below are six webinar drafts made with only KIRD's blue and green. Names, affiliations, the department and the phone number are written as OO and 0, and the edition number and the month and day as 0. See [Matching an organization's tone](#matching-an-organizations-tone-brand-kit) below.
+
+![Six drafts made in organization-tone mode](docs/example-4-brand.png)
+
 ## How it works
 
 | Layer | How it is made | Why |
@@ -66,12 +72,14 @@ Six drafts for an information-heavy forum with ten speakers and panelists. Names
 
 The procedure is in `spec/process.yaml`.
 
-1. **Content brief**: sort the text into roles (title, date, talks, schedule, contact) and decide what goes on the poster and what stays off.
-2. **Draft plan**: assign one concept, palette, typeface and layout per style mode.
-3. **Artwork**: give the image model color codes and empty zones, and ask for the picture only.
-4. **Typesetting and rendering**: place text in zones that do not overlap the artwork, then export PNG and PDF.
-5. **Measurement check**: `bin/check.py` inspects the render for text overlapping or touching artwork, contrast, minimum text size, edge margins, empty bands with neither text nor artwork, the gap between title and body, and title typefaces whose strokes clog.
-6. **Verdict log**: human verdicts are appended to `spec/verdicts.yaml` and used as the standard for the next drafts.
+1. **Ask first**: before starting, the agent asks four things at once, one short line each: tone (organization's tone / free palette / mixed), missing information (fill with made-up content / use only what was given), scope (all six modes / selected modes), and use (screen / print). Anything already answered in the request is not asked, and no answer means the defaults. Logos are not asked for; the agent looks on the organization's official website first.
+2. **Content brief**: sort the text into roles (title, date, talks, schedule, contact) and decide what goes on the poster and what stays off.
+3. **Draft plan**: assign one concept, palette, typeface and layout per style mode.
+4. **Artwork**: give the image model color codes and empty zones, and ask for the picture only.
+5. **Typesetting and rendering**: place text in zones that do not overlap the artwork, then export PNG and PDF.
+6. **Measurement check**: `bin/check.py` inspects the render for text overlapping or touching artwork, contrast, minimum text size, edge margins, empty bands with neither text nor artwork, the gap between title and body, and title typefaces whose strokes clog.
+7. **Verdict log**: human verdicts are appended to `spec/verdicts.yaml` and used as the standard for the next drafts.
+8. **Print upscaling (only when needed)**: if the poster is for print, once a draft is chosen `bin/upscale.py` enlarges that one draft to a print size such as A2. Text and logos are vector and stay as they are; only the generated artwork is upscaled.
 
 ## Style modes
 
@@ -86,6 +94,34 @@ Using a single approach makes every poster look alike. So a mode is chosen first
 | Flat graphic or illustration | Flat color ground, geometric graphic or vector-style illustration, 3 to 4 colors | 5 |
 | Photo | Colors sampled from the photo, ground fading out below the photo | 6 |
 
+## Matching an organization's tone (brand kit)
+
+Organizations usually keep posters in line with their CI, typeface and color tone. So there are two ways of choosing colors.
+
+| Way | Where colors come from | How the six drafts differ |
+|:---|:---|:---|
+| Free palette (default) | 988 palettes built in advance | Each mode uses a different hue family |
+| Organization's tone | Lightness steps of the brand colors | Same hue family; lightness and kind of artwork differ |
+
+Put the material in a `brands/<org>/` folder and every draft picks colors and typefaces only from it. The fourth example above was made this way.
+
+What you can provide (only what exists is used):
+
+- logos (color and white versions)
+- the organization's typeface files
+- the CI manual (PDF)
+- two to five posters the organization actually used
+- a note describing the tone
+
+The agent reads this material and the organization's official website, writes `brand.json`, and records a source for every value. The template is `brands/_template/brand.json`.
+
+- **Color**: `bin/brand.py` expands each brand color into 11 lightness steps, and both typesetting and artwork prompts pick colors only from those. The secondary color is used for one or two accents.
+- **Typeface**: if the organization has one, it is used for titles.
+- **Logo**: proportions and colors are not changed; clear space and minimum size are kept; it sits on a plain ground.
+- **Check**: `bin/check.py --brand <org>` checks logo size, proportions, clear space and the ground around it, and the share of brand-family colors on the poster.
+
+Tying everything to the brand colors makes the six drafts look more alike. The differences come from lightness (light, mid, dark grounds) and from the kind of artwork. Logos, typefaces and CI material belong to the organization, so the `brands/` folder is not uploaded (only the template is).
+
 ## Rule files
 
 The rules were extracted by comparing 20 human-designed posters with 4 posters that look AI-made, and were revised every time a draft received a verdict.
@@ -99,6 +135,7 @@ They live in the `spec/` folder.
 | antipatterns.yaml | 35 prohibitions. Examples: text placed over shapes, artwork made only of lines and dots, schedules that look like web tables, four or more hue families at equal weight |
 | roles.yaml | Vocabulary for the roles text plays on a poster |
 | process.yaml | The generation procedure and the gate for each step |
+| brand.yaml | Rules for building and applying an organization's brand kit |
 | verdicts.yaml | Log of human verdicts on drafts |
 
 The model does not invent colors; it picks from palettes built in advance.
@@ -132,9 +169,13 @@ bin/render.sh posters/<name>                                            # render
 python3 bin/check.py posters/<name> ...                                 # measurement check (PASS/FAIL)
 python3 bin/fetchlogo.py <org> <official website URL>                   # fetch logo candidates
 python3 palettes/sheet_schemes.py <name>                                # palette swatch sheet
+python3 bin/brand.py <org>                                              # expand brand colors into 11 lightness steps
+python3 bin/check.py --brand <org> posters/<name> ...                   # include the brand check
+python3 bin/upscale.py posters/<name> --size a2 [--bleed]               # enlarge the chosen draft to print size
+bin/install_upscaler.sh                                                 # install the AI upscaler (optional, about 52 MB)
 ```
 
-`posters/ai-seminar/` holds the first example's content brief (`brief.yaml`), draft plan (`plans.yaml`) and typesetting script (`build.py`). `posters/demo2/` holds the second example and `posters/nuri2/` the third.
+`posters/ai-seminar/` holds the first example's content brief (`brief.yaml`), draft plan (`plans.yaml`) and typesetting script (`build.py`). `posters/demo2/` holds the second example, `posters/nuri2/` the third and `posters/kird-webinar/` the fourth (organization's tone).
 
 ## Limitations
 
@@ -142,7 +183,7 @@ python3 palettes/sheet_schemes.py <name>                                # palett
 - **The first attempt does not pass as is.** The first example's six drafts are the result of fixes after feedback on color combinations (drafts 2 and 6), a title typeface (draft 5) and title line spacing (draft 4). For the second example, the first six drafts were judged to "look AI-made". The cause was drawing international cooperation as a globe and cooperation as people fitting puzzle pieces; those motifs were added to the prohibitions and the drafts were redone.
 - **Measurement and taste are separate.** The check catches overlap and contrast, but a person has to judge whether artwork is trite and whether colors work together.
 - **The first two examples do not pass every current check.** Checks were added each time feedback came in, and the earlier examples were approved by a person before that, so they were left as they are. In the first example 4 of 6 drafts fail (contrast of white text on light grounds, a title typeface, an empty band at the bottom). In the second example 3 of 6 fail on the gap between title and body. All six drafts of the third example pass.
-- **Print resolution is insufficient.** Generated artwork is 1536 pixels on its long side: enough for screens, not enough for A2 printing.
+- **Printing needs an upscaling step.** Generated artwork is 1536 pixels on its long side, which is 60 to 80 ppi at A2. `bin/upscale.py` has to enlarge the artwork 4x to pass 150 ppi. The AI upscaler (Real-ESRGAN) is installed separately with `bin/install_upscaler.sh`; without it the tool interpolates and reports a warning (no jagged pixels, but no added detail). CMYK conversion and crop marks are not done.
 - **Only part of the checking is automated.** The script checks overlap, contrast, text size, margins, empty bands, title gap and title typefaces; rules such as even line spacing, color count and artwork area are still checked by a person.
 - **Font paths in the typesetting files are specific to the author's machine.** On another computer the font paths in `build.py` need to be changed.
 - **Photos in photo mode are generated images.** Draft 6 in all three examples uses a generated scene with no people.

@@ -21,3 +21,14 @@ posters/nuri/brief.private.yaml
 posters/nuri/__pycache__/
 __pycache__/
 posters/rnd-seminar*/
+posters/kird-webinar/private_content.py
+posters/kird-webinar/__pycache__/
+posters/*/assets/art_v*.png
+# 기관 브랜드 키트(로고·서체·CI 자료). 양식(_template)만 올린다
+brands/*
+!brands/_template/
+# 내려받는 외부 도구(확대 엔진 등)
+tools/
+# 인쇄용 확대 산출물
+posters/*/assets/*_print.png
+posters/*/poster_print.html

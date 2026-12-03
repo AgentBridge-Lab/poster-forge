@@ -1,0 +1,20 @@
+{
+ "name": "기관 이름",
+ "colors": {
+  "primary":   {"hex": "#000000", "name": "대표색", "source": "색 코드를 어디서 읽었는지(CI 매뉴얼 쪽 번호, 로고 파일 등)"},
+  "secondary": {"hex": "#000000", "name": "보조색", "source": ""},
+  "text":      {"hex": "#161616", "name": "글자색", "source": ""}
+ },
+ "hue_tolerance_deg": 30,
+ "fonts": {
+  "title": {"family": "기관 서체 이름", "file": "brands/<기관>/fonts/파일.ttf", "source": ""},
+  "body":  {"family": "Pretendard", "source": ""}
+ },
+ "logo": {
+  "color": "logo.svg", "white": "logo_white.svg",
+  "min_height_px": 40, "clear_space_ratio": 0.5,
+  "prohibited": ["CI 매뉴얼의 금지 사례를 옮겨 적는다"], "prohibited_source": ""
+ },
+ "tone": {"keywords": ["차분함", "대표색 위주"], "conventions": [], "source": "기존 포스터 파일 이름 등"},
+ "lock": ["logo"]
+}
