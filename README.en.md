@@ -37,10 +37,22 @@ Date: 2026. 0. 0. (Thu) 18:30-20:30
 Venue: Doryong-dong, Yuseong-gu, Daejeon
 Audience: scientists and engineers in Korea
 
-Talk 1: "AI for Science" as seen by an AI researcher - Jang OO, Senior Researcher (Korea OOOO Institute)
-Talk 2: AI reliability technology and policy: how far have we come? - Park OO, Principal Researcher (OO Security Institute)
+Talk 1 (19:10-19:50): "AI for Science" as seen by an AI researcher
+  - Subtitle: an AI researcher's journey in building AI for Science
+  - Speaker: OOO, Senior Researcher (Korea OOOO Institute)
+  - Bio: PhD in OO Engineering, OO University (2026); Senior Researcher, Korea OOOO Institute (2020-)
+Talk 2 (19:50-20:30): AI reliability technology and policy: how far have we come?
+  - Subtitle: from enterprise AI to the latest multi-agent systems
+  - Speaker: OOO, Principal Researcher (OO Security Institute)
+  - Bio: PhD, School of OO, OO University (2026); Principal Researcher, OO Security Institute (2021-)
 
-18:30 dinner and networking / 19:00 introduction / 19:10 talk 1 / 19:50 talk 2
+Schedule
+  18:30-19:00 dinner and networking
+  19:00-19:10 open seminar and study group introduction - OOO, Senior Researcher (Korea OO Corporation, OO Institute)
+  19:10-19:50 talk 1
+  19:50-20:30 talk 2
+
+Contact: OOO, head of the study group (OOOO@OOOO.com)
 ```
 
 ### An example with different content
