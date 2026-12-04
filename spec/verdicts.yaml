@@ -278,3 +278,9 @@
   verdict: "너무 좋다. 이거 리드미에 써 주고 깃허브에도 푸시해 줘"
   my_reading: "네 장 전체와 '매번 새 조작을 고안한다'는 절차를 승인한 것으로 읽었다. 장별 평가는 없었다. 내가 약하다고 본 3번(되풀이)과 4번(세로 글자)에 대한 언급도 없었다"
   led_to: "spec/modes.yaml lettering_device.approved_cases 에 네 사례 추가, README 3종에 절차와 예시(docs/example-6-lettering.png), 한계 항목 수정"
+- id: v37
+  date: 2026-12-04
+  subject: "8장 구성(spec/modes.yaml default_set.offer_when_short)"
+  verdict: "8장 만들 때 5번째 대신 이 기존 2번 버전으로 생성하는 것으로 변경"
+  my_reading: "'5번째'를 8장 가운데 다섯 번째 자리(tonal_3d, 계열 그라데이션 + 입체 그래픽)로 읽었다. 기존 여섯 모드의 5번(flat_illust)을 뜻했을 가능성도 있어 사용자에게 확인을 구함. '이 기존 2번 버전'은 lettering_device 로 글자 조작을 새로 고안하는 그래픽 강조 모드"
+  led_to: "default_set.offer_when_short.classic 의 tonal_3d → bold_graphic, README 3종의 해당 문장, docs/example-5-rich.png 의 다섯 번째 장 교체"

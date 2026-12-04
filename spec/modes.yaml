@@ -9,9 +9,9 @@ default_set:
   default: [tonal_3d, bold_graphic, dark_glow, light_editorial, flat_illust, photo]      # 6장
   offer_when_short:      # 8장. 내용이 짧아 제안했고 사용자가 받아들였을 때, 또는 사용자가 판 전체 그래픽을 먼저 요청했을 때
     rich:    [rich_shapes, rich_glow, rich_glass, rich_macro]       # spec/rich.yaml, bin/rich.py. verdict v30 에서 고른 네 가지
-    classic: [tonal_3d, dark_glow, light_editorial, flat_illust]    # verdict v33: 기존 여섯 모드 시안(aifrenz-v3-p1~p6)에서 사용자가 고른 1·3·4·5번. bold_graphic·photo 는 8장 구성에 넣지 않는다
+    classic: [bold_graphic, dark_glow, light_editorial, flat_illust]    # verdict v33 에서 고른 1·3·4·5번 가운데, v37 에서 다섯 번째(tonal_3d) 자리를 그래픽 강조(lettering_device 로 글자 조작을 새로 고안)로 바꿈. tonal_3d·photo 는 8장 구성에 넣지 않는다
     order:   "시안 번호는 rich 4개 다음 classic 4개"
-    cost:    "8장에 그림 8장. 이미지 생성이 한도(429)에 걸리면 한 장씩 차례로 다시 시도하고, 그동안 완성된 장부터 보여 준다"
+    cost:    "8장에 그림 7장(그래픽 강조는 코드로 그린다). 이미지 생성이 한도(429)에 걸리면 한 장씩 차례로 다시 시도하고, 그동안 완성된 장부터 보여 준다"
 
 rich_modes:      # 지침은 spec/rich.yaml. 지시문 뼈대는 그 파일의 variants
   rich_shapes: {desc: "큰 반투명 도형·그라데이션 막대·동심원·점 격자. 사물 없음", ref: [t08, t01], status: "approved (verdict v30, aifrenz-rich-p2)"}
